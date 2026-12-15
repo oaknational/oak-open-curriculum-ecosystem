@@ -10,7 +10,7 @@ import type { RecordedHarvest } from '../../src/pr-tally/harvest.js';
 // review-cost gate runs on every push.
 
 const HEAD = 'abcdef0123456789abcdef0123456789abcdef01';
-const SIGNATURE = '\n\n— Nettle guards Pistil (2de368)';
+const SIGNATURE = '\n\n— Probe guards Fixture (000000)';
 
 // One signed issue comment per body, on a harvest with one commit and no reviews.
 const harvestOf = (...bodies: readonly string[]): RecordedHarvest => ({
@@ -23,7 +23,7 @@ const harvestOf = (...bodies: readonly string[]): RecordedHarvest => ({
   reviews: [],
   comments: bodies.map((body, index) => ({
     databaseId: 1000 + index,
-    author: 'el-graphael',
+    author: 'example-bot',
     createdAt: '2026-10-28T12:00:00Z',
     body: `${body}${SIGNATURE}`,
   })),

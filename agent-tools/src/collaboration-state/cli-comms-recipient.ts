@@ -199,7 +199,7 @@ function unresolvableError(toId: UuidV5): Error {
   return new Error(
     `--to-session-prefix is required: --to-id ${toId} has no fresh claim row in the ` +
       `live registry to derive the prefix from. Routing is by id alone — a wrong prefix ` +
-      `corrupts the cross-estate identity-join field, never delivery. ${RAW_SOURCE_CLAUSE}`,
+      `corrupts the identity-join field, never delivery. ${RAW_SOURCE_CLAUSE}`,
   );
 }
 
@@ -207,7 +207,7 @@ function mismatchError(toId: UuidV5, supplied: string, derived: string): Error {
   return new Error(
     `--to-session-prefix '${supplied}' does not match the registry-derived prefix ` +
       `'${derived}' for --to-id ${toId}. Routing is by id alone — a wrong prefix ` +
-      `corrupts the cross-estate identity-join field, never delivery. Omit the flag to ` +
+      `corrupts the identity-join field, never delivery. Omit the flag to ` +
       `use the derived value, or correct it. ${RAW_SOURCE_CLAUSE}`,
   );
 }

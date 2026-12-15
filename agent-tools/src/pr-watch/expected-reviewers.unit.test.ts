@@ -101,7 +101,7 @@ describe('expectedReviewersOf', () => {
     // The empty body is a thread reply's artefact, not a round: its author
     // would otherwise mint a phantom OWED leg.
     const reviews = [
-      review('el-graphael', ''),
+      review('example-bot', ''),
       review(COPILOT, '  \n '),
       review(COPILOT, 'Reviewed.'),
     ];

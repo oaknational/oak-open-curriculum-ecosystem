@@ -7,7 +7,7 @@ import { type CollaborationAgentIdWrite, type CollaborationStateEnvironment } fr
 
 /**
  * A supplied `--session-prefix` must carry a non-empty trimmed value: the
- * prefix is the PDR-125 cross-estate join key, and an empty value writes a
+ * prefix is the identity join key, and an empty value writes a
  * wire-invalid identity (the watcher-heartbeat wire schema requires a
  * non-empty prefix) while blinding self-match reads on the override path
  * (the override id derives from the name+prefix pair). The `'unknown'`

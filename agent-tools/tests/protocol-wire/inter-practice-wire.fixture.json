@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "inter-practice-wire.fixture.json",
-  "title": "Inter-Practice wire test fixture",
+  "title": "Wire contract test fixture",
   "version": "1.0.0",
   "$defs": {
     "wire_identity": {

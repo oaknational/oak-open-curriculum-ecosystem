@@ -1,10 +1,9 @@
 /**
- * WS0e — the shared wire contract and its version-family validators
- * (PDR-125 clause 6).
+ * WS0e — the shared wire contract and its version-family validators.
  *
  * @remarks
- * The core-carried schema document is the CONTRACT for the cross-estate wire
- * subset; each estate's strict local schemas remain its enforcement surface,
+ * The core-carried schema document is the CONTRACT for the wire subset; the
+ * strict local schemas remain the enforcement surface,
  * and a conformance test binds the two (no second drift surface). Within one
  * MAJOR family evolution is additive-optional only; cross-family contact is
  * a typed refusal, never a best-effort parse.

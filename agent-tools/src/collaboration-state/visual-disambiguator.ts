@@ -5,7 +5,7 @@ import { type CollaborationAgentId } from './types.js';
  * `<session_id_prefix>-<last 3 of the UUIDv5 id>`. A pure render-time
  * derivation of two fields every derived identity block carries — never
  * persisted, never a join or lookup key (PDR-027 field-role doctrine; the
- * PDR-125 cross-estate join key remains the prefix, unchanged).
+ * join key remains the prefix, unchanged).
  *
  * The prefix is used verbatim — no casing or hyphen normalisation — so the
  * token is neither fixed-width nor hyphen-parseable. The id is likewise used

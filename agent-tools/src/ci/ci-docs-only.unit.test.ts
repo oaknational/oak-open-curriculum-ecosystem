@@ -8,7 +8,7 @@ describe('isDocsOnlyChange', () => {
       isDocsOnlyChange([
         '.agent/memory/active/field-notes.md',
         'docs/governance/development-practice.md',
-        '.agent/plans/delivery/reunify-oce-forks.plan.md',
+        '.agent/plans/delivery/pr-tally.plan.md',
       ]),
     ).toBe(true);
   });

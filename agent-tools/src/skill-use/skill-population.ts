@@ -38,7 +38,7 @@ export type NamedSkill =
   | { readonly kind: 'skill'; readonly id: string }
   /** A name that carries the prefix and names no current skill: one renamed or removed, or a mistyping. */
   | { readonly kind: 'not-a-skill-now'; readonly name: string }
-  /** A name without the prefix, or a plugin's (`<plugin>:<skill>`): another estate's skill, or a built-in command. */
+  /** A name without the prefix, or a plugin's (`<plugin>:<skill>`): a skill this repository does not hold, or a built-in command. */
   | { readonly kind: 'other' };
 
 /** What stands between a plugin's name and its skill's in a plugin skill's name. */

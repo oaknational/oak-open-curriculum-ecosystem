@@ -293,7 +293,7 @@ describe('computePrVerdict — empty-bodied reviews never settle a round (the th
             submittedAt: '2026-07-21T12:05:00Z',
           },
           {
-            author: 'el-graphael',
+            author: 'example-bot',
             state: 'COMMENTED',
             body: '',
             commitOid: TIP,

@@ -11,7 +11,7 @@ import { resolveMergeBotAppSlug } from './resolve-identity.js';
 
 const PRIMARY =
   'worktree /repo\nHEAD 0000000000000000000000000000000000000000\nbranch refs/heads/main\n\n';
-const CONFIG = JSON.stringify({ appId: '123', appSlug: 'el-graphael', repo: 'acme/widgets' });
+const CONFIG = JSON.stringify({ appId: '123', appSlug: 'example-bot', repo: 'acme/widgets' });
 
 describe('resolveMergeBotAppSlug', () => {
   it("reads the app slug from the clone's merge-bot config", () => {
@@ -21,7 +21,7 @@ describe('resolveMergeBotAppSlug', () => {
         runGitImpl: () => PRIMARY,
         readConfigFileImpl: () => CONFIG,
       }),
-    ).toStrictEqual({ ok: true, value: 'el-graphael' });
+    ).toStrictEqual({ ok: true, value: 'example-bot' });
   });
 
   it('names the config when it cannot be read', () => {

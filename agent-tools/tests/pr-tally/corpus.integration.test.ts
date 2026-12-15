@@ -50,7 +50,7 @@ describe('the recorded corpora through the whole instrument', () => {
     const harvest = parseRecordedHarvest(pr135);
     const markers = harvest.reviewThreads
       .flatMap((thread) => thread.comments)
-      .filter((comment) => comment.author === 'el-graphael')
+      .filter((comment) => comment.author === 'example-bot')
       .map((comment) => readBarMarker(comment.body));
     expect(markers.filter((marker) => marker === 'over-bar')).toHaveLength(14);
     expect(markers.filter((marker) => marker === 'below-bar')).toHaveLength(3);

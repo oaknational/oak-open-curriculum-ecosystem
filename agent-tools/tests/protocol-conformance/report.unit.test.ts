@@ -47,7 +47,7 @@ function fakeIo(overrides?: {
       'export const HELP = "comms assert-watcher-live (--platform ...)";',
     'agent-tools/src/collaboration-state/cli-comms-assert-watcher-live.ts':
       'export async function assertWatcherLive(): Promise<void> {}',
-    '.agent/practice-core/decision-records/PDR-125-inter-practice-collaboration-protocol.md':
+    '.agent/practice-core/decision-records/PDR-002-inter-practice-collaboration-protocol.md':
       '# fixture protocol record\n\n## Conformance — fixture floor\n',
     '.agent/state/README.md': '# Agent state — the collaboration plane contract (fixture)',
     ...overrides?.files,
@@ -56,7 +56,7 @@ function fakeIo(overrides?: {
     '.agent/practice-core/incoming': ['fixture-offers.md'],
     '.agent/practice-core/decision-records': [
       'PDR-001-fixture.md',
-      'PDR-125-inter-practice-collaboration-protocol.md',
+      'PDR-002-inter-practice-collaboration-protocol.md',
     ],
     ...overrides?.dirs,
   };
@@ -178,7 +178,7 @@ describe('runConformanceDetectors', () => {
     const failures = runConformanceDetectors(
       fakeIo({
         files: {
-          '.agent/practice-core/decision-records/PDR-125-inter-practice-collaboration-protocol.md':
+          '.agent/practice-core/decision-records/PDR-002-inter-practice-collaboration-protocol.md':
             '# an empty shell\n',
         },
       }),

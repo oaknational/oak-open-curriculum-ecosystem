@@ -118,10 +118,10 @@
             {
               "databaseId": 3996280304,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T13:07:41Z",
-              "body": "**In scope, over-bar** (prong two: two incompatible instructions for activating the state machine). Cured in `SHA:39c627107`: the single definition — the state machine's §Response pricing block — now names the description's §Scope as the intake's home, \"the shepherd's opening working notes in PDR-140 clause 3's sense, and the one surface every reviewer reads\"; Phase 2 cites that block instead of restating it. PDR-140 itself is unchanged and out of this pull request's scope: the body is the opening working notes the clause names, so the relationship is a reading, not a conflict. Noted with thanks that this finding arrived labelled as an out-of-scope observation — the instruction under test is being read. Evidence class READ.\n\n— Nettle guards Pistil (2de368), Director\n",
+              "body": "**In scope, over-bar** (prong two: two incompatible instructions for activating the state machine). Cured in `SHA:39c627107`: the single definition — the state machine's §Response pricing block — now names the description's §Scope as the intake's home, \"the shepherd's opening working notes in PDR-140 clause 3's sense, and the one surface every reviewer reads\"; Phase 2 cites that block instead of restating it. PDR-140 itself is unchanged and out of this pull request's scope: the body is the opening working notes the clause names, so the relationship is a reading, not a conflict. Noted with thanks that this finding arrived labelled as an out-of-scope observation — the instruction under test is being read. Evidence class READ.\n\n— Probe guards Fixture (000000), Director\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSONCQ",
                 "databaseId": 5186489609,
@@ -166,10 +166,10 @@
             {
               "databaseId": 3996280352,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T13:07:42Z",
-              "body": "**In scope, over-bar** (a second normative copy that can drift — §Documentation Is Infrastructure names DRY in doctrine as a real defect, and the review focus invited exactly this check). Cured in `SHA:39c627107`: the rule's preamble is now a pointer to `pr-lifecycle` §Phase 4's scope-first test, carrying no ordering or remedy rule of its own. Evidence class READ.\n\n— Nettle guards Pistil (2de368), Director\n",
+              "body": "**In scope, over-bar** (a second normative copy that can drift — §Documentation Is Infrastructure names DRY in doctrine as a real defect, and the review focus invited exactly this check). Cured in `SHA:39c627107`: the rule's preamble is now a pointer to `pr-lifecycle` §Phase 4's scope-first test, carrying no ordering or remedy rule of its own. Evidence class READ.\n\n— Probe guards Fixture (000000), Director\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSONKQ",
                 "databaseId": 5186489641,
@@ -214,10 +214,10 @@
             {
               "databaseId": 3996280382,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T13:07:43Z",
-              "body": "**In scope, over-bar** (prong two: as written, the rule would route an unverified observation to a durable home — the \"written down is not true\" failure this estate's owner named this morning). Cured in `SHA:39c627107`: the scope-first test now decides only that no cure lands here; the observation is still verified as the three-way test requires and is routed only if true, rejected if false — \"a false observation is never given a durable home\". The rule's pointer says the same in one sentence. This sharpened the mechanism rather than widening it. Evidence class READ.\n\n— Nettle guards Pistil (2de368), Director\n",
+              "body": "**In scope, over-bar** (prong two: as written, the rule would route an unverified observation to a durable home — the \"written down is not true\" failure this estate's owner named this morning). Cured in `SHA:39c627107`: the scope-first test now decides only that no cure lands here; the observation is still verified as the three-way test requires and is routed only if true, rejected if false — \"a false observation is never given a durable home\". The rule's pointer says the same in one sentence. This sharpened the mechanism rather than widening it. Evidence class READ.\n\n— Probe guards Fixture (000000), Director\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSONSw",
                 "databaseId": 5186489675,
@@ -262,10 +262,10 @@
             {
               "databaseId": 3996280413,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T13:07:44Z",
-              "body": "**In scope, over-bar**, the same finding as the Copilot thread at Phase 2 (counted once). Cured in `SHA:39c627107` as described there: the authoritative block names §Scope; the phase cites the block. Evidence class READ.\n\n— Nettle guards Pistil (2de368), Director\n",
+              "body": "**In scope, over-bar**, the same finding as the Copilot thread at Phase 2 (counted once). Cured in `SHA:39c627107` as described there: the authoritative block names §Scope; the phase cites the block. Evidence class READ.\n\n— Probe guards Fixture (000000), Director\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSONcw",
                 "databaseId": 5186489715,
@@ -310,10 +310,10 @@
             {
               "databaseId": 3996315193,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T13:21:59Z",
-              "body": "**In scope, over-bar** (prong two: this row cites Phase 4 and contradicted it; a reader following the row would route an unverified observation to a durable home). This was the one mirror the settlement push's class sweep missed. Cured in `SHA:7e0c8128c`: the row now reads \"the remedy takes no cure here, and the observation is verified before it is routed or rejected\" — the same sentence Phase 4 and the triage rule carry. A sweep across every surface in this pull request finds no other copy of the old phrase. Evidence class READ.\n\n— Nettle guards Pistil (2de368), Director\n",
+              "body": "**In scope, over-bar** (prong two: this row cites Phase 4 and contradicted it; a reader following the row would route an unverified observation to a durable home). This was the one mirror the settlement push's class sweep missed. Cured in `SHA:7e0c8128c`: the row now reads \"the remedy takes no cure here, and the observation is verified before it is routed or rejected\" — the same sentence Phase 4 and the triage rule carry. A sweep across every surface in this pull request finds no other copy of the old phrase. Evidence class READ.\n\n— Probe guards Fixture (000000), Director\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSQcFw",
                 "databaseId": 5186526231,
@@ -358,10 +358,10 @@
             {
               "databaseId": 3996315228,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T13:22:00Z",
-              "body": "**In scope, over-bar** (prong two: the precondition cites the rule and then contradicted its clause 4, which keeps \"fleet state, doctrine, memory surfaces\" on the coordination branch and names \"source lanes, plans under active edit\" as the work products; a Director following the precondition would split valid shared-state doctrine into a lane). Cured in `SHA:7e0c8128c`: the parenthetical now lists a report, a source change, and a plan under active edit, and says in the same breath that doctrine and memory surfaces are shared state the rule keeps on the branch. The precondition keeps its worked instance: the report is still the thing that drew thirty of the fold's findings. Evidence class READ.\n\n— Nettle guards Pistil (2de368), Director\n",
+              "body": "**In scope, over-bar** (prong two: the precondition cites the rule and then contradicted its clause 4, which keeps \"fleet state, doctrine, memory surfaces\" on the coordination branch and names \"source lanes, plans under active edit\" as the work products; a Director following the precondition would split valid shared-state doctrine into a lane). Cured in `SHA:7e0c8128c`: the parenthetical now lists a report, a source change, and a plan under active edit, and says in the same breath that doctrine and memory surfaces are shared state the rule keeps on the branch. The precondition keeps its worked instance: the report is still the thing that drew thirty of the fold's findings. Evidence class READ.\n\n— Probe guards Fixture (000000), Director\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSQcOg",
                 "databaseId": 5186526266,
@@ -406,10 +406,10 @@
             {
               "databaseId": 3996356811,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T13:40:45Z",
-              "body": "**In scope, over-bar** (prong two: a Director reading the heading at the DUE check would reject shared-state commits the rule permits). The round-two cure fixed the list and left the heading — the same class-sweep miss, on the same precondition. Cured in `SHA:1ca90fece`: the heading now reads \"The branch carries shared coordination-home state only — fleet state, doctrine and memory surfaces, the class `coordination-branch-24h-lifetime` clause 4 names\", and the work-product list is a report, a source change, a plan under active edit. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong two: a Director reading the heading at the DUE check would reject shared-state commits the rule permits). The round-two cure fixed the list and left the heading — the same class-sweep miss, on the same precondition. Cured in `SHA:1ca90fece`: the heading now reads \"The branch carries shared coordination-home state only — fleet state, doctrine and memory surfaces, the class `coordination-branch-24h-lifetime` clause 4 names\", and the work-product list is a report, a source change, a plan under active edit. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSSxrw",
                 "databaseId": 5186564527,
@@ -454,10 +454,10 @@
             {
               "databaseId": 3996356831,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T13:40:46Z",
-              "body": "**In scope, over-bar** (the pull request's own review contract: stated once in Phase 4 and cited, not restated). The round-two cure answered \"verify before route\" by restating the handling here, which is the duplication this thread names — both readings were right, and the row should have carried neither. Cured in `SHA:1ca90fece`: the row now carries only the classification — \"a finding whose remedy would exceed the declared scope is a scope finding whatever the truth of its observation\" — and points at `pr-lifecycle` §Phase 4 for the handling. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (the pull request's own review contract: stated once in Phase 4 and cited, not restated). The round-two cure answered \"verify before route\" by restating the handling here, which is the duplication this thread names — both readings were right, and the row should have carried neither. Cured in `SHA:1ca90fece`: the row now carries only the classification — \"a finding whose remedy would exceed the declared scope is a scope finding whatever the truth of its observation\" — and points at `pr-lifecycle` §Phase 4 for the handling. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSSxxw",
                 "databaseId": 5186564551,
@@ -502,10 +502,10 @@
             {
               "databaseId": 3996356855,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T13:40:47Z",
-              "body": "**In scope, over-bar** (prong two: the template is copied into every pull request, so its unconditional \"routed\" would send a false observation to a durable home from every shepherd who follows it). The third mirror of the route-before-verify class, missed by two sweeps. Cured in `SHA:1ca90fece`: the line now reads \"Findings whose remedy falls outside this scope take no cure here (`pr-lifecycle` §Phase 4 dispositions them)\" — a pointer, so the template neither routes nor restates; Phase 4 verifies, then routes or rejects. A sweep across all seven surfaces finds no remaining copy of the old wording. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong two: the template is copied into every pull request, so its unconditional \"routed\" would send a false observation to a durable home from every shepherd who follows it). The third mirror of the route-before-verify class, missed by two sweeps. Cured in `SHA:1ca90fece`: the line now reads \"Findings whose remedy falls outside this scope take no cure here (`pr-lifecycle` §Phase 4 dispositions them)\" — a pointer, so the template neither routes nor restates; Phase 4 verifies, then routes or rejects. A sweep across all seven surfaces finds no remaining copy of the old wording. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSSx5w",
                 "databaseId": 5186564583,
@@ -550,10 +550,10 @@
             {
               "databaseId": 3996356909,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T13:40:48Z",
-              "body": "**In scope, over-bar** (prong two: as written, a shepherd would refuse an in-scope cure because it adds material). Correct — the deciding test is the declared scope, and \"widen the artefact\" named the symptom rather than the test. Cured in `SHA:1ca90fece`: Phase 4 now reads \"A remedy that would exceed the declared scope — coverage, markers on every claim, the full plan reproduced here, a decision held pending, where §Scope asked for none of them — is a scope finding whatever the truth of its observation\"; the proportionality row uses the same words. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong two: as written, a shepherd would refuse an in-scope cure because it adds material). Correct — the deciding test is the declared scope, and \"widen the artefact\" named the symptom rather than the test. Cured in `SHA:1ca90fece`: Phase 4 now reads \"A remedy that would exceed the declared scope — coverage, markers on every claim, the full plan reproduced here, a decision held pending, where §Scope asked for none of them — is a scope finding whatever the truth of its observation\"; the proportionality row uses the same words. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSSyBA",
                 "databaseId": 5186564612,
@@ -598,10 +598,10 @@
             {
               "databaseId": 3996376595,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T13:49:18Z",
-              "body": "**In scope, over-bar** (prong two: as written, an out-of-scope remedy could carry a misleading statement in the changed doctrine past the merge; PDR-140 clause 2 decides where a cure lands, never whether truth matters). Correct, and the sharpest reading of the mechanism this pull request builds: scope discards the reviewer's remedy, the bar still prices the observation. Cured in `SHA:970620e8c`: Phase 4 now reads \"the remedy takes no cure here. The verified observation is then priced on the bar like any other finding — over it, an in-scope cure is derived from the story (a correction or a removal …); below it, a named home in one line.\" Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong two: as written, an out-of-scope remedy could carry a misleading statement in the changed doctrine past the merge; PDR-140 clause 2 decides where a cure lands, never whether truth matters). Correct, and the sharpest reading of the mechanism this pull request builds: scope discards the reviewer's remedy, the bar still prices the observation. Cured in `SHA:970620e8c`: Phase 4 now reads \"the remedy takes no cure here. The verified observation is then priced on the bar like any other finding — over it, an in-scope cure is derived from the story (a correction or a removal …); below it, a named home in one line.\" Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNST8kA",
                 "databaseId": 5186583696,
@@ -646,10 +646,10 @@
             {
               "databaseId": 3996401355,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T13:59:31Z",
-              "body": "**In scope, over-bar** (prong two: a mixed pull request following the template would open without the contract, and its prose findings would run the loop unbounded — the #135 failure in a new shape). Correct; the triage rule and the state machine already say mixed changesets' prose findings take the contract, and the template did not. Cured in `SHA:00314dbf1`: the intake line reads \"Intake (prose/records changesets, and the prose findings of mixed ones)\" and the comment above it says the same. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong two: a mixed pull request following the template would open without the contract, and its prose findings would run the loop unbounded — the #135 failure in a new shape). Correct; the triage rule and the state machine already say mixed changesets' prose findings take the contract, and the template did not. Cured in `SHA:00314dbf1`: the intake line reads \"Intake (prose/records changesets, and the prose findings of mixed ones)\" and the comment above it says the same. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSVrjw",
                 "databaseId": 5186612111,
@@ -694,10 +694,10 @@
             {
               "databaseId": 3996427283,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:11:04Z",
-              "body": "**In scope, over-bar** (prong two: a seat following the precondition would put a source change under a contract PDR-140 §Decision excludes). Read first-hand: \"Clauses 1–6 bind prose-class changesets (plans, doctrine, documentation, and the prose findings of mixed changesets). Code-class changesets keep the existing review-round state machine unchanged.\" The same finding as the Codex thread at this anchor (counted once). Cured in `SHA:bc6370624`: a served document or a plan under active edit is prose-class and carries the intake; a source change is code-class and stays on the review-round state machine, no intake. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong two: a seat following the precondition would put a source change under a contract PDR-140 §Decision excludes). Read first-hand: \"Clauses 1–6 bind prose-class changesets (plans, doctrine, documentation, and the prose findings of mixed changesets). Code-class changesets keep the existing review-round state machine unchanged.\" The same finding as the Codex thread at this anchor (counted once). Cured in `SHA:bc6370624`: a served document or a plan under active edit is prose-class and carries the intake; a source change is code-class and stays on the review-round state machine, no intake. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSXXXg",
                 "databaseId": 5186639710,
@@ -742,10 +742,10 @@
             {
               "databaseId": 3996427373,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:11:07Z",
-              "body": "**In scope, over-bar** (prong two: the reviewers would grade a mixed changeset's prose findings against completeness while the seats price them on the intake). The mirror the round-five cure missed — the template was widened, these two instruction files were not. Cured in `SHA:bc6370624` in both `AGENTS.md` and `.github/copilot-instructions.md`: \"On a prose- or records-class changeset, and on the prose findings of a mixed one, grade against the declared intake … ; code findings keep the code review's own standard.\" Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong two: the reviewers would grade a mixed changeset's prose findings against completeness while the seats price them on the intake). The mirror the round-five cure missed — the template was widened, these two instruction files were not. Cured in `SHA:bc6370624` in both `AGENTS.md` and `.github/copilot-instructions.md`: \"On a prose- or records-class changeset, and on the prose findings of a mixed one, grade against the declared intake … ; code findings keep the code review's own standard.\" Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSXXmg",
                 "databaseId": 5186639770,
@@ -790,10 +790,10 @@
             {
               "databaseId": 3996427336,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:11:06Z",
-              "body": "**In scope, over-bar**, the same finding as the Copilot thread at this anchor (counted once). Cured in `SHA:bc6370624` as described there: classes as PDR-140 §Decision assigns them — prose-class carries the intake, code-class stays on the review-round state machine. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar**, the same finding as the Copilot thread at this anchor (counted once). Cured in `SHA:bc6370624` as described there: classes as PDR-140 §Decision assigns them — prose-class carries the intake, code-class stays on the review-round state machine. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSXXfw",
                 "databaseId": 5186639743,
@@ -838,10 +838,10 @@
             {
               "databaseId": 3996479212,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:24:04Z",
-              "body": "**In scope, over-bar** (prong two: the template is copied into every pull request, and as written it told the shepherd an out-of-scope remedy means no cure — the mirror the previous cure of Phase 4 missed). Cured in `SHA:fa54733b7`: the line reads \"A finding whose proposed remedy falls outside this scope is dispositioned by `pr-lifecycle` §Phase 4: the remedy is discarded, the observation still priced\", and the comment above it says the same. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong two: the template is copied into every pull request, and as written it told the shepherd an out-of-scope remedy means no cure — the mirror the previous cure of Phase 4 missed). Cured in `SHA:fa54733b7`: the line reads \"A finding whose proposed remedy falls outside this scope is dispositioned by `pr-lifecycle` §Phase 4: the remedy is discarded, the observation still priced\", and the comment above it says the same. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSaZFA",
                 "databaseId": 5186689300,
@@ -886,10 +886,10 @@
             {
               "databaseId": 3996507369,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:31:22Z",
-              "body": "**In scope, over-bar** (prong two: a code pull request's author and reviewers would read the wrong contract from the template comment). Cured in `SHA:b6c824ddf`: the comment now says the observation is \"priced on the standard its artefact class carries\" — PDR-140's bar for prose, the code review's own for code, as the reviewer instructions already say. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong two: a code pull request's author and reviewers would read the wrong contract from the template comment). Cured in `SHA:b6c824ddf`: the comment now says the observation is \"priced on the standard its artefact class carries\" — PDR-140's bar for prose, the code review's own for code, as the reviewer instructions already say. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSchXA",
                 "databaseId": 5186724188,
@@ -934,10 +934,10 @@
             {
               "databaseId": 3996507415,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:31:23Z",
-              "body": "**In scope, over-bar** (prong two: a born-sketch plan pull request opening from the template would declare a pickup with no verifier, and reviewers would grade against an unsubstantiated check). Read first-hand at PDR-140 clause 3: \"Where a routing home is a plan's pickup, the declaration cites the acceptance criterion or ledger surface that makes the pickup a real verifier.\" Cured in `SHA:b6c824ddf`: the intake line now reads \"verification point — (a pickup names its verifier: the acceptance criterion or ledger surface that consumes it, PDR-140 clause 3)\". Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong two: a born-sketch plan pull request opening from the template would declare a pickup with no verifier, and reviewers would grade against an unsubstantiated check). Read first-hand at PDR-140 clause 3: \"Where a routing home is a plan's pickup, the declaration cites the acceptance criterion or ledger surface that makes the pickup a real verifier.\" Cured in `SHA:b6c824ddf`: the intake line now reads \"verification point — (a pickup names its verifier: the acceptance criterion or ledger surface that consumes it, PDR-140 clause 3)\". Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSciLA",
                 "databaseId": 5186724396,
@@ -982,10 +982,10 @@
             {
               "databaseId": 3996544608,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:44:38Z",
-              "body": "**In scope, over-bar** (prong two: a shepherd following the sentence literally would route every harmless imprecision to a register or ticket, recreating the tail this amendment exists to stop). Read first-hand: PDR-140 clause 1 and the triage rule allow a reasoned rejection with no durable write for a true below-bar observation. Cured in `SHA:c77909566`: Phase 4 now prices the verified observation — false: rejected, never a durable home; true and over the bar: the in-scope cure or the named home; true and below the bar: a reasoned rejection with no write, or a home that already exists (PDR-140 clauses 1 and 9). Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong two: a shepherd following the sentence literally would route every harmless imprecision to a register or ticket, recreating the tail this amendment exists to stop). Read first-hand: PDR-140 clause 1 and the triage rule allow a reasoned rejection with no durable write for a true below-bar observation. Cured in `SHA:c77909566`: Phase 4 now prices the verified observation — false: rejected, never a durable home; true and over the bar: the in-scope cure or the named home; true and below the bar: a reasoned rejection with no write, or a home that already exists (PDR-140 clauses 1 and 9). Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSg-wA",
                 "databaseId": 5186797248,
@@ -1030,10 +1030,10 @@
             {
               "databaseId": 3996565697,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:52:56Z",
-              "body": "**Out of scope, below-bar.** Rejected, no write. The observation is true as a reading of the layers: the three-way enumeration at these lines is the owner's ratified 2026-07-25 disposition ruling, quoted verbatim, and its \"anything else → ticket\" default predates PDR-140 clause 1, which made reject-with-rationale-or-route the default and which the state machine's §Response pricing block names as the owner of the clauses. Phase 4's new sentences follow PDR-140; the enumeration is the older layer beneath it, and a shepherd reads both with the block's \"PDR-140 owns the clauses\" in force. The remedy — rewriting the owner's ruling text — exceeds this pull request's declared scope (\"the minimum that makes the existing doctrine fire\"), and no reader acts wrongly before the next verification point because the pricing block already governs. Reconciling the enumeration's wording with PDR-140 is a PDR-140 follow-up, noted in this seat's napkin on the coordination branch, not a cure here. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**Out of scope, below-bar.** Rejected, no write. The observation is true as a reading of the layers: the three-way enumeration at these lines is the owner's ratified 2026-07-25 disposition ruling, quoted verbatim, and its \"anything else → ticket\" default predates PDR-140 clause 1, which made reject-with-rationale-or-route the default and which the state machine's §Response pricing block names as the owner of the clauses. Phase 4's new sentences follow PDR-140; the enumeration is the older layer beneath it, and a shepherd reads both with the block's \"PDR-140 owns the clauses\" in force. The remedy — rewriting the owner's ruling text — exceeds this pull request's declared scope (\"the minimum that makes the existing doctrine fire\"), and no reader acts wrongly before the next verification point because the pricing block already governs. Reconciling the enumeration's wording with PDR-140 is a PDR-140 follow-up, noted in this seat's napkin on the coordination branch, not a cure here. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSjs2g",
                 "databaseId": 5186841818,
@@ -1083,7 +1083,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSONCQ",
         "databaseId": 5186489609,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1096,7 +1096,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSONKQ",
         "databaseId": 5186489641,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1109,7 +1109,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSONSw",
         "databaseId": 5186489675,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1122,7 +1122,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSONcw",
         "databaseId": 5186489715,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1161,7 +1161,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSQcFw",
         "databaseId": 5186526231,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1174,7 +1174,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSQcOg",
         "databaseId": 5186526266,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1226,7 +1226,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSSxrw",
         "databaseId": 5186564527,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1239,7 +1239,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSSxxw",
         "databaseId": 5186564551,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1252,7 +1252,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSSx5w",
         "databaseId": 5186564583,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1265,7 +1265,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSSyBA",
         "databaseId": 5186564612,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1291,7 +1291,7 @@
         "id": "PRR_kwDORdPTys8AAAABNST8kA",
         "databaseId": 5186583696,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1330,7 +1330,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSVrjw",
         "databaseId": 5186612111,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1369,7 +1369,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSXXXg",
         "databaseId": 5186639710,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1382,7 +1382,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSXXfw",
         "databaseId": 5186639743,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1395,7 +1395,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSXXmg",
         "databaseId": 5186639770,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1434,7 +1434,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSaZFA",
         "databaseId": 5186689300,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1473,7 +1473,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSchXA",
         "databaseId": 5186724188,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1486,7 +1486,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSciLA",
         "databaseId": 5186724396,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1525,7 +1525,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSg-wA",
         "databaseId": 5186797248,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1564,7 +1564,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSjs2g",
         "databaseId": 5186841818,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1592,42 +1592,42 @@
       {
         "databaseId": 5646242935,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "createdAt": "2026-09-12T13:40:53Z",
-        "body": "**Rebudget under PDR-140 clause 9(b), once for this pull request, and the class fix.**\n\nThe intake declared two settlement pushes; both are spent (`SHA:39c627107`, `SHA:7e0c8128c`). Round three opened on `SHA:0b1272171` with four findings, so the round budget (PDR-132) is exceeded and the generator question runs over the full raised set — ten findings across three rounds:\n\n- **Restated instead of cited** (Copilot ×3: the lifecycle's Phase 2, the triage rule, the proportionality row): each cure re-stated Phase 4's handling on the surface that should only point at it.\n- **Route before verify** (Codex ×3: the triage rule, the proportionality row, the template line): each class sweep missed one mirror of the ordering the previous cure had changed.\n- **The precondition against its rule** (Codex, then Copilot: the fold skill's list, then its heading): the rule's clause 4 keeps doctrine and memory surfaces on the coordination branch.\n- **Widen versus exceed** (Codex): Phase 4 classified artefact growth as a scope finding even where §Scope asked for it.\n\nThe class fix is one push: every surface other than Phase 4 carries the classification and a pointer, never the handling; Phase 4 tests the remedy against the *declared* scope; the fold precondition names the rule's own class. This push (`SHA:1ca90fece`) is marked as the class fix — the tally's epoch resets at it (pr-lifecycle §review-round state machine). After it, further findings disposition without a cure unless over the bar, and an over-bar cure travels in a push carrying that cure alone.\n\nTally (raised / cure-worthy, by head): `SHA:180db8de5` 4/4 · `SHA:39c627107` 2/2 · `SHA:0b1272171` 4/4.\n\n— Nettle guards Pistil (2de368)\n"
+        "body": "**Rebudget under PDR-140 clause 9(b), once for this pull request, and the class fix.**\n\nThe intake declared two settlement pushes; both are spent (`SHA:39c627107`, `SHA:7e0c8128c`). Round three opened on `SHA:0b1272171` with four findings, so the round budget (PDR-132) is exceeded and the generator question runs over the full raised set — ten findings across three rounds:\n\n- **Restated instead of cited** (Copilot ×3: the lifecycle's Phase 2, the triage rule, the proportionality row): each cure re-stated Phase 4's handling on the surface that should only point at it.\n- **Route before verify** (Codex ×3: the triage rule, the proportionality row, the template line): each class sweep missed one mirror of the ordering the previous cure had changed.\n- **The precondition against its rule** (Codex, then Copilot: the fold skill's list, then its heading): the rule's clause 4 keeps doctrine and memory surfaces on the coordination branch.\n- **Widen versus exceed** (Codex): Phase 4 classified artefact growth as a scope finding even where §Scope asked for it.\n\nThe class fix is one push: every surface other than Phase 4 carries the classification and a pointer, never the handling; Phase 4 tests the remedy against the *declared* scope; the fold precondition names the rule's own class. This push (`SHA:1ca90fece`) is marked as the class fix — the tally's epoch resets at it (pr-lifecycle §review-round state machine). After it, further findings disposition without a cure unless over the bar, and an over-bar cure travels in a push carrying that cure alone.\n\nTally (raised / cure-worthy, by head): `SHA:180db8de5` 4/4 · `SHA:39c627107` 2/2 · `SHA:0b1272171` 4/4.\n\n— Probe guards Fixture (000000)\n"
       },
       {
         "databaseId": 5646284441,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "createdAt": "2026-09-12T13:49:19Z",
-        "body": "**Round four (epoch two, round one) — the suppressed Copilot finding, dispositioned.**\n\n`.agent/rules/review-feedback-defaults-to-triage.md:31` — the preamble still restated Phase 4's mechanics. **In scope, over-bar** under this pull request's own review contract (stated once in Phase 4 and cited): the class fix claimed every surface but Phase 4 now carries only a classification and a pointer, and this preamble was the surface it missed. Cured in `SHA:970620e8c`: the preamble reads \"Before step 1, apply `pr-lifecycle` §Phase 4's scope-first test to the finding's remedy; the observation still passes step 1.\" Evidence class READ.\n\nTally, epoch two: `SHA:1ca90fece` raised 2 / cure-worthy 2, both cured in `SHA:970620e8c` (a cure-only push under the rebudget).\n\n— Nettle guards Pistil (2de368)\n"
+        "body": "**Round four (epoch two, round one) — the suppressed Copilot finding, dispositioned.**\n\n`.agent/rules/review-feedback-defaults-to-triage.md:31` — the preamble still restated Phase 4's mechanics. **In scope, over-bar** under this pull request's own review contract (stated once in Phase 4 and cited): the class fix claimed every surface but Phase 4 now carries only a classification and a pointer, and this preamble was the surface it missed. Cured in `SHA:970620e8c`: the preamble reads \"Before step 1, apply `pr-lifecycle` §Phase 4's scope-first test to the finding's remedy; the observation still passes step 1.\" Evidence class READ.\n\nTally, epoch two: `SHA:1ca90fece` raised 2 / cure-worthy 2, both cured in `SHA:970620e8c` (a cure-only push under the rebudget).\n\n— Probe guards Fixture (000000)\n"
       },
       {
         "databaseId": 5646335413,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "createdAt": "2026-09-12T13:59:33Z",
-        "body": "**Round five (epoch two, round two) — the suppressed Copilot finding, dispositioned.**\n\n`.agent/skills/coordination-fold/SKILL-CANONICAL.md:43` — the precondition hard-coded the worked report's intake (records-class, verification point merge) for every misplaced work product, though its own list names source changes and plans under active edit. **In scope, over-bar** (prong two: a seat would declare the wrong class for a source change found on the branch). Cured in `SHA:00314dbf1`: the fold PR \"declares its intake by its own class (a served document is records-class with verification point merge; a source change or a plan under active edit takes the class PDR-140 clauses 1–3 give it)\". Evidence class READ.\n\nTally, epoch two: `SHA:1ca90fece` 2/2 · `SHA:970620e8c` 2/2, both rounds cured in cure-only pushes.\n\n— Nettle guards Pistil (2de368)\n"
+        "body": "**Round five (epoch two, round two) — the suppressed Copilot finding, dispositioned.**\n\n`.agent/skills/coordination-fold/SKILL-CANONICAL.md:43` — the precondition hard-coded the worked report's intake (records-class, verification point merge) for every misplaced work product, though its own list names source changes and plans under active edit. **In scope, over-bar** (prong two: a seat would declare the wrong class for a source change found on the branch). Cured in `SHA:00314dbf1`: the fold PR \"declares its intake by its own class (a served document is records-class with verification point merge; a source change or a plan under active edit takes the class PDR-140 clauses 1–3 give it)\". Evidence class READ.\n\nTally, epoch two: `SHA:1ca90fece` 2/2 · `SHA:970620e8c` 2/2, both rounds cured in cure-only pushes.\n\n— Probe guards Fixture (000000)\n"
       },
       {
         "databaseId": 5646396988,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "createdAt": "2026-09-12T14:11:08Z",
-        "body": "**Step-back fired (epoch two: 2, 2, 2), and the second class fix.**\n\nEpoch two's three settled rounds read cure-worthy 2, 2, 2 (`SHA:1ca90fece`, `SHA:970620e8c`, `SHA:00314dbf1`), so the step-back arm fired on round six. The generator question over the epoch's six findings: every cure was written to the finding's surface without re-reading the governing record (PDR-140 §Decision assigns the classes; I paraphrased them from memory and got source changes wrong) and without sweeping the other surfaces that carry the same class wording (the template was widened to mixed changesets; the two reviewer-instruction files were not).\n\nThe class fix, `SHA:bc6370624`: PDR-140 §Decision read first-hand, and its classes stated the same way on every surface — a served document or a plan under active edit is prose-class and carries the intake; a source change is code-class on the review-round state machine; the intake governs prose- or records-class changesets and the prose findings of mixed ones, and code findings keep the code review's own standard. Marked as the class fix: epoch three opens at it.\n\nA second step-back on this pull request is terminal for fix-pushing (pr-lifecycle §review-round state machine): the corpus would then be split along its class boundaries or routed to the owner with a verdict, not cured again.\n\nTally: epoch one `SHA:180db8de5` 4/4 · `SHA:39c627107` 2/2 · `SHA:0b1272171` 4/4 (class fix `SHA:1ca90fece`); epoch two `SHA:1ca90fece` 2/2 · `SHA:970620e8c` 2/2 · `SHA:00314dbf1` 2/2 (class fix `SHA:bc6370624`).\n\n— Nettle guards Pistil (2de368)\n"
+        "body": "**Step-back fired (epoch two: 2, 2, 2), and the second class fix.**\n\nEpoch two's three settled rounds read cure-worthy 2, 2, 2 (`SHA:1ca90fece`, `SHA:970620e8c`, `SHA:00314dbf1`), so the step-back arm fired on round six. The generator question over the epoch's six findings: every cure was written to the finding's surface without re-reading the governing record (PDR-140 §Decision assigns the classes; I paraphrased them from memory and got source changes wrong) and without sweeping the other surfaces that carry the same class wording (the template was widened to mixed changesets; the two reviewer-instruction files were not).\n\nThe class fix, `SHA:bc6370624`: PDR-140 §Decision read first-hand, and its classes stated the same way on every surface — a served document or a plan under active edit is prose-class and carries the intake; a source change is code-class on the review-round state machine; the intake governs prose- or records-class changesets and the prose findings of mixed ones, and code findings keep the code review's own standard. Marked as the class fix: epoch three opens at it.\n\nA second step-back on this pull request is terminal for fix-pushing (pr-lifecycle §review-round state machine): the corpus would then be split along its class boundaries or routed to the owner with a verdict, not cured again.\n\nTally: epoch one `SHA:180db8de5` 4/4 · `SHA:39c627107` 2/2 · `SHA:0b1272171` 4/4 (class fix `SHA:1ca90fece`); epoch two `SHA:1ca90fece` 2/2 · `SHA:970620e8c` 2/2 · `SHA:00314dbf1` 2/2 (class fix `SHA:bc6370624`).\n\n— Probe guards Fixture (000000)\n"
       },
       {
         "databaseId": 5646471678,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "createdAt": "2026-09-12T14:24:05Z",
-        "body": "**Epoch three, round one — Copilot's suppressed findings on `SHA:bc6370624`, one line per finding.**\n\n- **In scope, over-bar** · head SHA:bc6370624 · review 5186656292 · `.agent/skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md:154` · item 1 of 3 · Cured in `SHA:fa54733b7`: \"A pull request PDR-140 governs that lacks it has no bounded loop … (a code-class pull request is bounded by the review-round transitions and declares no intake)\".\n- **In scope, over-bar** · head SHA:bc6370624 · review 5186656292 · `.github/PULL_REQUEST_TEMPLATE.md:38` · item 2 of 3 · Cured in `SHA:fa54733b7`: the comment now says a finding whose proposed remedy falls outside the scope is dispositioned by Phase 4, the remedy discarded and the observation still priced.\n- **In scope, over-bar** · head SHA:bc6370624 · review 5186656292 · `.github/PULL_REQUEST_TEMPLATE.md:46` · thread PRRT_kwDORdPTys6hwrDe · the same finding as the Codex thread at this anchor, counted once; cured there.\n\nTally, epoch three: `SHA:bc6370624` raised 3 / cure-worthy 3, cured in a cure-only push.\n\n— Nettle guards Pistil (2de368)\n"
+        "body": "**Epoch three, round one — Copilot's suppressed findings on `SHA:bc6370624`, one line per finding.**\n\n- **In scope, over-bar** · head SHA:bc6370624 · review 5186656292 · `.agent/skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md:154` · item 1 of 3 · Cured in `SHA:fa54733b7`: \"A pull request PDR-140 governs that lacks it has no bounded loop … (a code-class pull request is bounded by the review-round transitions and declares no intake)\".\n- **In scope, over-bar** · head SHA:bc6370624 · review 5186656292 · `.github/PULL_REQUEST_TEMPLATE.md:38` · item 2 of 3 · Cured in `SHA:fa54733b7`: the comment now says a finding whose proposed remedy falls outside the scope is dispositioned by Phase 4, the remedy discarded and the observation still priced.\n- **In scope, over-bar** · head SHA:bc6370624 · review 5186656292 · `.github/PULL_REQUEST_TEMPLATE.md:46` · thread PRRT_kwDORdPTys6hwrDe · the same finding as the Codex thread at this anchor, counted once; cured there.\n\nTally, epoch three: `SHA:bc6370624` raised 3 / cure-worthy 3, cured in a cure-only push.\n\n— Probe guards Fixture (000000)\n"
       },
       {
         "databaseId": 5646592361,

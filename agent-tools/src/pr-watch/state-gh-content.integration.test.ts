@@ -23,7 +23,7 @@ const COPILOT = 'copilot-pull-request-reviewer';
 const OPEN_VIEW: StateViewSeed = {
   number: 7,
   url: 'https://github.com/acme/widgets/pull/7',
-  author: { login: 'app/el-graphael' },
+  author: { login: 'app/example-bot' },
   state: 'OPEN',
   isDraft: false,
   mergeable: 'MERGEABLE',
@@ -161,7 +161,7 @@ describe('readPrStateReading — the rounds asked of each reviewer', () => {
     const trigger = {
       id: 'IC_2',
       url: 'https://github.com/acme/widgets/pull/42#issuecomment-2',
-      author: { login: 'el-graphael' },
+      author: { login: 'example-bot' },
       body: '@codex review',
       createdAt: '2026-07-21T12:30:00Z',
       lastEditedAt: null,

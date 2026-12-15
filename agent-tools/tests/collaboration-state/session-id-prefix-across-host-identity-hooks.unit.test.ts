@@ -4,7 +4,7 @@ import { planClaudeSessionIdentityHook } from '../../src/claude/session-identity
 import { planCodexSessionIdentityHook } from '../../src/codex/session-identity-hook';
 import { sessionIdPrefix } from '../../src/collaboration-state/identity';
 
-// Literal expectations, never derived: the prefix is the PDR-125 cross-estate
+// Literal expectations, never derived: the prefix is the identity
 // join key, so a derivation change (width, casing, normalisation) must turn
 // this table red. An assertion computed from sessionIdPrefix itself would move
 // with the change and stay green.

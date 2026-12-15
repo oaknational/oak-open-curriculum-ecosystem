@@ -71,7 +71,7 @@ describe('renderStatusline — usage on the model row', () => {
           fiveHourPercentage: 19,
           sevenDayPercentage: 14,
           branch: 'main',
-          dir: 'castr',
+          dir: 'example-dir',
         },
         { logo },
       );
@@ -80,8 +80,8 @@ describe('renderStatusline — usage on the model row', () => {
       expect(modelRow.indexOf('Opus 4.8')).toBeLessThan(modelRow.indexOf('ctx:61%'));
       expect(modelRow.indexOf('ctx:61%')).toBeLessThan(modelRow.indexOf('s:19%'));
       expect(modelRow.indexOf('s:19%')).toBeLessThan(modelRow.indexOf('w:14%'));
-      expect(lineWith(out, 'castr')).not.toContain('ctx:');
-      expect(lineWith(out, 'castr')).not.toContain('s:');
+      expect(lineWith(out, 'example-dir')).not.toContain('ctx:');
+      expect(lineWith(out, 'example-dir')).not.toContain('s:');
     },
   );
 
@@ -244,14 +244,13 @@ describe('renderStatusline — error and context usage', () => {
   });
 });
 
-describe('renderStatusline — identity shows the session join key (inter-Practice WS3)', () => {
-  // One agent can carry a different name per estate (per-repo derivations); the
-  // session_id_prefix is the only cross-repo join key, so the identity segment
-  // renders it beside the name. Under the PDR-125 clause-5 shape rule (as
-  // amended 2026-08-01) the statusline is the worked single-identity example
-  // and a DELIBERATE hold-out: it renders one identity and is the operator's
-  // paste source for the join key, so it shows the BARE prefix, never the
-  // multi-identity visual-disambiguator token.
+describe('renderStatusline — identity shows the session join key', () => {
+  // One agent can carry a different name per repository; the session_id_prefix
+  // is the join key, so the identity segment renders it beside the name. The
+  // statusline is the single-identity view and a DELIBERATE hold-out: it
+  // renders one identity and is the operator's paste source for the join key,
+  // so it shows the BARE prefix, never the multi-identity visual-disambiguator
+  // token.
   it('renders the name with the session_id_prefix', () => {
     const out = renderStatusline({
       ...base,

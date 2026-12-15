@@ -9,7 +9,7 @@ import pr138 from './fixtures/pr-138-harvest.json' with { type: 'json' };
 const COPILOT = 'copilot-pull-request-reviewer';
 const CODEX = 'chatgpt-codex-connector';
 const EXPECTED = [COPILOT, CODEX];
-const SIGNATURE = '\n\n— Nettle guards Pistil (2de368)';
+const SIGNATURE = '\n\n— Probe guards Fixture (000000)';
 
 const firstHead = (harvest: RecordedHarvest) => harvest.commits[0]?.oid ?? '';
 
@@ -34,7 +34,7 @@ const review = (
 // Posted after every review the #138 recording carries (a batch reaches only items that predate it).
 const comment = (databaseId: number, body: string, createdAt = '2026-09-13T00:00:00Z') => ({
   databaseId,
-  author: 'el-graphael',
+  author: 'example-bot',
   createdAt,
   body: `${body}${SIGNATURE}`,
 });
@@ -323,7 +323,7 @@ describe('buildRows — the invariant: nothing the recording does not prove sett
         {
           databaseId: 7,
           reviewId: 'PRR_r2',
-          author: 'el-graphael',
+          author: 'example-bot',
           createdAt: '2026-09-12T12:01:00Z',
           body: `**Over-bar**. Cured.${SIGNATURE}`,
         },
@@ -376,7 +376,7 @@ describe('buildRows — the invariant: nothing the recording does not prove sett
     const harvest = parseRecordedHarvest(pr138);
     const head = firstHead(harvest);
     const reviewerLatest = harvest.reviews
-      .filter((candidate) => candidate.commitOid === head && candidate.author !== 'el-graphael')
+      .filter((candidate) => candidate.commitOid === head && candidate.author !== 'example-bot')
       .map((candidate) => Date.parse(candidate.submittedAt))
       .reduce((max, value) => Math.max(max, value), 0);
     const peerReview = review({

@@ -5,11 +5,14 @@ Recorded harvests for the `pr-tally` command's tests (the delivery node
 files — the tally builder's, the settlement suite, and the corpus suite that reads them through
 the whole instrument; the unit suites take literal inputs; tests never call GitHub.
 
-Two edits apply to every harvest: a person's account name is replaced with `a-person`,
-wherever it appears, as a login, in a branch name or in a comment body; and the repository's
+Three edits apply to every harvest: a person's account name is replaced with `a-person`,
+wherever it appears, as a login, in a branch name or in a comment body; the repository's
 owner, name and default branch are replaced with `example-org`, `example-repo` and `trunk`,
-wherever they appear, in a field, a link or a comment body. The accounts that review bots and
-agents post under are as recorded.
+wherever they appear, in a field, a link or a comment body; and the account the agent seats
+post under is replaced with `example-bot`, and the Director seat's name and session prefix
+with `Probe guards Fixture` and `000000`, each by a string of the same length, so every
+recorded comment keeps its length. One branch name in a #135 comment body is
+`chore/example-2026-09-02`, of the recorded name's length. The accounts the review bots post under are as recorded.
 
 ## `pr-135-harvest.json`
 
@@ -139,14 +142,14 @@ What the corpus carries, each claim checked against the JSON with `jq` on 2026-0
   findings; five Codex review bodies, all boilerplate — there is NO Codex body-only item in
   this corpus (every Codex finding on #135 is a thread), so that shape takes a fixture of its
   own at todo 1;
-- seventeen seat thread replies (author `el-graphael`). Every one opens with a bar marker
+- seventeen seat thread replies (author `example-bot`). Every one opens with a bar marker
   that satisfies the closed grammar (fourteen over-bar, three below-bar: `3996143642`,
   `3996223154`, `3996223195`). Five over-bar replies name no prong (`3996143427`,
   `3996143456`, `3996143594`, `3996188479`, `3996188520`). One reply carries the literal
   `Rejected` (`3996143642`); the two final below-bar replies carry no disposition verb and
   end "No write" (`3996223154`, `3996223195`); no `Routed to` example is recorded. The
   count reads the marker only, so all seventeen count;
-- every one of those seventeen replies ends `— Nettle guards Pistil (2de368), Director`. The
+- every one of those seventeen replies ends `— Probe guards Fixture (000000), Director`. The
   ratified self-reply predicate (`agent-tools/src/pr-watch/reviewer-legs.ts`,
   `SIGNATURE_SUFFIX`) requires the final line to END with the `(<six hex>)` prefix, so the
   role suffix makes every recorded reply read as NOT signed under the current code. The
@@ -154,7 +157,7 @@ What the corpus carries, each claim checked against the JSON with `jq` on 2026-0
   amendment, or treat this corpus's replies as unsigned;
 - ten issue comments: `a-person`'s handback and its correction (`5644831605`,
   `5644834828`), a Codex summary and a Sonar badge, none dispositioning anything; and six
-  by `el-graphael` — two resume-state records and the late intake declaration
+  by `example-bot` — two resume-state records and the late intake declaration
   (`5644727301`, `5644730066`, `5645756283`), which disposition nothing, and three body-only
   disposition comments (`5645760733`, `5645857878`, `5645946537`) that batch findings from
   several heads under prose headings and tables, predating the one-line-per-finding form —

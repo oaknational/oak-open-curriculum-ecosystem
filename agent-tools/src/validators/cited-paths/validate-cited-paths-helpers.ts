@@ -6,11 +6,10 @@
  * pattern record, a skill at a sub-agent template, a directive at a
  * reference. When the target is absent the citation is a latent refusal — a
  * seat follows it and finds nothing. On 2026-09-13 forty such targets were
- * cited from twenty live files after a lineage transplant, and no gate saw
- * them: `validate-markdown-links` skips code spans by design. This helper is
- * the recur-proof half of the cure. Extraction lives in
- * `extract-path-citations.ts`; this module resolves each citation through an
- * injected existence check so it stays pure.
+ * cited from twenty live files, and no gate saw them: `validate-markdown-links`
+ * skips code spans by design. This helper is the recur-proof half of the cure.
+ * Extraction lives in `extract-path-citations.ts`; this module resolves each
+ * citation through an injected existence check so it stays pure.
  *
  * @packageDocumentation
  */
@@ -55,28 +54,26 @@ export function findMissingPathCitations(
 }
 
 /**
- * The phrase an import provenance uses to name a path in the tree a surface was imported
- * from. A citation on such a line (or one wrapped from the previous line) names a foreign
- * tree by design and is never resolved against this repository (PDR-142: the record of where
- * a surface came from is the record; the cited-paths gate checks this repository's own
- * citations).
+ * The phrase a provenance line uses before a path that is not in this repository. The
+ * first code span after it, on the phrase's line or the one after, is never resolved
+ * against this repository: the cited-paths gate checks this repository's own citations.
  */
-const FOREIGN_TREE_PHRASE = 'source repo-relative path';
+const PROVENANCE_PHRASE = 'source repo-relative path';
 
 /**
- * Whether this citation is the provenance target: the first code span after the foreign-tree
+ * Whether this citation is the provenance target: the first code span after the provenance
  * phrase, on the phrase's line or the one after it. Any other citation in that window is a
  * local citation and resolves as usual.
  */
-function namesForeignTree(lines: readonly string[], line: number, match: string): boolean {
+function namesProvenanceTarget(lines: readonly string[], line: number, match: string): boolean {
   const previous = line >= 2 ? (lines[line - 2] ?? '') : '';
   const current = lines[line - 1] ?? '';
   const joined = `${previous} ${current}`.replaceAll(/\s+/g, ' ');
-  const phraseAt = joined.indexOf(FOREIGN_TREE_PHRASE);
+  const phraseAt = joined.indexOf(PROVENANCE_PHRASE);
   if (phraseAt === -1) {
     return false;
   }
-  const afterPhrase = joined.slice(phraseAt + FOREIGN_TREE_PHRASE.length);
+  const afterPhrase = joined.slice(phraseAt + PROVENANCE_PHRASE.length);
   const firstSpan = /`([^`]+)`/.exec(afterPhrase);
   return firstSpan !== null && firstSpan[1] === match;
 }
@@ -87,7 +84,7 @@ function missingCitationsInFile(
 ): readonly MissingPathFinding[] {
   const lines = file.content.split('\n');
   return extractPathCitations(file.content)
-    .filter((citation) => !namesForeignTree(lines, citation.line, citation.match))
+    .filter((citation) => !namesProvenanceTarget(lines, citation.line, citation.match))
     .filter((citation) => !resolves(citation.target))
     .map((citation) => ({
       path: file.path,

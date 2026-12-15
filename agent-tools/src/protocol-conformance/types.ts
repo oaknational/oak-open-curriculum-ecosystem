@@ -1,12 +1,10 @@
 /**
- * WS0c — the protocol-conformance self-report (PDR-125 §Conformance).
+ * WS0c — the protocol-conformance self-report.
  *
  * "Speaks the protocol" is recomputable, never asserted: this module
- * RECOMPUTES the estate's tier from artefacts and gates on every run and
- * compares it against the tier floor the estate declares in
- * `.agent/practice-core/protocol.json`. The portable spec (the five-item
- * floor and tier ladder) is identical across estates; the detector
- * anchors below are this estate's phenotype.
+ * RECOMPUTES the repository's tier from artefacts and gates on every run and
+ * compares it against the tier floor the repository declares in
+ * `.agent/practice-core/protocol.json` (a five-item floor and a tier ladder).
  */
 
 export type ProtocolTier = 'none' | 'tier-0' | 'tier-1';

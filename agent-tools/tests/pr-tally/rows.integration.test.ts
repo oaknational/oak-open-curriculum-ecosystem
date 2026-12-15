@@ -10,7 +10,7 @@ import pr138 from './fixtures/pr-138-harvest.json' with { type: 'json' };
 const COPILOT = 'copilot-pull-request-reviewer';
 const CODEX = 'chatgpt-codex-connector';
 const EXPECTED = [COPILOT, CODEX];
-const SIGNATURE = '\n\n— Nettle guards Pistil (2de368)';
+const SIGNATURE = '\n\n— Probe guards Fixture (000000)';
 
 const short = (oid: string) => oid.slice(0, 9);
 
@@ -221,7 +221,7 @@ describe('buildRows — one row per settled head, in branch order, counts from r
     });
     const disposition = {
       databaseId: 9000003,
-      author: 'el-graphael',
+      author: 'example-bot',
       createdAt: '2026-09-12T12:30:00Z',
       body: `**In scope, over-bar** · head SHA:${head.slice(0, 9)} · review 9000002 · \`docs/a.md:1\` · Name the thing · Cured in SHA:deadbeef0.${SIGNATURE}`,
     };
@@ -242,7 +242,7 @@ describe('buildRows — one row per settled head, in branch order, counts from r
     const head = firstHead(harvest);
     const batched = {
       databaseId: 9000004,
-      author: 'el-graphael',
+      author: 'example-bot',
       createdAt: '2026-09-13T00:00:00Z',
       body: `## Suppressed findings on SHA:${head.slice(0, 9)}, reconciled\n\n**Below-bar** — all four, no reader acts on them.${SIGNATURE}`,
     };
@@ -320,12 +320,12 @@ describe('buildRows — one row per settled head, in branch order, counts from r
     const harvest = parseRecordedHarvest(pr138);
     const head = harvest.commits.at(-1)?.oid ?? '';
     const reviewerLatest = harvest.reviews
-      .filter((candidate) => candidate.commitOid === head && candidate.author !== 'el-graphael')
+      .filter((candidate) => candidate.commitOid === head && candidate.author !== 'example-bot')
       .map((candidate) => Date.parse(candidate.submittedAt))
       .reduce((max, value) => Math.max(max, value), 0);
     const replyReview = review({
       id: 'PRR_reply',
-      author: 'el-graphael',
+      author: 'example-bot',
       commitOid: head,
       submittedAt: new Date(reviewerLatest + 30 * 60 * 1000).toISOString(),
     });
@@ -334,7 +334,7 @@ describe('buildRows — one row per settled head, in branch order, counts from r
     const signedReply = {
       databaseId: 2,
       reviewId: 'PRR_reply',
-      author: 'el-graphael',
+      author: 'example-bot',
       createdAt: replyReview.submittedAt,
       body: `**Below-bar** — no.${SIGNATURE}`,
     };
@@ -405,7 +405,7 @@ describe('buildRows — one row per settled head, in branch order, counts from r
         {
           databaseId: 4,
           reviewId: 'PRR_r',
-          author: 'el-graphael',
+          author: 'example-bot',
           createdAt: '2026-09-12T12:01:00Z',
           body: `**Over-bar**. Cured.${SIGNATURE}`,
         },
@@ -413,7 +413,7 @@ describe('buildRows — one row per settled head, in branch order, counts from r
     };
     const declared = {
       databaseId: 9000006,
-      author: 'el-graphael',
+      author: 'example-bot',
       createdAt: '2026-09-12T12:30:00Z',
       body: `**Over-bar** · head SHA:${head.slice(0, 9)} · review 9000005 · \`docs/a.md:7\` · thread PRRT_same · counted once.${SIGNATURE}`,
     };

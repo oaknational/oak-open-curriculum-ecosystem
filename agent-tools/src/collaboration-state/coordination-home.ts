@@ -20,10 +20,9 @@ export interface ResolveCoordinationHomeOptions {
    * and is validated loudly (existence + a recognisable collaboration
    * substrate); `undefined` preserves git-native behaviour byte-for-byte. An
    * empty string is a malformed declaration, not absence — it fails loudly.
-   * The inter-Practice protocol's resolution order is
-   * explicit flag, then declared home, then git-native — the explicit-flag
-   * leg lives at call sites (`repoRoot ?? resolveCoordinationHome(...)`),
-   * which never consult this resolver when an explicit value is given.
+   * The resolution order is explicit flag, then declared home, then
+   * git-native — the explicit-flag leg lives at call sites
+   * (`repoRoot ?? resolveCoordinationHome(...)`), which never consult this resolver when an explicit value is given.
    */
   readonly coordinationHomeEnv?: string;
   /**
@@ -94,8 +93,8 @@ export function describeGitFailure(cause: unknown): string {
  *
  * A **declared** home (`PRACTICE_COORDINATION_HOME`, injected via
  * `options.coordinationHomeEnv`) wins over git-native resolution — the
- * inter-Practice arrangement where the session's worktree lives in one repo
- * while its coordination home lives in another. A declared home that does not
+ * case where the session's worktree lives in one repository while its
+ * coordination home lives in another. A declared home that does not
  * exist or holds no recognisable collaboration substrate is a loud failure,
  * never a silent fallback to git-native resolution.
  *

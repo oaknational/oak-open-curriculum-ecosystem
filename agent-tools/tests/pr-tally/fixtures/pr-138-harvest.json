@@ -100,10 +100,10 @@
             {
               "databaseId": 3996394976,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T13:56:27Z",
-              "body": "**In scope, over-bar** (prong two: todo 1's parser is built from this paragraph, and as written it could not bind a body-only disposition to its round or item without reading prose — the invariant the node forbids breaking). The observation is right on both counts: the format named no reference for body-only dispositions, and the fixture's two reconciliation comments batch several heads under prose headings. Cured in `SHA:84dd6291b` for the part in this pull request's scope: the paragraph now requires a body-only disposition to be an issue comment with one line per finding — the marker, the reference `head SHA:<sha> · <path>:<line>` (the review body's own anchor), the disposition sentence — and says that a comment without the reference, or batched under headings, reads as \"manual tally required\" for those items. The remedy's second half — making the fixture conform — is out of scope by the declaration (the fixture is a recording, not edited); instead the README names those two comments as the corpus's manual-tally case, which criterion 5 needs covered anyway, and the thread replies as its marked case. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong two: todo 1's parser is built from this paragraph, and as written it could not bind a body-only disposition to its round or item without reading prose — the invariant the node forbids breaking). The observation is right on both counts: the format named no reference for body-only dispositions, and the fixture's two reconciliation comments batch several heads under prose headings. Cured in `SHA:84dd6291b` for the part in this pull request's scope: the paragraph now requires a body-only disposition to be an issue comment with one line per finding — the marker, the reference `head SHA:<sha> · <path>:<line>` (the review body's own anchor), the disposition sentence — and says that a comment without the reference, or batched under headings, reads as \"manual tally required\" for those items. The remedy's second half — making the fixture conform — is out of scope by the declaration (the fixture is a recording, not edited); instead the README names those two comments as the corpus's manual-tally case, which criterion 5 needs covered anyway, and the thread replies as its marked case. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSVSUg",
                 "databaseId": 5186605650,
@@ -148,10 +148,10 @@
             {
               "databaseId": 3996395035,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T13:56:28Z",
-              "body": "**In scope, over-bar** (prong two: the parser reads this grammar and the corpus it must accept uses the code span). Cured in `SHA:84dd6291b`: the paragraph now says the SHA token is the `SHA:` prefix and seven to forty hex characters, bare or inside a code span, both valid. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong two: the parser reads this grammar and the corpus it must accept uses the code span). Cured in `SHA:84dd6291b`: the paragraph now says the SHA token is the `SHA:` prefix and seven to forty hex characters, bare or inside a code span, both valid. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSVSbw",
                 "databaseId": 5186605679,
@@ -196,10 +196,10 @@
             {
               "databaseId": 3996395079,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T13:56:29Z",
-              "body": "**In scope, over-bar** (prong one: a reader re-recording a larger pull request with this query would get a silently truncated fixture and trust it). Cured in `SHA:84dd6291b`: every connection in the query now selects `pageInfo { hasNextPage endCursor }`, and the README states the procedure — while any `hasNextPage` is true, re-query that connection with `after: \"<endCursor>\"` and concatenate its `nodes`, the nested thread `comments` connection included, before unwrapping; a truncated recording is not a fixture. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong one: a reader re-recording a larger pull request with this query would get a silently truncated fixture and trust it). Cured in `SHA:84dd6291b`: every connection in the query now selects `pageInfo { hasNextPage endCursor }`, and the README states the procedure — while any `hasNextPage` is true, re-query that connection with `after: \"<endCursor>\"` and concatenate its `nodes`, the nested thread `comments` connection included, before unwrapping; a truncated recording is not a fixture. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSVSkg",
                 "databaseId": 5186605714,
@@ -244,10 +244,10 @@
             {
               "databaseId": 3996421644,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:08:20Z",
-              "body": "**In scope, over-bar** (prong two: the parser is built from this grammar, and head plus anchor collides on exactly the two-findings-at-one-anchor case criterion 5 requires). Cured in `SHA:db67da4d5`: the reference is now `head SHA:<sha> · <path>:<line> · <item>`, where the item key is a Codex item's bold heading, a Copilot suppressed item's ordinal in its block (`item 3 of 6`), or `thread <id>` when the body item restates an inline thread at that anchor and is counted once. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong two: the parser is built from this grammar, and head plus anchor collides on exactly the two-findings-at-one-anchor case criterion 5 requires). Cured in `SHA:db67da4d5`: the reference is now `head SHA:<sha> · <path>:<line> · <item>`, where the item key is a Codex item's bold heading, a Copilot suppressed item's ordinal in its block (`item 3 of 6`), or `thread <id>` when the body item restates an inline thread at that anchor and is counted once. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSXCQg",
                 "databaseId": 5186634306,
@@ -292,10 +292,10 @@
             {
               "databaseId": 3996421680,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:08:22Z",
-              "body": "**In scope, over-bar** (prong one: a reader trusting the coverage claim would believe the Codex body-only path exercised). Verified against the JSON: five Codex review bodies, none carrying a badge item; every Codex finding on #135 is a thread. The README's claim was mine and untested. Cured in `SHA:db67da4d5` for the in-scope half: the README now says there is no Codex body-only item in this corpus and that the shape takes a fixture of its own at todo 1. Adding a second recorded fixture here is outside the declared scope (the fixture is one recording of #135); it is named for todo 1, which consumes the fixtures. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong one: a reader trusting the coverage claim would believe the Codex body-only path exercised). Verified against the JSON: five Codex review bodies, none carrying a badge item; every Codex finding on #135 is a thread. The README's claim was mine and untested. Cured in `SHA:db67da4d5` for the in-scope half: the README now says there is no Codex body-only item in this corpus and that the shape takes a fixture of its own at todo 1. Adding a second recorded fixture here is outside the declared scope (the fixture is one recording of #135); it is named for todo 1, which consumes the fixtures. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSXCZw",
                 "databaseId": 5186634343,
@@ -340,10 +340,10 @@
             {
               "databaseId": 3996421722,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:08:23Z",
-              "body": "**In scope, over-bar** (prong one: the provenance claim said the file came from a query the file did not match). Cured in `SHA:db67da4d5`: the fixture is re-recorded from the merged, unchanging #135 with `pageInfo` selected on every connection — the same 7/17/26/10 counts, twenty-one `pageInfo` objects, every `hasNextPage` false — so the README's query and the file agree and exhaustion is recorded in the file rather than asserted. Evidence class RUN (the re-recording) and READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong one: the provenance claim said the file came from a query the file did not match). Cured in `SHA:db67da4d5`: the fixture is re-recorded from the merged, unchanging #135 with `pageInfo` selected on every connection — the same 7/17/26/10 counts, twenty-one `pageInfo` objects, every `hasNextPage` false — so the README's query and the file agree and exhaustion is recorded in the file rather than asserted. Evidence class RUN (the re-recording) and READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSXClg",
                 "databaseId": 5186634390,
@@ -388,10 +388,10 @@
             {
               "databaseId": 3996493811,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:26:33Z",
-              "body": "**In scope, over-bar** (prong one: a reader of the README, and todo 1's test, would assert terminal success from a corpus the contract reads as manual). Correct, and the same finding as the Codex thread at this anchor (counted once). Cured in `SHA:a1ec078e2`: the README now says the final head's two thread findings carry marked below-bar replies while its eight suppressed items are dispositioned only inside the batched comment `5645946537`, so the machine reading is \"manual tally required\" for those eight, not terminal success; a fixture test asserts the manual verdict. Evidence class READ, checked with `jq`.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong one: a reader of the README, and todo 1's test, would assert terminal success from a corpus the contract reads as manual). Correct, and the same finding as the Codex thread at this anchor (counted once). Cured in `SHA:a1ec078e2`: the README now says the final head's two thread findings carry marked below-bar replies while its eight suppressed items are dispositioned only inside the batched comment `5645946537`, so the machine reading is \"manual tally required\" for those eight, not terminal success; a fixture test asserts the manual verdict. Evidence class READ, checked with `jq`.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSbFcw",
                 "databaseId": 5186700659,
@@ -436,10 +436,10 @@
             {
               "databaseId": 3996493920,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:26:34Z",
-              "body": "**In scope, over-bar** (prong one: the provenance claim did not match the file). Cured in `SHA:db67da4d5`, the push before this thread was harvested: the fixture was re-recorded with `pageInfo` on every connection (twenty-one `pageInfo` objects, every `hasNextPage` false), so the query and the file agree. Evidence class RUN and READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong one: the provenance claim did not match the file). Cured in `SHA:db67da4d5`, the push before this thread was harvested: the fixture was re-recorded with `pageInfo` on every connection (twenty-one `pageInfo` objects, every `hasNextPage` false), so the query and the file agree. Evidence class RUN and READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSbFzQ",
                 "databaseId": 5186700749,
@@ -484,10 +484,10 @@
             {
               "databaseId": 3996494072,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:26:36Z",
-              "body": "**In scope, over-bar** (prong one: the README understated the corpus's manual-tally cases). Verified with `jq`: comment `5645857878` carries a table dispositioning body-only findings including the report's `:194` and `:206`. Cured in `SHA:a1ec078e2`: the README names three body-only disposition comments (`5645760733`, `5645857878`, `5645946537`) and the three seat comments that disposition nothing. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong one: the README understated the corpus's manual-tally cases). Verified with `jq`: comment `5645857878` carries a table dispositioning body-only findings including the report's `:194` and `:206`. Cured in `SHA:a1ec078e2`: the README names three body-only disposition comments (`5645760733`, `5645857878`, `5645946537`) and the three seat comments that disposition nothing. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSbGhA",
                 "databaseId": 5186700932,
@@ -532,10 +532,10 @@
             {
               "databaseId": 3996494186,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:26:37Z",
-              "body": "**In scope, over-bar** (prong two: a containment test would let `**Not over-bar**` count as over-bar and move the verdict). Cured in `SHA:a1ec078e2`: the marker is a bold span whose text contains exactly one of the tokens `over-bar` or `below-bar` and no other bar token; `**Not over-bar**` and `**Below-bar, not over-bar**` read as no marker. Checked against the corpus: all seventeen recorded replies still satisfy the closed grammar. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong two: a containment test would let `**Not over-bar**` count as over-bar and move the verdict). Cured in `SHA:a1ec078e2`: the marker is a bold span whose text contains exactly one of the tokens `over-bar` or `below-bar` and no other bar token; `**Not over-bar**` and `**Below-bar, not over-bar**` read as no marker. Checked against the corpus: all seventeen recorded replies still satisfy the closed grammar. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSbG7A",
                 "databaseId": 5186701036,
@@ -580,10 +580,10 @@
             {
               "databaseId": 3996494313,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:26:38Z",
-              "body": "**In scope, over-bar** (prong two: two reviews by one reviewer on one head — a re-request without a push, which this very pull request has done — leave head plus anchor plus ordinal ambiguous). Cured in `SHA:a1ec078e2`: the reference is `head SHA:<sha> · review <id> · <path>:<line> · <item>`, the review's own id first. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong two: two reviews by one reviewer on one head — a re-request without a push, which this very pull request has done — leave head plus anchor plus ordinal ambiguous). Cured in `SHA:a1ec078e2`: the reference is `head SHA:<sha> · review <id> · <path>:<line> · <item>`, the review's own id first. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSbHRw",
                 "databaseId": 5186701127,
@@ -628,10 +628,10 @@
             {
               "databaseId": 3996494420,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:26:39Z",
-              "body": "**In scope, over-bar**, the same finding as the Copilot thread at this anchor (counted once). Cured in `SHA:a1ec078e2` as described there: the final head's machine reading is manual for its eight suppressed items; the terminal-success reading is the seat's human tally on the PR, and the fixture test asserts the manual verdict. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar**, the same finding as the Copilot thread at this anchor (counted once). Cured in `SHA:a1ec078e2` as described there: the final head's machine reading is manual for its eight suppressed items; the terminal-success reading is the seat's human tally on the PR, and the fixture test asserts the manual verdict. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSbHkQ",
                 "databaseId": 5186701201,
@@ -664,7 +664,7 @@
                 "login": "copilot-pull-request-reviewer"
               },
               "createdAt": "2026-09-12T14:15:17Z",
-              "body": "The recorded seat replies end their signature as `— Nettle guards Pistil (2de368), Director`, but the existing self-reply predicate requires the final line to end exactly in `(<six lowercase hex>)` (`agent-tools/src/pr-watch/reviewer-legs.ts:125-130`). Consequently these 17 replies are not recognised as signed self-replies and will not be excluded from the raised count/quiet-window as this fixture and the README claim. Either record the canonical bare-prefix signature or explicitly extend the parser and its tests to accept this exact role suffix while preserving the recorded corpus.",
+              "body": "The recorded seat replies end their signature as `— Probe guards Fixture (000000), Director`, but the existing self-reply predicate requires the final line to end exactly in `(<six lowercase hex>)` (`agent-tools/src/pr-watch/reviewer-legs.ts:125-130`). Consequently these 17 replies are not recognised as signed self-replies and will not be excluded from the raised count/quiet-window as this fixture and the README claim. Either record the canonical bare-prefix signature or explicitly extend the parser and its tests to accept this exact role suffix while preserving the recorded corpus.",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSYlog",
                 "databaseId": 5186659746,
@@ -676,10 +676,10 @@
             {
               "databaseId": 3996494505,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:26:40Z",
-              "body": "**In scope, over-bar** (prong two: the README claimed the replies are excluded as signed self-replies, and under the ratified predicate they are not). Verified: all seventeen end `— Nettle guards Pistil (2de368), Director`, and `SIGNATURE_SUFFIX` requires the line to end with the six-hex prefix. Cured in `SHA:a1ec078e2` for what this pull request owns: the format paragraph names the signature as `reviewer-legs.ts` defines it (final line ends with the prefix, nothing after), the README states that every recorded reply carries the role suffix and therefore reads as NOT signed under the current code, and the node's ledger records the pickup question for todo 1 — widen the predicate by dated amendment or treat this corpus's replies as unsigned. The recording is not edited (it is a recording) and the parser is todo 1's, so neither of the thread's two alternatives is taken here. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong two: the README claimed the replies are excluded as signed self-replies, and under the ratified predicate they are not). Verified: all seventeen end `— Probe guards Fixture (000000), Director`, and `SIGNATURE_SUFFIX` requires the line to end with the six-hex prefix. Cured in `SHA:a1ec078e2` for what this pull request owns: the format paragraph names the signature as `reviewer-legs.ts` defines it (final line ends with the prefix, nothing after), the README states that every recorded reply carries the role suffix and therefore reads as NOT signed under the current code, and the node's ledger records the pickup question for todo 1 — widen the predicate by dated amendment or treat this corpus's replies as unsigned. The recording is not edited (it is a recording) and the parser is todo 1's, so neither of the thread's two alternatives is taken here. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSbH1w",
                 "databaseId": 5186701271,
@@ -724,10 +724,10 @@
             {
               "databaseId": 3996536227,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:41:09Z",
-              "body": "**In scope, over-bar** (prong two: a parser built from a containment test would count a negated span). The same finding as the Copilot thread at this anchor (counted once). Cured in `SHA:33cca25bc`: the grammar is an accepted pattern, not a containment test — the span's ENTIRE text is an optional `In scope, ` / `Out of scope, ` prefix, then exactly `Over-bar` or `Below-bar`, then an optional ` on prong one` / ` on prong two`, then an optional full stop, and nothing else; `**Not over-bar**` and any span with other words read as no marker. Checked with `jq`: the corpus's seventeen spans are `Over-bar` (11), `Below-bar` (3), `Over-bar on prong one`, `Over-bar on prong two`, `Over-bar on prong two.` — all match. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong two: a parser built from a containment test would count a negated span). The same finding as the Copilot thread at this anchor (counted once). Cured in `SHA:33cca25bc`: the grammar is an accepted pattern, not a containment test — the span's ENTIRE text is an optional `In scope, ` / `Out of scope, ` prefix, then exactly `Over-bar` or `Below-bar`, then an optional ` on prong one` / ` on prong two`, then an optional full stop, and nothing else; `**Not over-bar**` and any span with other words read as no marker. Checked with `jq`: the corpus's seventeen spans are `Over-bar` (11), `Below-bar` (3), `Over-bar on prong one`, `Over-bar on prong two`, `Over-bar on prong two.` — all match. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSf6Vg",
                 "databaseId": 5186779734,
@@ -760,7 +760,7 @@
                 "login": "chatgpt-codex-connector"
               },
               "createdAt": "2026-09-12T14:32:29Z",
-              "body": "**<sub><sub>![P2 Badge](https://img.shields.io/badge/P2-yellow?style=flat)</sub></sub>  Match disposition signatures to the live predicate**\n\nWhen a seat signs with the visual-disambiguator form that `isSignedSelfReply` accepts, such as `(2de368-ABC)`, this new contract instead says the signature must end immediately after the six-hex prefix. If todo 1 follows this text, `pr-tally` and `pr-watch` will disagree about whether the same reply is self-authored, allowing the tally to count a disposition as a raised finding and move its quiet-window anchor; document the predicate's optional `-hex3` arm or change both surfaces together. [.agent/rules/documentation-hygiene.mdL11-L15](https://github.com/example-org/example-repo/blob/a1ec078e24c32c398ff3f2ac70e586c93f8e2d55/.agent/rules/documentation-hygiene.md#L11-L15)\n\nUseful? React with 👍 / 👎.",
+              "body": "**<sub><sub>![P2 Badge](https://img.shields.io/badge/P2-yellow?style=flat)</sub></sub>  Match disposition signatures to the live predicate**\n\nWhen a seat signs with the visual-disambiguator form that `isSignedSelfReply` accepts, such as `(000000-ABC)`, this new contract instead says the signature must end immediately after the six-hex prefix. If todo 1 follows this text, `pr-tally` and `pr-watch` will disagree about whether the same reply is self-authored, allowing the tally to count a disposition as a raised finding and move its quiet-window anchor; document the predicate's optional `-hex3` arm or change both surfaces together. [.agent/rules/documentation-hygiene.mdL11-L15](https://github.com/example-org/example-repo/blob/a1ec078e24c32c398ff3f2ac70e586c93f8e2d55/.agent/rules/documentation-hygiene.md#L11-L15)\n\nUseful? React with 👍 / 👎.",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSc4vw",
                 "databaseId": 5186730175,
@@ -772,10 +772,10 @@
             {
               "databaseId": 3996536364,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:41:11Z",
-              "body": "**In scope, over-bar** (prong two: `pr-tally` and `pr-watch` would disagree on the same reply). Read first-hand: `SIGNATURE_SUFFIX` is `/\\([0-9a-f]{6}(?:-[0-9a-fA-F]{3})?\\)$/` and the unit tests accept `(92e9d6-9c1)` and `(22e835-DDA)`. The same finding as the Copilot thread at this anchor (counted once). Cured in `SHA:33cca25bc`: the paragraph names `isSignedSelfReply` as it stands, unchanged — the six-hex prefix or the token form with a three-hex tail of either case, nothing after — and the node's ledger row says the same. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong two: `pr-tally` and `pr-watch` would disagree on the same reply). Read first-hand: `SIGNATURE_SUFFIX` is `/\\([0-9a-f]{6}(?:-[0-9a-fA-F]{3})?\\)$/` and the unit tests accept `(92e9d6-9c1)` and `(22e835-DDA)`. The same finding as the Copilot thread at this anchor (counted once). Cured in `SHA:33cca25bc`: the paragraph names `isSignedSelfReply` as it stands, unchanged — the six-hex prefix or the token form with a three-hex tail of either case, nothing after — and the node's ledger row says the same. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSf6wA",
                 "databaseId": 5186779840,
@@ -820,10 +820,10 @@
             {
               "databaseId": 3996536487,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:41:14Z",
-              "body": "**In scope, over-bar** (prong two: the node would tell todo 1 its fixture obligation is met when the recorded corpus cannot prove that ordinary body-only dispositions yield counts). Correct by the node's own words — \"an end-to-end fixture produced by that workflow\". Cured in `SHA:33cca25bc`: todo 3 reads \"Partly landed\": the format and its projections are in, the skill step landed earlier, the fixture recorded so far predates the format and is the manual-tally corpus, and the conforming end-to-end fixture is STILL OWED before todo 1's first test — recorded from a pull request run under this format (#136 or #138, whose later dispositions already use the one-line form and the bare signature) once it merges. Recording it here would be a recording of an unmerged, moving pull request, so it is named as owed, not claimed. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong two: the node would tell todo 1 its fixture obligation is met when the recorded corpus cannot prove that ordinary body-only dispositions yield counts). Correct by the node's own words — \"an end-to-end fixture produced by that workflow\". Cured in `SHA:33cca25bc`: todo 3 reads \"Partly landed\": the format and its projections are in, the skill step landed earlier, the fixture recorded so far predates the format and is the manual-tally corpus, and the conforming end-to-end fixture is STILL OWED before todo 1's first test — recorded from a pull request run under this format (#136 or #138, whose later dispositions already use the one-line form and the bare signature) once it merges. Recording it here would be a recording of an unmerged, moving pull request, so it is named as owed, not claimed. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSf7Jg",
                 "databaseId": 5186779942,
@@ -868,10 +868,10 @@
             {
               "databaseId": 3996536304,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:41:10Z",
-              "body": "**In scope, over-bar**, the same finding as the Codex thread at this anchor (counted once). Cured in `SHA:33cca25bc` as described there: a positively closed accepted pattern; negation, a second token or any other words read as no marker. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar**, the same finding as the Codex thread at this anchor (counted once). Cured in `SHA:33cca25bc` as described there: a positively closed accepted pattern; negation, a second token or any other words read as no marker. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSf6hw",
                 "databaseId": 5186779783,
@@ -916,10 +916,10 @@
             {
               "databaseId": 3996536431,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:41:13Z",
-              "body": "**In scope, over-bar**, the same finding as the Codex thread at this anchor (counted once). Cured in `SHA:33cca25bc` as described there: the contract is the detector, token form and case rules included, not narrower than it. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar**, the same finding as the Codex thread at this anchor (counted once). Cured in `SHA:33cca25bc` as described there: the contract is the detector, token form and case rules included, not narrower than it. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSf69A",
                 "databaseId": 5186779892,
@@ -952,7 +952,7 @@
                 "login": "copilot-pull-request-reviewer"
               },
               "createdAt": "2026-09-12T14:32:43Z",
-              "body": "The JSON contains eight human-authored issue comments: the six listed `el-graphael` comments plus `a-person`'s handback/correction comments `5644831605` and `5644834828`. Calling only six \"seat issue comments\" makes the corpus inventory ambiguous; qualify this as `el-graphael`'s six or account for the two additional seat comments.",
+              "body": "The JSON contains eight human-authored issue comments: the six listed `example-bot` comments plus `a-person`'s handback/correction comments `5644831605` and `5644834828`. Calling only six \"seat issue comments\" makes the corpus inventory ambiguous; qualify this as `example-bot`'s six or account for the two additional seat comments.",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSc9ig",
                 "databaseId": 5186731402,
@@ -964,10 +964,10 @@
             {
               "databaseId": 3996536555,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:41:15Z",
-              "body": "**In scope, over-bar** (prong one: the inventory was wrong). Checked with `jq`: ten issue comments — six by `el-graphael`, two by `a-person` (`5644831605`, `5644834828`), one Codex summary, one Sonar badge. Cured in `SHA:33cca25bc`: the README lists all ten and says which disposition anything. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong one: the inventory was wrong). Checked with `jq`: ten issue comments — six by `example-bot`, two by `a-person` (`5644831605`, `5644834828`), one Codex summary, one Sonar badge. Cured in `SHA:33cca25bc`: the README lists all ten and says which disposition anything. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSf76A",
                 "databaseId": 5186780136,
@@ -1012,10 +1012,10 @@
             {
               "databaseId": 3996585109,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:57:49Z",
-              "body": "**In scope, over-bar** (prong two: todo 1's implementer following the paragraph literally would read every routine Codex round as manual, and the instrument could never reach terminal zero — checked against the corpus, which carries five such Codex bodies). Cured in `SHA:ebf90ac3b`, alone: an unmarked body is one carrying finding prose without the reviewer's markers; a reviewer's no-finding boilerplate (Codex's ordinary summary, a Copilot review with zero generated comments) carries no item and raises zero, never manual. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong two: todo 1's implementer following the paragraph literally would read every routine Codex round as manual, and the instrument could never reach terminal zero — checked against the corpus, which carries five such Codex bodies). Cured in `SHA:ebf90ac3b`, alone: an unmarked body is one carrying finding prose without the reviewer's markers; a reviewer's no-finding boilerplate (Codex's ordinary summary, a Copilot review with zero generated comments) carries no item and raises zero, never manual. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSlN_g",
                 "databaseId": 5186866686,
@@ -1060,10 +1060,10 @@
             {
               "databaseId": 3996585147,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:57:50Z",
-              "body": "**In scope, over-bar** on the observation, routed rather than cured: eleven of the seventeen recorded threads carry `line: null` (checked), and a harvest reading `line` alone would lose the anchor the deduplication needs. The remedy — widening the recording query and re-recording — is todo 1's harvest design, which this pull request's scope leaves to that lane. Routed to `.agent/plans/delivery/pr-tally.plan.md` §Review dispositions: todo 1's harvest reads `originalLine` and `originalStartLine` alongside `line` and re-records the corpus with the widened query at pickup. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** on the observation, routed rather than cured: eleven of the seventeen recorded threads carry `line: null` (checked), and a harvest reading `line` alone would lose the anchor the deduplication needs. The remedy — widening the recording query and re-recording — is todo 1's harvest design, which this pull request's scope leaves to that lane. Routed to `.agent/plans/delivery/pr-tally.plan.md` §Review dispositions: todo 1's harvest reads `originalLine` and `originalStartLine` alongside `line` and re-records the corpus with the widened query at pickup. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSlOHw",
                 "databaseId": 5186866719,
@@ -1108,10 +1108,10 @@
             {
               "databaseId": 3996585185,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T14:57:52Z",
-              "body": "**Below-bar.** Rejected, no write. True: no test exists yet, and the README's first paragraph says so (\"nothing consumes them yet\"). The sentence names the assertion todo 1's test makes over this corpus; its reader is todo 1's implementer, who reads the first paragraph first and acts on neither sentence before that lane opens. PDR-140 clause 9(a): imprecision no reader acts on. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**Below-bar.** Rejected, no write. True: no test exists yet, and the README's first paragraph says so (\"nothing consumes them yet\"). The sentence names the assertion todo 1's test makes over this corpus; its reader is todo 1's implementer, who reads the first paragraph first and acts on neither sentence before that lane opens. PDR-140 clause 9(a): imprecision no reader acts on. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSlOQQ",
                 "databaseId": 5186866753,
@@ -1156,10 +1156,10 @@
             {
               "databaseId": 3996616999,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T15:09:34Z",
-              "body": "**In scope, over-bar** (prong two: todo 1 would accept Copilot's footer as zero and erase real findings; the corpus proves it — `PRR_kwDORdPTys8AAAABNRryZQ` and `PRR_kwDORdPTys8AAAABNSJqzw` say \"0 new\" and carry fifteen and eight suppressed items). My example was wrong against the file I had in front of me. Cured in `SHA:fe81ac086`, alone: boilerplate is proven by the reviewer's own marker parse yielding no item, never by a footer — Codex's ordinary summary has no badge-and-heading item; a Copilot body counts as boilerplate only when its suppressed-findings block is absent or empty. Evidence class READ, checked with `jq`.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**In scope, over-bar** (prong two: todo 1 would accept Copilot's footer as zero and erase real findings; the corpus proves it — `PRR_kwDORdPTys8AAAABNRryZQ` and `PRR_kwDORdPTys8AAAABNSJqzw` say \"0 new\" and carry fifteen and eight suppressed items). My example was wrong against the file I had in front of me. Cured in `SHA:fe81ac086`, alone: boilerplate is proven by the reviewer's own marker parse yielding no item, never by a footer — Codex's ordinary summary has no badge-and-heading item; a Copilot body counts as boilerplate only when its suppressed-findings block is absent or empty. Evidence class READ, checked with `jq`.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSnILg",
                 "databaseId": 5186897966,
@@ -1204,10 +1204,10 @@
             {
               "databaseId": 3996633276,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T15:15:46Z",
-              "body": "**Below-bar.** Rejected, no write. The disposition PDR-140 requires is the signed reply or comment line itself: the marker is never posted bare — the format says \"with the rationale\" — and a `Below-bar` line carrying its reasons IS the reasoned rejection, whichever verb it uses (the two recorded replies `3996223154` and `3996223195` are exactly that: rationale, \"No write\", no verb). Making the count hinge on one of three exact verbs would make the instrument brittle to wording while adding no recorded fact the marker and its rationale do not already carry; the machine counts the marker, the reader reads the rationale, and a line that is only a marker with nothing after it is not a form this contract produces. Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**Below-bar.** Rejected, no write. The disposition PDR-140 requires is the signed reply or comment line itself: the marker is never posted bare — the format says \"with the rationale\" — and a `Below-bar` line carrying its reasons IS the reasoned rejection, whichever verb it uses (the two recorded replies `3996223154` and `3996223195` are exactly that: rationale, \"No write\", no verb). Making the count hinge on one of three exact verbs would make the instrument brittle to wording while adding no recorded fact the marker and its rationale do not already carry; the machine counts the marker, the reader reads the rationale, and a line that is only a marker with nothing after it is not a form this contract produces. Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSoQQQ",
                 "databaseId": 5186916417,
@@ -1252,10 +1252,10 @@
             {
               "databaseId": 3996633316,
               "author": {
-                "login": "el-graphael"
+                "login": "example-bot"
               },
               "createdAt": "2026-09-12T15:15:47Z",
-              "body": "**Below-bar.** Rejected, no write. The reference already carries the review id, the anchor and the item's heading; the collision needs two distinct Codex findings in one review at one path and line under one identical bold heading, a case no recorded round has produced and the corpus (which has no Codex body item at all) cannot exhibit. The node's mechanism owns deduplication by anchor AND substance, and todo 1 widens the key to an ordinal if that case ever appears; no reader acts wrongly before then (PDR-140 clause 9(a)). Evidence class READ.\n\n— Nettle guards Pistil (2de368)\n",
+              "body": "**Below-bar.** Rejected, no write. The reference already carries the review id, the anchor and the item's heading; the collision needs two distinct Codex findings in one review at one path and line under one identical bold heading, a case no recorded round has produced and the corpus (which has no Codex body item at all) cannot exhibit. The node's mechanism owns deduplication by anchor AND substance, and todo 1 widens the key to an ordinal if that case ever appears; no reader acts wrongly before then (PDR-140 clause 9(a)). Evidence class READ.\n\n— Probe guards Fixture (000000)\n",
               "pullRequestReview": {
                 "id": "PRR_kwDORdPTys8AAAABNSoQYg",
                 "databaseId": 5186916450,
@@ -1305,7 +1305,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSVSUg",
         "databaseId": 5186605650,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1318,7 +1318,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSVSbw",
         "databaseId": 5186605679,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1331,7 +1331,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSVSkg",
         "databaseId": 5186605714,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1370,7 +1370,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSXCQg",
         "databaseId": 5186634306,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1383,7 +1383,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSXCZw",
         "databaseId": 5186634343,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1396,7 +1396,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSXClg",
         "databaseId": 5186634390,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1435,7 +1435,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSbFcw",
         "databaseId": 5186700659,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1448,7 +1448,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSbFzQ",
         "databaseId": 5186700749,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1461,7 +1461,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSbGhA",
         "databaseId": 5186700932,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1474,7 +1474,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSbG7A",
         "databaseId": 5186701036,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1487,7 +1487,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSbHRw",
         "databaseId": 5186701127,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1500,7 +1500,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSbHkQ",
         "databaseId": 5186701201,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1513,7 +1513,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSbH1w",
         "databaseId": 5186701271,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1552,7 +1552,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSf6Vg",
         "databaseId": 5186779734,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1565,7 +1565,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSf6hw",
         "databaseId": 5186779783,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1578,7 +1578,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSf6wA",
         "databaseId": 5186779840,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1591,7 +1591,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSf69A",
         "databaseId": 5186779892,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1604,7 +1604,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSf7Jg",
         "databaseId": 5186779942,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1617,7 +1617,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSf76A",
         "databaseId": 5186780136,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1656,7 +1656,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSlN_g",
         "databaseId": 5186866686,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1669,7 +1669,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSlOHw",
         "databaseId": 5186866719,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1682,7 +1682,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSlOQQ",
         "databaseId": 5186866753,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1721,7 +1721,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSnILg",
         "databaseId": 5186897966,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1760,7 +1760,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSoQQQ",
         "databaseId": 5186916417,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1773,7 +1773,7 @@
         "id": "PRR_kwDORdPTys8AAAABNSoQYg",
         "databaseId": 5186916450,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "state": "COMMENTED",
         "commit": {
@@ -1801,26 +1801,26 @@
       {
         "databaseId": 5646494978,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "createdAt": "2026-09-12T14:26:41Z",
-        "body": "**Step-back fired (3, 6, 10), the rebudget under PDR-140 clause 9(b), and the class fix.**\n\nThe intake declared two settlement pushes; both are spent (`SHA:84dd6291b`, `SHA:db67da4d5`). Round two's Copilot review landed after that round's Codex threads were harvested, so its three threads were carried into round three; round three read 3 + 7 on `SHA:db67da4d5`. The three settled counts 3, 6, 10 arm the step-back, and the round budget (PDR-132) is exceeded, so the generator question ran over all nineteen findings: the README asserted properties of the corpus (Codex body-only items, a terminal-success round, two body-only comments, rejections without the word) that were never checked against the JSON, and the grammar was written by containment rather than closed.\n\nThe class fix, `SHA:a1ec078e2`, rebudgeted once: the marker grammar is closed (exactly one bar token, no other); the signature is the one `reviewer-legs.ts` already defines; the prong and the verbs are conventions the count does not read; the body-only reference carries the review id; and every claim in the README's corpus section is rewritten from `jq` over the file. Marked as the class fix: the epoch resets here. A second step-back on this pull request is terminal for fix-pushing.\n\n**Copilot's suppressed findings on `SHA:db67da4d5`, one line per finding:**\n\n- **In scope, over-bar** · head SHA:db67da4d5 · review 5186659746 · `.agent/skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md:533` · item 1 of 6 · Cured in `SHA:a1ec078e2`: the paragraph no longer claims the rejection word is absent; the README states which replies carry it.\n- **In scope, over-bar** · head SHA:db67da4d5 · review 5186659746 · `.agent/skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md:511` · item 2 of 6 · Cured in `SHA:a1ec078e2`: the verbs are the convention; the machine reads the marker only, so `3996223154` and `3996223195` count without a verb, and the README names them.\n- **In scope, over-bar** · head SHA:db67da4d5 · review 5186659746 · `.agent/skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md:508` · item 3 of 6 · Cured in `SHA:a1ec078e2`: the prong is stated where it applies and not read; the README lists the five over-bar replies that name none.\n- **In scope, over-bar** · head SHA:db67da4d5 · review 5186659746 · `agent-tools/tests/pr-tally/fixtures/README.md:138` · thread PRRT_kwDORdPTys6hwksv · the same finding as the threads at this anchor, counted once; cured there.\n- **In scope, over-bar** · head SHA:db67da4d5 · review 5186659746 · `agent-tools/tests/pr-tally/fixtures/README.md:140` · item 5 of 6 · Cured in `SHA:a1ec078e2`: the sentence is replaced by the checked list — one reply and two body comments carry `Rejected`, no `Routed to` is recorded.\n- **In scope, over-bar** · head SHA:db67da4d5 · review 5186659746 · `agent-tools/tests/pr-tally/fixtures/README.md:32` · item 6 of 6 · Cured in `SHA:a1ec078e2`: the query is labelled as PR #135's with the number hard-coded.\n\nTally: `SHA:352ad0ee5` 3/3 · `SHA:84dd6291b` 6/6 · `SHA:db67da4d5` 10/10 (class fix `SHA:a1ec078e2`).\n\n— Nettle guards Pistil (2de368)\n"
+        "body": "**Step-back fired (3, 6, 10), the rebudget under PDR-140 clause 9(b), and the class fix.**\n\nThe intake declared two settlement pushes; both are spent (`SHA:84dd6291b`, `SHA:db67da4d5`). Round two's Copilot review landed after that round's Codex threads were harvested, so its three threads were carried into round three; round three read 3 + 7 on `SHA:db67da4d5`. The three settled counts 3, 6, 10 arm the step-back, and the round budget (PDR-132) is exceeded, so the generator question ran over all nineteen findings: the README asserted properties of the corpus (Codex body-only items, a terminal-success round, two body-only comments, rejections without the word) that were never checked against the JSON, and the grammar was written by containment rather than closed.\n\nThe class fix, `SHA:a1ec078e2`, rebudgeted once: the marker grammar is closed (exactly one bar token, no other); the signature is the one `reviewer-legs.ts` already defines; the prong and the verbs are conventions the count does not read; the body-only reference carries the review id; and every claim in the README's corpus section is rewritten from `jq` over the file. Marked as the class fix: the epoch resets here. A second step-back on this pull request is terminal for fix-pushing.\n\n**Copilot's suppressed findings on `SHA:db67da4d5`, one line per finding:**\n\n- **In scope, over-bar** · head SHA:db67da4d5 · review 5186659746 · `.agent/skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md:533` · item 1 of 6 · Cured in `SHA:a1ec078e2`: the paragraph no longer claims the rejection word is absent; the README states which replies carry it.\n- **In scope, over-bar** · head SHA:db67da4d5 · review 5186659746 · `.agent/skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md:511` · item 2 of 6 · Cured in `SHA:a1ec078e2`: the verbs are the convention; the machine reads the marker only, so `3996223154` and `3996223195` count without a verb, and the README names them.\n- **In scope, over-bar** · head SHA:db67da4d5 · review 5186659746 · `.agent/skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md:508` · item 3 of 6 · Cured in `SHA:a1ec078e2`: the prong is stated where it applies and not read; the README lists the five over-bar replies that name none.\n- **In scope, over-bar** · head SHA:db67da4d5 · review 5186659746 · `agent-tools/tests/pr-tally/fixtures/README.md:138` · thread PRRT_kwDORdPTys6hwksv · the same finding as the threads at this anchor, counted once; cured there.\n- **In scope, over-bar** · head SHA:db67da4d5 · review 5186659746 · `agent-tools/tests/pr-tally/fixtures/README.md:140` · item 5 of 6 · Cured in `SHA:a1ec078e2`: the sentence is replaced by the checked list — one reply and two body comments carry `Rejected`, no `Routed to` is recorded.\n- **In scope, over-bar** · head SHA:db67da4d5 · review 5186659746 · `agent-tools/tests/pr-tally/fixtures/README.md:32` · item 6 of 6 · Cured in `SHA:a1ec078e2`: the query is labelled as PR #135's with the number hard-coded.\n\nTally: `SHA:352ad0ee5` 3/3 · `SHA:84dd6291b` 6/6 · `SHA:db67da4d5` 10/10 (class fix `SHA:a1ec078e2`).\n\n— Probe guards Fixture (000000)\n"
       },
       {
         "databaseId": 5646574408,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "createdAt": "2026-09-12T14:41:16Z",
-        "body": "**Epoch two, round one — Copilot's suppressed findings on `SHA:a1ec078e2`, one line per finding.**\n\n- **In scope, over-bar** · head SHA:a1ec078e2 · review 5186731402 · `.agent/plans/delivery/pr-tally.plan.md:98` · item 1 of 3 · Cured in `SHA:33cca25bc`: the node's disposition forms read \"a cure commit, a named home, or a rejection with its rationale\".\n- **In scope, over-bar** · head SHA:a1ec078e2 · review 5186731402 · `.agent/plans/delivery/pr-tally.plan.md:194` · item 2 of 3 · Cured in `SHA:33cca25bc`: the ledger row names the six-hex prefix or its `-hex3` token form; the conclusion that \", Director\" is rejected stands.\n- **In scope, over-bar** · head SHA:a1ec078e2 · review 5186731402 · `agent-tools/tests/pr-tally/fixtures/README.md:5` · item 3 of 3 · Cured in `SHA:33cca25bc`: \"Todo 1's tests will read these files; nothing consumes them yet\".\n\nTally, epoch two: `SHA:a1ec078e2` raised 9 / distinct 6 / cure-worthy 6, cured in a cure-only push.\n\n— Nettle guards Pistil (2de368)\n"
+        "body": "**Epoch two, round one — Copilot's suppressed findings on `SHA:a1ec078e2`, one line per finding.**\n\n- **In scope, over-bar** · head SHA:a1ec078e2 · review 5186731402 · `.agent/plans/delivery/pr-tally.plan.md:98` · item 1 of 3 · Cured in `SHA:33cca25bc`: the node's disposition forms read \"a cure commit, a named home, or a rejection with its rationale\".\n- **In scope, over-bar** · head SHA:a1ec078e2 · review 5186731402 · `.agent/plans/delivery/pr-tally.plan.md:194` · item 2 of 3 · Cured in `SHA:33cca25bc`: the ledger row names the six-hex prefix or its `-hex3` token form; the conclusion that \", Director\" is rejected stands.\n- **In scope, over-bar** · head SHA:a1ec078e2 · review 5186731402 · `agent-tools/tests/pr-tally/fixtures/README.md:5` · item 3 of 3 · Cured in `SHA:33cca25bc`: \"Todo 1's tests will read these files; nothing consumes them yet\".\n\nTally, epoch two: `SHA:a1ec078e2` raised 9 / distinct 6 / cure-worthy 6, cured in a cure-only push.\n\n— Probe guards Fixture (000000)\n"
       },
       {
         "databaseId": 5646660811,
         "author": {
-          "login": "el-graphael"
+          "login": "example-bot"
         },
         "createdAt": "2026-09-12T14:57:53Z",
-        "body": "**Epoch two, round two — Copilot's suppressed findings on `SHA:33cca25bc`, one line per finding.**\n\n- **In scope, over-bar** · head SHA:33cca25bc · review 5186813635 · `.agent/plans/delivery/pr-tally.plan.md:160` · item 1 of 2 · Cured in the pull request description, no file write: the summary no longer calls the #135 recording the end-to-end fixture; it is the manual-tally corpus, and the conforming fixture is owed before todo 1's first test, as the node now says.\n- **Below-bar** · head SHA:33cca25bc · review 5186813635 · `agent-tools/tests/pr-tally/fixtures/README.md:141` · item 2 of 2 · Rejected, no write: the very next bullet states that the role suffix fails `isSignedSelfReply` under the current code, so a reader has both facts on one screen; \"all seventeen count\" describes the marker grammar, which the bullet is about, and the over-bar/below-bar split is stated in the same bullet (fourteen and three).\n\nTally, epoch two: `SHA:a1ec078e2` 9 raised / 6 distinct / 6 cure-worthy · `SHA:33cca25bc` 5 raised / 5 distinct / 2 cure-worthy (one cured in a cure-only push, one cured in the description).\n\n— Nettle guards Pistil (2de368)\n"
+        "body": "**Epoch two, round two — Copilot's suppressed findings on `SHA:33cca25bc`, one line per finding.**\n\n- **In scope, over-bar** · head SHA:33cca25bc · review 5186813635 · `.agent/plans/delivery/pr-tally.plan.md:160` · item 1 of 2 · Cured in the pull request description, no file write: the summary no longer calls the #135 recording the end-to-end fixture; it is the manual-tally corpus, and the conforming fixture is owed before todo 1's first test, as the node now says.\n- **Below-bar** · head SHA:33cca25bc · review 5186813635 · `agent-tools/tests/pr-tally/fixtures/README.md:141` · item 2 of 2 · Rejected, no write: the very next bullet states that the role suffix fails `isSignedSelfReply` under the current code, so a reader has both facts on one screen; \"all seventeen count\" describes the marker grammar, which the bullet is about, and the over-bar/below-bar split is stated in the same bullet (fourteen and three).\n\nTally, epoch two: `SHA:a1ec078e2` 9 raised / 6 distinct / 6 cure-worthy · `SHA:33cca25bc` 5 raised / 5 distinct / 2 cure-worthy (one cured in a cure-only push, one cured in the description).\n\n— Probe guards Fixture (000000)\n"
       },
       {
         "databaseId": 5646727852,

@@ -4,15 +4,14 @@ import { err, ok, type Result } from '@oaknational/result';
 import { type ConformanceIo, type ProtocolDeclaration } from './types.js';
 
 /**
- * The core-carried canonical path where an estate declares the protocol
- * version it speaks, its tier floor, and its version-advertised extensions
- * (PDR-125 §Conformance; the join ceremony negotiates against this).
+ * The core-carried canonical path where this repository declares the protocol
+ * version it speaks, its tier floor, and its version-advertised extensions.
  */
 export const PROTOCOL_DECLARATION_REL_PATH = '.agent/practice-core/protocol.json';
 
 /**
  * The declaration schema family this reader speaks. Cross-family contact is
- * a typed refusal (PDR-125 clause 6), never a best-effort parse.
+ * a typed refusal, never a best-effort parse.
  */
 const DECLARATION_SCHEMA_FAMILY = '1';
 

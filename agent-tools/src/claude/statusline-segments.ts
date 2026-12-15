@@ -29,10 +29,9 @@ export interface StatuslineParts {
   readonly identity: string | undefined;
   /**
    * The session_id_prefix (first 6 of the PDR-027 seed) rendered beside
-   * the name. Names are per-estate derivations — one agent can carry a
-   * different name per repo — so the prefix is the cross-repo join key
-   * (inter-Practice protocol, identity-display clause). Absent renders as
-   * `unknown` per PDR-027; it never drops silently while a name shows.
+   * the name. One agent can carry a different name per repository, so the
+   * prefix is the join key. Absent renders as `unknown` per PDR-027; it
+   * never drops silently while a name shows.
    * Deliberate MCP-145 hold-out: the statusline is a SINGLE-identity view, so
    * it renders this bare join key and never the visual-disambiguator token —
    * a disambiguator has nothing to separate in a set of one, and the

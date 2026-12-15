@@ -89,7 +89,7 @@ describe('resolveCoordinationHome', () => {
   });
 });
 
-describe('resolveCoordinationHome — PRACTICE_COORDINATION_HOME override (inter-Practice WS1)', () => {
+describe('resolveCoordinationHome — PRACTICE_COORDINATION_HOME override', () => {
   const DECLARED = '/workspace/other-practice';
   // Derived with the same platform join the resolver uses, so the fake
   // recognises the probed path on every host (a hard-coded POSIX join fails

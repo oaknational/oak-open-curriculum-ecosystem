@@ -33,9 +33,9 @@ const ARC_WING = '\u{1FAB6}';
 /**
  * Format the identity segment as `<name> (<session_id_prefix>)`, suffixing the
  * Director demark when this session's fresh claim carries the director role.
- * The prefix is the cross-repo join key (names are per-estate derivations —
- * inter-Practice protocol, identity-display clause); a missing prefix renders
- * `unknown` per PDR-027 rather than dropping silently. Undefined identity drops
+ * The prefix is the join key (one agent can carry a different name per
+ * repository); a missing prefix renders `unknown` per PDR-027 rather than
+ * dropping silently. Undefined identity drops
  * the whole segment (and the demark with it — a directorship needs an identity
  * to resolve). Deliberate MCP-145 hold-out: a single-identity view renders the
  * bare join key, never the display token — nothing to disambiguate, and the

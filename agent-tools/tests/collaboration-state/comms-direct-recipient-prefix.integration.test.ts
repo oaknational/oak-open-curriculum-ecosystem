@@ -24,7 +24,7 @@ import { createFakeCollaborationRuntime } from './fake-collaboration-runtime';
 // binds only where a prefix was DERIVED; where no live row informs the
 // value (queue-only, unresolvable) a supplied prefix is written as-is,
 // exactly the pre-derivation contract. Routing is by id alone — a wrong
-// prefix corrupts the cross-estate identity-join field, never delivery.
+// prefix corrupts the identity-join field, never delivery.
 
 const NOW = '2026-08-01T18:00:00Z';
 const COMMS_DIR = 'state/comms';

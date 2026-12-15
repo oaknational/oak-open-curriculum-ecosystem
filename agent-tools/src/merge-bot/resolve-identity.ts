@@ -97,7 +97,7 @@ function rootCause(cause: unknown): string {
  * location every linked worktree shares, the same home the collaboration
  * substrate resolves to — resolved unconditionally, starting from the
  * invoking repository's root. The declared coordination-home option is
- * deliberately NOT passed: an inter-Practice session's coordination home is
+ * deliberately NOT passed: a declared coordination home can be
  * another repository, and this config belongs to this repository's clone.
  */
 export function resolvePrimaryConfigRoot(input: MergeBotResolveInput): Result<string, Error> {

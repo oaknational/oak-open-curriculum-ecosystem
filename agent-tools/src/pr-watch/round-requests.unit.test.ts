@@ -26,7 +26,7 @@ function requested(requestedReviewer: unknown, createdAt = '2026-07-21T11:40:00Z
 function comment(overrides: Partial<CompletionComment>): CompletionComment {
   return {
     id: 'IC_1',
-    author: 'el-graphael',
+    author: 'example-bot',
     body: '@codex review',
     createdAt: '2026-07-21T11:40:00Z',
     lastEdit: null,

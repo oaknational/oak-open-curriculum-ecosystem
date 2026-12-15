@@ -123,18 +123,17 @@ per-site default. This is a `collaboration-state` render-time derivation,
 not an `agent-identity` CLI output format: `--format kebab|display|json`
 never emits it. The Claude Code statusline deliberately does NOT show the
 token: it renders one identity and is the operator's paste source for the
-join key, so it stays the bare prefix (the PDR-125 clause-5 hold-out). The
-TUI active-agents routing-key label renders `name / id:<id>` with no prefix
-field — id-shaped by design, nothing to adopt — while the `claims list` and
-`claims active-agents` commands serialise full identity blocks, prefix
-included.
+join key, so it stays the bare prefix. The TUI active-agents routing-key
+label renders `name / id:<id>` with no prefix field — id-shaped by design,
+nothing to adopt — while the `claims list` and `claims active-agents`
+commands serialise full identity blocks, prefix included.
 
 **Display-only, always.** The token is never persisted, never a join,
 lookup, or parse key, and never hand-typed into an authored
-`session_id_prefix` cell or flag value — the wire field and cross-estate
-join key remain the bare prefix, unchanged (PDR-027 field-role doctrine;
-PDR-125 clause 5). The token is not injective over a schema-unbounded
-prefix, so nothing may attempt to detect or decode it from a stored value.
+`session_id_prefix` cell or flag value — the wire field and join key remain
+the bare prefix, unchanged (PDR-027 field-role doctrine). The token is not
+injective over a schema-unbounded prefix, so nothing may attempt to detect
+or decode it from a stored value.
 
 The example below is generated: a unit test rebuilds it from the live
 renderer and fails on any drift.
@@ -185,10 +184,10 @@ ambient platform id — they are the operator's stated contract.
 The earlier session-level name cache (hooks storing the derived name in
 `PRACTICE_AGENT_IDENTITY_OVERRIDE`) is retired by the PDR-027 2026-08-24
 amendment: a pinned name surviving a seed change produced a
-mixed-provenance identity tuple (measured in the castr estate,
-2026-08-24). The rename risk it guarded against is cured structurally by
-the digest-pinned naming-schema registry — wordlist edits require a new
-schema version, and identity rows carry `naming_schema_version`.
+mixed-provenance identity tuple (measured 2026-08-24). The rename risk it
+guarded against is cured structurally by the digest-pinned naming-schema
+registry — wordlist edits require a new schema version, and identity rows
+carry `naming_schema_version`.
 
 When both a session seed and `PRACTICE_AGENT_IDENTITY_OVERRIDE` are present, the CLI
 uses the seed for `seedDigest` and the override for `displayName` and `slug`.

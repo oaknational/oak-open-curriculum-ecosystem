@@ -9,9 +9,8 @@ import { getJsonValue, isJsonObject, type JsonObject } from '../core/json.js';
 import { type ConformanceFailure, type ConformanceIo } from './types.js';
 
 /**
- * Phenotype anchors for this estate's detectors. The portable spec names
- * WHAT each floor item is (PDR-125 §Conformance); these paths are WHERE
- * this estate proves it. A peer estate's twin carries its own anchors.
+ * Anchors for the detectors: the paths where this repository proves each
+ * floor item.
  */
 const INCOMING_BOX_REL_PATH = '.agent/practice-core/incoming';
 const DECISION_RECORDS_REL_PATH = '.agent/practice-core/decision-records';
@@ -60,8 +59,8 @@ function readWireSchemaShape(defs: JsonObject): WireSchemaRead {
   const requiresPrefixOnIdentity =
     Array.isArray(required) && required.includes('session_id_prefix');
 
-  // Anchored on the narrative def (the exchange event shape): the schema is
-  // byte-identical across estates, so the threading field's home is stable.
+  // Anchored on the narrative def (the exchange event shape), where the
+  // threading field lives.
   const narrative = getJsonValue(defs, 'narrative');
   const narrativeProperties = isJsonObject(narrative)
     ? getJsonValue(narrative, 'properties')
@@ -205,12 +204,11 @@ function certifyDeclaredHome(
 
 function detectWatcherLivenessGate(io: ConformanceIo): ConformanceFailure | undefined {
   // Structural anchors, not free-text mention: the usage-spec line
-  // (quote-agnostic — estates differ on string quoting) plus the exported
-  // handler — a prose mention of the action or a gutted stub module must
-  // not satisfy the gate item (review probes 2026-07-07). The full
-  // run-proof remains the ceremony's own liveness assertion (skill step 5);
-  // this detector recomputes that the assertion is registered and
-  // implemented on the home CLI surface.
+  // (quote-agnostic) plus the exported handler — a prose mention of the
+  // action or a gutted stub module must not satisfy the gate item (review
+  // probes 2026-07-07). The full run-proof is a run of
+  // `assert-watcher-live` itself; this detector recomputes that the
+  // assertion is registered and implemented on the home CLI surface.
   const cliSpecHelp = io.readTextFile(CLI_SPEC_HELP_REL_PATH);
   const assertionModule = io.readTextFile(WATCHER_ASSERTION_MODULE_REL_PATH);
   const usageSpecAnchor = new RegExp(`["']comms ${WATCHER_ASSERTION_ACTION} `);

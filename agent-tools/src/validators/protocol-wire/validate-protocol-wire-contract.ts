@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Real-content backstop for the core-carried inter-Practice wire contract.
+ * Real-content backstop for the core-carried wire contract.
  *
  * Unit tests use an in-package JSON fixture so they stay pure and do not take
  * a module dependency on the protected `.agent` substrate. This validator

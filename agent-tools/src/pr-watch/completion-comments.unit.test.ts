@@ -95,7 +95,7 @@ describe('readCompletionComments', () => {
       id: 'IC_2',
       lastEdit: { at: '2026-09-20T14:50:00Z', by: 'octocat' },
     };
-    const bystander = { ...CODEX_CLEAN, id: 'IC_3', author: 'el-graphael' };
+    const bystander = { ...CODEX_CLEAN, id: 'IC_3', author: 'example-bot' };
     const reading = readCompletionComments({
       comments: [bystander, CODEX_CLEAN, edited],
       commits: COMMITS,
@@ -107,7 +107,7 @@ describe('readCompletionComments', () => {
   });
 
   it("a comment by an author who is not an expected reviewer is not a reviewer's report: neither read nor refused", () => {
-    expect(read({ ...CODEX_CLEAN, author: 'el-graphael' })).toStrictEqual({
+    expect(read({ ...CODEX_CLEAN, author: 'example-bot' })).toStrictEqual({
       reviews: [],
       refused: [],
       notices: [],
@@ -274,7 +274,7 @@ describe("readCompletionComments — the connector's vendor notice", () => {
   });
 
   it('a notice by an author who is not an expected reviewer is neither read nor refused', () => {
-    expect(read({ ...NOTICE, author: 'el-graphael' })).toStrictEqual({
+    expect(read({ ...NOTICE, author: 'example-bot' })).toStrictEqual({
       reviews: [],
       refused: [],
       notices: [],
