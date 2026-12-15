@@ -15,9 +15,11 @@ line of the hunk's other-repo side, outer whitespace dropped and `](` parted as 
 longer carries is marked settled; a hunk in the new dump that no row anchors is marked unread.
 A key two hunks of one file share, in the new dump or in §(i), is refused by name, never
 collapsed. The rerun changes the exit code only when a row's anchor is malformed or a key is
-ambiguous.
+ambiguous. The anchors name the other repo's own host names as `other-repo`; with `--other-host
+<regex>` the rerun writes `other-repo` for every match of the regex in a dump's first lines before
+matching, so a dump of the other repo's own bytes matches those anchors.
 
-usage: ledger_close.py [<ledger.md>] [--rerun <conflict-hunks.md>]
+usage: ledger_close.py [<ledger.md>] [--rerun <conflict-hunks.md>] [--other-host <regex>]
 """
 import os
 import re
@@ -30,6 +32,11 @@ rerun = None
 if "--rerun" in args:
     i = args.index("--rerun")
     rerun = args[i + 1]
+    del args[i:i + 2]
+other_host = None
+if "--other-host" in args:
+    i = args.index("--other-host")
+    other_host = args[i + 1]
     del args[i:i + 2]
 ledger_path = args[0] if args else os.path.join(HERE, "parity-ledger-2026-10-02.md")
 with open(ledger_path, encoding="utf-8") as f:
@@ -282,15 +289,17 @@ def dump_anchors(path):
         file, n, body = parts[k], int(parts[k + 1]), parts[k + 2]
         hunk = body.split("```text\n", 1)[1].rsplit("\n```", 1)[0]
         lines = hunk.split("\n")
-        jc = []
+        other = []
         for l in lines[1:]:
             if l.startswith("||||||| BASE") or l.startswith("======="):
                 break
-            jc.append(l)
-        first = next((l for l in jc if l.strip()), None)
+            other.append(l)
+        first = next((l for l in other if l.strip()), None)
         if first is None:
             sep = next(j for j, l in enumerate(lines) if l.startswith("======="))
             first = next((l for l in lines[sep + 1:] if l.strip() and not l.startswith(">>>>>>> OCE")), "")
+        if other_host:
+            first = re.sub(other_host, "other-repo", first)
         pairs.append(((file, first.strip().replace("](", "] (")), n))
     return index_anchors(pairs, path)
 

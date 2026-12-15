@@ -8,7 +8,7 @@ def read_lines(path):
 def write_text(path, text):
     with open(path, 'w', encoding='utf-8') as f:
         f.write(text)
-jc, jcref, oce, oceref, base, listing, out = sys.argv[1:8]
+other, otherref, oce, oceref, base, listing, out = sys.argv[1:8]
 def blob(root, ref, path):
     return subprocess.run(['git','-C',root,'show',f'{ref}:{path}'], capture_output=True, text=True).stdout
 files = [l[3:].split('`')[0] for l in read_lines(listing) if l.startswith('- `') and l.rstrip().split()[-1].isdigit()]
@@ -16,11 +16,11 @@ chunks = []; total = 0
 with tempfile.TemporaryDirectory() as td:
     for p in files:
         ours, theirs, bs = [os.path.join(td, n) for n in ('o','t','b')]
-        write_text(ours, blob(jc,jcref,p)); write_text(theirs, blob(oce,oceref,p)); write_text(bs, blob(oce,base,p))
-        r = subprocess.run(['git','merge-file','-p','--diff3','-L','JC','-L','BASE','-L','OCE',ours,bs,theirs], capture_output=True, text=True)
+        write_text(ours, blob(other,otherref,p)); write_text(theirs, blob(oce,oceref,p)); write_text(bs, blob(oce,base,p))
+        r = subprocess.run(['git','merge-file','-p','--diff3','-L','OTHER','-L','BASE','-L','OCE',ours,bs,theirs], capture_output=True, text=True)
         text = r.stdout; i = 0; n = 0
         while True:
-            a = text.find('<<<<<<< JC', i)
+            a = text.find('<<<<<<< OTHER', i)
             if a < 0: break
             e = text.find('>>>>>>> OCE', a); e = text.find('\n', e) + 1 if e >= 0 else len(text)
             n += 1; total += 1

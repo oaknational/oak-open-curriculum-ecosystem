@@ -149,7 +149,7 @@ The Practice is not hierarchical. Each repo carries its own Practice instance, a
 context; instances branch from and merge back into one another. The package contract (which files
 travel) and the self-containment rule are in
 [practice.md §Plasmid Exchange](practice.md#plasmid-exchange). What follows is the **merge
-mechanism**: how an instance receives and integrates learning from a sibling.
+mechanism**: how an instance receives and integrates learning from another Practice instance.
 
 The previous `.agent/practice-context/` peer companion ephemeral exchange surface was retired
 2026-04-29 (PDR-007 amendment); inbound substance now arrives via the Practice Box at

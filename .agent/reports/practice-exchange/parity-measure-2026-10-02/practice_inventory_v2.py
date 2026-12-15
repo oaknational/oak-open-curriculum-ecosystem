@@ -13,7 +13,7 @@ import subprocess
 import sys
 from collections import Counter
 
-jc, jcref, oce, oceref, out = sys.argv[1:6]
+other, otherref, oce, oceref, out = sys.argv[1:6]
 
 # (prefix, kind, default scope). First match wins; order matters.
 KINDS = [
@@ -177,8 +177,8 @@ def head(root: str, ref: str) -> str:
     ).stdout.strip()
 
 
-jchead, ocehead = head(jc, jcref), head(oce, oceref)
-a = tree(jc, jcref)
+otherhead, ocehead = head(other, otherref), head(oce, oceref)
+a = tree(other, otherref)
 b = tree(oce, oceref)
 rows = []
 for path in sorted(set(a) | set(b)):
@@ -215,7 +215,7 @@ lines.append(
     "directory; scope class under PDR-143 §1 by directory "
     "default, with hand overrides by name where §2's membership test says an artefact names one "
     "host (its people, its product, its platform set); sameness by blob id. Heads: other repo main "
-    f"SHA:{jchead}, OCE engraph SHA:{ocehead}. Rows: {len(rows)}. This report is the input the "
+    f"SHA:{otherhead}, OCE engraph SHA:{ocehead}. Rows: {len(rows)}. This report is the input the "
     "extraction plan takes (the finish node's end state 3, carried since 2026-10-02 by "
     "`practice-parity-for-extraction`, whose mechanism 3 reruns it over the whole Practice at the "
     "folded tips); the exchange register closes against it."

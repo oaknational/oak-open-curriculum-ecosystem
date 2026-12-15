@@ -15,12 +15,16 @@ sameness counts under them are printed; outside, where the globs match no invent
 ruling or a root entrypoint). The last two close on the register's cells alone. Prints the
 closure table and the count line.
 
-usage: register_close.py <register.md> <inventory.md> <out.md>
+The other repo's receiving column is keyed `other-repo`; its §Landings Estate value is the
+optional fourth argument (default `other-repo`), as the register writes it.
+
+usage: register_close.py <register.md> <inventory.md> <out.md> [<other-repo Estate value>]
 """
 import re
 import sys
 
 reg_path, inv_path, out_path = sys.argv[1:4]
+OTHER_ESTATE = sys.argv[4] if len(sys.argv) > 4 else "other-repo"
 with open(reg_path, encoding="utf-8") as f:
     reg = f.read()
 with open(inv_path, encoding="utf-8") as f:
@@ -35,15 +39,15 @@ DECLINING = ("decline", "graduated into", "origin", "none", "local", "records, n
 # port, the Director's ruling of 2026-09-29 06:1xZ).
 RECEIVING_OVERRIDES = {"L34": "lineage"}
 
-# The register's §Landings Estate values, as the register writes them, and the label each takes
-# in this report.
-ESTATE_LABEL = {"jcnet": "other-repo", "lineage": "lineage"}
+# The receiving keys (a §Landings Estate value, the other repo's read through OTHER_ESTATE) and
+# the label each takes in this report.
+ESTATE_LABEL = {"other-repo": "other-repo", "lineage": "lineage"}
 
 
 def receiving_estate(rid: str) -> str:
     if rid in RECEIVING_OVERRIDES:
         return RECEIVING_OVERRIDES[rid]
-    return "lineage" if rid.startswith("J") else "jcnet"
+    return "lineage" if rid.startswith("J") else "other-repo"
 
 
 def cells(line: str) -> list[str]:
@@ -60,7 +64,7 @@ for line in reg.splitlines():
     rid = c[0]
     if rid in rows:
         continue
-    rows[rid] = {"concept": c[1], "jcnet": c[2], "lineage": c[3], "castr": c[4],
+    rows[rid] = {"concept": c[1], "other-repo": c[2], "lineage": c[3], "castr": c[4],
                  "globs": c[5] if len(c) > 5 else ""}
 
 landings = {}
@@ -74,7 +78,8 @@ for line in reg.splitlines():
     if in_landings and line.startswith("| "):
         c = cells(line)
         if re.fullmatch(r"[LJCO]\d+", c[0]):
-            landings.setdefault(c[0], []).append((c[1], c[2]))
+            estate = "other-repo" if c[1] == OTHER_ESTATE else c[1]
+            landings.setdefault(c[0], []).append((estate, c[2]))
 
 inv_paths = re.findall(r"^\| `([^`]+)` \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$", inv, re.M)
 inv_rows = [(p, k.strip(), s.strip(), same.strip()) for p, k, s, same in inv_paths]

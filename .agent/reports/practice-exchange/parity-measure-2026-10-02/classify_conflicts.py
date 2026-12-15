@@ -2,7 +2,8 @@
 """First mechanical pass over the dry-run merge's conflicts: normalise the host-bound tokens on both
 sides (estate names, organisation and repository names, package scopes, bot names, product words)
 and re-merge; a conflict hunk that disappears under normalisation is a host-binding, every other
-hunk is a wording or substance difference for the ledger's read."""
+hunk is a wording or substance difference for the ledger's read. An optional eighth argument is a
+regular expression of the other repo's own host names, normalised with the rest."""
 import re, subprocess, sys, tempfile, os
 def read_lines(path):
     with open(path, encoding='utf-8') as f:
@@ -10,8 +11,9 @@ def read_lines(path):
 def write_text(path, text):
     with open(path, 'w', encoding='utf-8') as f:
         f.write(text)
-jc, jcref, oce, oceref, base, listing, out = sys.argv[1:8]
-SUBS = [(r'<sibling-site>|<owner>|JC\.net|jcdotnet', 'HOST'), (r'open-curriculum-ecosystem|EngraphCode|@engraph|engraph', 'HOST'),
+other, otherref, oce, oceref, base, listing, out = sys.argv[1:8]
+OTHER_HOST = sys.argv[8] if len(sys.argv) > 8 else r'<other-host>'
+SUBS = [(r'<sibling-site>|<owner>|' + OTHER_HOST, 'HOST'), (r'open-curriculum-ecosystem|EngraphCode|@engraph|engraph', 'HOST'),
         (r'oak-open-curriculum|@oaknational|oaknational|Oak National|Oak', 'HOST'), (r'el-graphael|jimbot-of-the-devonshire-jimbots', 'BOT'),
         (r'\bmain\b|\bengraph\b', 'DEFAULT'), (r'castr', 'HOST'), (r'curriculum', 'HOST')]
 def norm(t):
@@ -24,7 +26,7 @@ rows = []; gone = 0; left = 0
 with tempfile.TemporaryDirectory() as td:
     for p in files:
         ours, theirs, bs = [os.path.join(td, n) for n in ('o','t','b')]
-        write_text(ours, norm(blob(jc,jcref,p))); write_text(theirs, norm(blob(oce,oceref,p))); write_text(bs, norm(blob(oce,base,p)))
+        write_text(ours, norm(blob(other,otherref,p))); write_text(theirs, norm(blob(oce,oceref,p))); write_text(bs, norm(blob(oce,base,p)))
         r = subprocess.run(['git','merge-file','-p',ours,bs,theirs], capture_output=True, text=True)
         n = r.stdout.count('<<<<<<<') if r.returncode else 0
         rows.append((p, n))

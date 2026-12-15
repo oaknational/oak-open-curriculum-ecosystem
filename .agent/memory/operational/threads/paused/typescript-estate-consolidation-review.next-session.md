@@ -116,7 +116,7 @@ this file's git history at `45866d61a`.
   Director briefed at the full-set boundary 2026-08-19.
 - **CASTR COMPOSITION (owner facts + truing parcel, 2026-08-19
   post-wrap)** — for the seam implementer:
-  `@engraph/castr` (the owner's repository AND a Practice repo; local
+  `@engraph/castr` (the owner's repository; local
   at his personal code root) replaces the whole generation strategy —
   `openapi-zod-client` + `openapi3-ts` — per ADR-108, with ADR-055's
   side-by-side validation as the adoption shape. The clocks DECOUPLE:

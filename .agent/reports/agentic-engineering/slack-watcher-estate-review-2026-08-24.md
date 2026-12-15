@@ -98,7 +98,7 @@ but see L1-F6 for its spirit).
   mandatory F-75 peer-liveness pairing. A castr seat following its own
   rule is out of contract with the OCE fleet's standby economics; the
   two estates' watcher obligations have silently forked. (Routes as a
-  pointer to the castr estate; recorded here as cross-estate drift
+  pointer to castr; recorded here as cross-estate drift
   evidence.)
 - **L1-F3 — castr `liveness-heartbeat-cron`: formatting-only drift**
   (`*emphasis*` vs `_emphasis_` throughout — different formatter

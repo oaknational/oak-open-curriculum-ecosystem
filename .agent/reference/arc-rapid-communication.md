@@ -299,7 +299,7 @@ bandwidth dominate.
 
 The per-channel, identity-coloured feather badges that
 [ADR-214](../../docs/architecture/architectural-decisions/214-arc-colour-statusline-infrastructure.md)
-adopts come from castr, another Practice repo:
+adopts come from castr:
 [castr PR #22](https://github.com/EngraphCode/castr/pull/22) (the feather/ARC estate) and
 [castr PR #29](https://github.com/EngraphCode/castr/pull/29) (gauge relabelling), both
 merged on 2026-07-20.
