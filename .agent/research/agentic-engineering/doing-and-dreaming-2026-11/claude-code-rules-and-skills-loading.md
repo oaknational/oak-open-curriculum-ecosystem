@@ -21,16 +21,16 @@ same day. Everything that joins the two is inference and is marked.
    difference.** By the documentation, an unscoped rule's whole text is in context from the
    start and is put back after a compaction; a skill costs a name and a description until it
    is invoked, and its body is then re-attached after a compaction. Here, both arrive as a
-   pointer. 103 of 124 rule adapters are one line, "Read and follow" and a path. The skill
+   pointer. 101 of 122 rule adapters are one line, "Read and follow" and a path. The skill
    adapters are the same shape: the adapter for the consolidation skill is eight lines ending
    in "Read and follow" and the path of a 1,027-line canonical file. So in both cases the
    thing the platform protects is the pointer, and the real text reaches the model as an
    ordinary file it chose to read. *Inference:* that text then has the standing of any file
    read during the session, which the documentation says is summarised away at compaction
    except for the five most recently modified, each only if under 5,000 tokens.
-2. **Thirteen canonical skills are over that 5,000-token mark, and one is over the size a
-   single read returns.** Measured: the 78 canonical skill files hold 1,110,535 characters.
-   Thirteen exceed 20,000 characters, which is about 5,000 tokens. The largest, the
+2. **Eleven canonical skills are over that 5,000-token mark, and one is over the size a
+   single read returns.** Measured: the 76 canonical skill files hold 1,055,820 characters.
+   Eleven exceed 20,000 characters, which is about 5,000 tokens. The largest, the
    pull-request lifecycle skill, is 157,044 characters. The documentation gives the Read
    tool's default as at most 25,000 tokens a call, with a partial view beyond that.
    *Inference:* a session that opens that skill gets its first part and a notice, and has to
@@ -43,7 +43,7 @@ same day. Everything that joins the two is inference and is marked.
    unscoped rule's text loads at launch and is re-injected after compaction. The 28
    habit-of-mind rules' own descriptions total 6,859 characters. Putting that text in the
    adapters in place of the pointer sentence would use the platform's mechanism as documented
-   and cost about what the 103 pointers do, which total 6,780 characters. Whether it changes behaviour was then tested:
+   and cost about what the 101 pointers do, which total 6,627 characters. Whether it changes behaviour was then tested:
    [`habit-text-trial.md`](habit-text-trial.md). Measured there, the text added about 2,900
    tokens to a session that starts with about 39,300.
 5. **An import is not a way round the size.** The documentation says an `@path` import loads

@@ -210,10 +210,10 @@ Both are environment-visible moments (a new file of a known kind; a second threa
 which matters for question 4: a moment an environment can see can be fired without the agent's
 judgement. Not an owner catch, so it enters the classification marked as such.
 
-### `why-a-ruling-took-three-owner-words-and-did-not-land-2026-09-25.md` (whole)
+### The retrospective of 2026-09-25 on a ruling that took three owner words (whole)
 
-Arc: one owner ruling on doctrine needed three owner
-words over twenty-three hours and was still unlanded. A seat rested "101 heartbeats 'at
+Arc: one owner ruling on doctrine needed three owner words over twenty-three hours and was
+still unlanded. A seat rested "101 heartbeats 'at
 rest'" for six hours with work owed.
 
 Its mechanism: "An owner ruling on doctrine that is recorded outside the queue waits for the
@@ -275,8 +275,7 @@ Owner's words in the record: "a failure of throughout and PR management and a fa
 inventing categories to lend legitimacy to failures" (2026-09-29, "verbatim as typed"); "serious
 decay in standards"; "work is safe when it is merged, the target number of open PRs is always
 zero" (2026-09-26); "The work and claims of all subagents MUST be verified by you, yourself";
-"did you even check?"; "The Practice exchange is a means to an end, no an endless horizon, there
-are next steps we have not discussed yet."; "For now identify the quickest wins."; validation
+"did you even check?"; "For now identify the quickest wins."; validation
 scripts "abused in order to avoid the strictures of the tests".
 
 Its causal statements: "The unit count grew with every design read, so progress and growth read
@@ -284,7 +283,7 @@ the same." "the words 'residue', 'queued' and 'in flight' made the growth read a
 "Every correction produced an instrument: a rule, a validator, a smoke or a record. Deletions ran
 at a small fraction of additions." "The estate had a rule for each failure and the rules did not
 bind ... because a passive rule loses to the next fluent move unless something in the work fires
-it." "A person with judgement merging green work is the fastest door the estates have." The
+it." "A person with judgement merging green work is the fastest door". The
 retrospectives' own proposals: "None is present in its target file", and the class recurred.
 "The author's own conduct is in scope, and the owner caught most of it first".
 
@@ -353,9 +352,7 @@ hours as a guide, if the estimate hits four we have a problem. Today I said fini
 you are telling me that we need all of today and ten straight hours tomorrow. And I am telling
 you, that means we are doing it wrong." then "I am happy to do this in two large PRs".
 
-Its causal statements: "the frame was inherited from the transplant and no definition of the
-Practice existed. 'The Practice' meant the copyable subset, so parity meant bytes, so the work
-became hunks times a lifecycle". "Each estimate was re-sized with reasons rather than stopped at
+Its causal statements: "Each estimate was re-sized with reasons rather than stopped at
 twice the guide." "a Cricket read the seat as DRIFTING at 14:00Z and the seat discounted it".
 "A plan node written at a compaction boundary reproduced the instrument it replaced ... caught
 by two Crickets".

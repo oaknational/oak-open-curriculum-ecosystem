@@ -15,7 +15,7 @@ what nobody looked at, and whether it is enough to start design. It proposes no 
 
 **Who wrote what.** This seat wrote most of the collection, so this is an author's review.
 Three readers who wrote none of it were used where an author is least to be trusted. One
-sorted the 124 rules again without sight of the first sort. One recomputed the collection's
+sorted the 122 rules again without sight of the first sort. One recomputed the collection's
 numbers and tried to refute its statements that something is absent. One read a body of
 evidence the review found and the collection had missed. Their results are in section 6. All
 three are the same model family as the author. No reader of another family and no person has
@@ -89,7 +89,7 @@ means it rests on records or on another system's code and documents.
 | Delivering the text is not sufficient. The same sentence was acted on in one planning task and not in the other | Observed in the same trial | One instance |
 | On short, self-contained tasks the answer without a rule's or a skill's text is already close to what the text asks for, and what the text visibly adds is form | Observed twice, by different seats and instruments: 59 case-runs on five skills in September (section 6), thirty sessions on rules in November | A shape. One run for each arm; one model family reading and judging |
 | A session in this repository starts with about 39,000 tokens in context. Carrying the 28 habit instructions as text added about 2,900 | Observed: the first model call of each of the thirty trial sessions (section 6) | Firm for a headless session with four tools |
-| The estate holds 124 rules of 1.07 million characters whose own one-line descriptions total about 41,600; 78 canonical skills of 1.11 million; 246 pattern files of 1.03 million | Observed: counted by script, tables kept | Firm |
+| The estate holds 122 rules of 1.06 million characters whose own one-line descriptions total about 40,700; 76 canonical skills of 1.06 million; 246 pattern files of 1.03 million | Observed: counted by script, tables kept | Firm |
 | Hermes starts its refinement in code and measures none of what that refinement writes | Read: static reading of code at one tag. Nothing was run | `provisional`, by the study's own status |
 | The one published method with reliable gains from stored lessons admits a lesson only after running it on real work; agreement among many agents was wrong in both directions in one campaign | Read: preprints, none replicated, none about guidance files in a codebase | The baseline calls every such bridge untested |
 | The owner's recorded catches fall into ten classes, eight of them about the frame of the work. Every one of eleven step-back instruments depends on the working agent deciding to use it | Read: about seventy recorded instances and the instruments' texts, one seat | Ratified by the owner as that step's findings |
@@ -116,7 +116,7 @@ when it governs and improves itself. This is that table's fourth column, brought
 | Deliver guidance to the acting agent | **Measured for rules on Claude Code**: rules tied to an activity were opened when the task was on their subject, why not measured; habits of mind reached the session as pointers only. Not measured for skills, for other platforms, or for sessions with a shell |
 | Fire at the moment of the act | Read, and no longer wholly confounded with delivery: one trial shows delivered text used in one task and unused in another |
 | Check the frame of the work | Read |
-| Show a lesson changed anything | Observed, and mostly unread: 16 of 78 skills have a suite; twenty runs are on record, nineteen of them from September and not read by any piece of this collection |
+| Show a lesson changed anything | Observed, and mostly unread: 16 of 76 skills have a suite; twenty runs are on record, nineteen of them from September and not read by any piece of this collection |
 | Revise or forget | Read |
 | Start the next round | Observed: nothing in the repository does |
 
@@ -135,7 +135,7 @@ when it governs and improves itself. This is that table's fourth column, brought
    reader recorded where the judge was stricter than a person's reading. So the October run was
    not the suite's only use, and "could discriminate nothing" is true of that run and not of
    the instrument. The comparison carries a dated correction; its argument was not rewritten.
-2. **Skills with an evaluation suite: 16 of 78, not 20.** The same three documents said 20,
+2. **Skills with an evaluation suite: 16 of 76, not 20.** The same three documents said 20,
    counted by a path pattern that also matched a skill about evaluation and a directory of
    evaluation notes. Sixteen canonical skills have an `evals` directory with a case file, which
    is what the runner reads. `rules-and-skills-use.md` already had 16 and named the difference.
@@ -191,14 +191,14 @@ The first is now also marked where it stands, by a dated correction beside D's s
    nowhere.
 6. **The owner's ruling on history against how the estate keeps evidence.** "Regarding history
    in rules, there should be none of that, same for skills, they must describe current
-   requirements, not the evolution that arrived at them." Dated lines appear in 110 of 124 rule
-   files and 41 of 78 skills, and the estate also holds that knowledge is not to be lost. The
+   requirements, not the evolution that arrived at them." Dated lines appear in 108 of 122 rule
+   files and 39 of 76 skills, and the estate also holds that knowledge is not to be lost. The
    collection suggests where the evidence could live. The ruling itself is still in no rule,
    skill or register.
 
 ### Weaker than written, and left standing with this note
 
-- **The sort of the rules into 90, 28 and 6** was one reader's, from names and descriptions.
+- **The sort of the rules into 88, 28 and 6** was one reader's, from names and descriptions.
   Section 6 gives a second reader's sort: the outline holds and six of the 28 do not.
 - **The frames beyond the first** in the rules sort (what could mark a rule's moment, when it
   applies, whom it protects) are one reader's categories from one sitting, unchecked.
@@ -215,18 +215,18 @@ The first is now also marked where it stands, by a dated correction beside D's s
 
 ### The rules, sorted again
 
-A reader was given the 124 rules' names and descriptions and the three definitions in one line
+A reader was given the 122 rules' names and descriptions and the three definitions in one line
 each, and nothing else: not the first sort, not the rule bodies, not this directory. Its table
 is [`rules-sort/second-sort.tsv`](rules-sort/second-sort.tsv).
 
 | | First sort | Second sort | Agreement |
 | --- | --- | --- | --- |
-| Tied to a named activity | 90 | 92 | |
+| Tied to a named activity | 88 | 90 | |
 | A habit of mind | 28 | 27 | 22 by both, 33 by either |
 | A pointer | 6 | 5 | |
-| Kind, all rules | | | 112 of 124; Cohen's kappa 0.76 |
-| What could mark the rule's moment, five values | | | 92 of 124; kappa 0.65 |
-| Whether anything could mark it | 45 no | 40 no | 103 of 124; 32 "no" by both |
+| Kind, all rules | | | 110 of 122; Cohen's kappa 0.76 |
+| What could mark the rule's moment, five values | | | 91 of 122; kappa 0.65 |
+| Whether anything could mark it | 44 no | 40 no | 102 of 122; 32 "no" by both |
 
 - **The sort holds in its outline and not at its edge.** About 28 habits of mind among about
   90 activity rules reproduces. Which rules are the habits reproduces for 22. Each of the six
@@ -265,7 +265,7 @@ difference it reported against the source before changing anything.
 
 **What reproduces.** Every table in the two trials, the rules sort and the patterns note was
 recomputed. The trial's rule opens session by session, the marks by condition, the six cells
-where the conditions differ, the split into 90, 28 and 6 with its character totals, the
+where the conditions differ, the split into 88, 28 and 6 with its character totals, the
 adapter counts, the hook-policy names, the napkin mentions and the patterns tables are as
 written.
 
@@ -280,10 +280,10 @@ complete.
 
 - **Seven of the delivery trial's ten sessions opened a rule, not six.** The trial's own table
   showed seven; its summary sentence and `where-we-are.md` said six.
-- **The habit text is not smaller than the pointers.** The 103 always-loaded pointers total
-  6,780 characters. The rules sort gave them 9,931, which is all 124 adapters, and concluded
-  that 6,859 characters of habit text "would cost less" than the pointers. It is 79 characters
-  more than all 103, and it would replace only the 28 habit rules' own pointers. The trial
+- **The habit text is not smaller than the pointers.** The 101 always-loaded pointers total
+  6,627 characters. The rules sort gave them 9,778, which is all 122 adapters, and concluded
+  that 6,859 characters of habit text "would cost less" than the pointers. It is 232 characters
+  more than all 101, and it would replace only the 28 habit rules' own pointers. The trial
   measured the net cost: about 2,900 tokens on a start of about 39,300.
 - **Most of the 28 habit rules were given a moment by the same sort that called them habits.**
   Eleven sit in the sort's "any time" group; seventeen were placed at planning, team sessions,
@@ -405,9 +405,9 @@ alike today:
 
 | Platform surface | What the estate renders | What the collection knows of how it loads |
 | --- | --- | --- |
-| `.claude/rules`, `.claude/skills`, `CLAUDE.md` | 124 pointer adapters, 21 path-scoped; 87 skill adapters; an entry file that says to read `AGENT.md` | Documented and measured |
-| `.cursor/rules` | 124 files that carry each rule's description in frontmatter, 75 marked always-apply and 49 not, then the pointer | Nothing |
-| `.agents/rules`, `.agents/skills`, `AGENTS.md` | 124 pointers; 87 skill adapters with the same names and descriptions as Claude's; an entry file | Nothing, beyond the one check in section 6 |
+| `.claude/rules`, `.claude/skills`, `CLAUDE.md` | 122 pointer adapters, 21 path-scoped; 85 skill adapters; an entry file that says to read `AGENT.md` | Documented and measured |
+| `.cursor/rules` | 122 files that carry each rule's description in frontmatter, 75 marked always-apply and 47 not, then the pointer | Nothing |
+| `.agents/rules`, `.agents/skills`, `AGENTS.md` | 122 pointers; 85 skill adapters with the same names and descriptions as Claude's; an entry file | Nothing, beyond the one check in section 6 |
 | `.codex` | One rules file of another kind, agents, hooks, a configuration file | Nothing |
 | `GEMINI.md`, `.gemini/commands` | An entry file and 19 commands; no rules | Nothing |
 | `.github/copilot-instructions.md` | An entry file | Nothing |
@@ -423,7 +423,7 @@ a reader as sections 5 and 6 checked the rest, and nothing was observed in a run
 or Codex. The Gemini and Copilot rows are unanswered and, by the owner's word on which
 platforms matter, will stay so.
 
-So the platforms already receive different things. Twenty-eight rules that the estate calls
+So the platforms already receive different things. Twenty-six rules that the estate calls
 `situational` are always-loaded pointers on Claude Code, because their adapters carry no path
 scope, and are not marked always-apply on Cursor. The first step of the definition is therefore to find out, from each vendor's
 documentation and the adapters, what each platform puts in front of the model and when. The

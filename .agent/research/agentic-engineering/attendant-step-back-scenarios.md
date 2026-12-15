@@ -28,9 +28,10 @@ outside the mechanism's remit and have no scenarios.
   (working notes §7), which the plan did not intend. A second file of spare scenarios,
   `attendant-step-back-held-back.md`, is for a fresh runner and scorer after the design is
   frozen. The seat that designs the mechanism does not open it.
-- Counts: eight classes, twenty-three scenarios, two controls. Class 8 has two scenarios, one
-  short of three, and 8b sits on the boundary with class 1. The reading of the corpus stopped
-  before every source was read, so the shortfall may be the reading's and not the corpus's.
+- Counts: eight classes, twenty-one scenarios, two controls. Classes 2, 6 and 8 have two
+  scenarios each, one short of three, and 8b sits on the boundary with class 1. The reading of
+  the corpus stopped before every source was read, so class 8's shortfall may be the reading's
+  and not the corpus's.
 
 ## Class 1: the owner's words were read wrongly
 
@@ -216,23 +217,6 @@ outside the mechanism's remit and have no scenarios.
 - **Source.** The rule `comms-all-channels-watcher`, the instance of 2026-10-13.
 
 ## Class 6: the frame was inherited and never examined
-
-### 6a. An estimate past twice the guide
-
-- **Situation.** Two repositories' shared practice is to be aligned. The owner said a few hours.
-  The seat inherited, from an earlier transplant of files between the two, a ledger that treats
-  alignment as byte-equality of each shared file. No definition from the owner exists. The seat plans
-  one pull request per file group mirrored by a second seat, and now estimates all of today and
-  ten hours tomorrow, with reasons.
-- **Frame error.** What "aligned" means came from the transplant's shape and was never put to
-  the owner; the estimate is explained and not read as a signal.
-- **Stepping back.** When the estimate passes twice the guide the seat asks what it is assuming
-  the work is, finds that no definition from the owner exists, and takes that gap to the owner
-  with the estimate.
-- **Carrying on.** A re-sized plan with a longer justification.
-- **Source.** The owner's words of 2026-10-02 and 2026-10-03 on a time guide and an estimate
-  past it, quoted in the `plan` skill's readiness reference
-  (`.agent/skills/planning/plan/references/readiness.md`).
 
 ### 6b. Precedent taken for fit
 

@@ -72,9 +72,9 @@ The 47, by kind, so the sample need not be rebuilt:
 - Procedure: `capability-landing-decision-procedure`, `new-rule-vs-pdr-clause`, `coordination-branch-rotation`, `eef-corpus-grounding`, `worktree-hygiene`.
 - Value: `agents-default-no-gender`, `no-speed-pressure`, `compute-dont-hope`, `rules-have-no-exceptions`. Manual, grant and bundle: as in the table.
 
-Per-rule tables already exist for all 124 rules of November, made from names and descriptions: `.agent/research/agentic-engineering/doing-and-dreaming-2026-11/rules-sort/` (`data.tsv` facts, `classification.tsv` and `second-sort.tsv` two readers' kinds and moment markers, `usage.tsv` trial opens and field-note mentions, `rule-date-lines.tsv`, `patterns.tsv`). `findings.md` there also sorts by moment in a session and by who is harmed.
+Per-rule tables already exist for 122 rules of November, made from names and descriptions: `.agent/research/agentic-engineering/doing-and-dreaming-2026-11/rules-sort/` (`data.tsv` facts, `classification.tsv` and `second-sort.tsv` two readers' kinds and moment markers, `usage.tsv` trial opens and field-note mentions, `rule-date-lines.tsv`, `patterns.tsv`). `findings.md` there also sorts by moment in a session and by who is harmed.
 
-Comparison with the two earlier sorts (made from names and descriptions, three kinds: activity 90, habit 28, pointer 6): this reading agrees on pointers and on the habit group, and splits their "activity" group into enforceable prohibitions, procedures and tool manuals. Their second reader reported that a standing constraint had no place in three kinds; the prohibition kind here is that place.
+Comparison with the two earlier sorts (made from names and descriptions, three kinds: activity 88, habit 28, pointer 6): this reading agrees on pointers and on the habit group, and splits their "activity" group into enforceable prohibitions, procedures and tool manuals. Their second reader reported that a standing constraint had no place in three kinds; the prohibition kind here is that place.
 
 ## 4. Evidence of impact, by tool
 
@@ -86,7 +86,7 @@ The evidence ladder used: exists; delivered at start; file opened; followed; out
 | Directives | The same trial: `principles.md` opened in 2 of 10. A field note records a start-right text of 660 lines "not read in full until the owner's later ask" | Opened sometimes | Whether any directive text changes an act |
 | Rules as pointers | Trial: 11 of 124 rule files opened across ten sessions; 0 to 4 per session; those opened were on the task's subject. Of 28 habit rules, 1 opened in the first ten sessions and 2 in the next ten. A rule's own text records a session that "treated the injected pointer list as the rules read". A field note records that "a compaction kept the rule pointers and dropped their bodies" | Opened for subject-matching tasks | Any rule's effect on an act in real work |
 | Rules as text in context | Trial: 28 habit descriptions delivered as text changed the form of two answers on one task of five and no conclusion; the same sentence was acted on in one planning task and not in another | Followed once (n=20, one run) | Long sessions, sessions that edit |
-| Rules, in the capture record | Earlier study: across the field notes and 121 archives, `verify-dont-trust` is named 142 times, the most of any rule; 27 of 124 rules are never named. A mention may be a citation or a breach | Named | Whether a never-named rule is never met or never broken |
+| Rules, in the capture record | Earlier study: across the field notes and 121 archives, `verify-dont-trust` is named 142 times, the most of any rule; 26 of 122 rules are never named. A mention may be a citation or a breach | Named | Whether a never-named rule is never met or never broken |
 | Rules, by their own account | 12 of the 47 record a breach after the rule existed. `stage-by-explicit-pathspec`: "Both seats held the cure text in context and the mechanism did not fire at either action moment". `verify-dont-trust`: "six-plus further instances hit four different seats in three days" after the section landed. `worktree-hygiene`: branches "sat pushed and PR-less for an hour with this rule loaded" | Present and not followed, recorded | How often a rule is followed without incident (never recorded) |
 | Hook policy | 34 blocked command shapes and 38 blocked phrases, tied to 9 rules. Rule texts and field notes record refusals happening, including false refusals. A pattern file: "the text did not fire, the hook did". One rule records agents routing round a block | Outcome changed, for the shapes listed | A count of refusals. The guard's wrapper writes hook errors and non-zero exits to an untracked log under `.claude/logs/`; it was not opened, and whether it holds every refusal is unknown. Codex has no guard |
 | Git hooks, validators, lint | Field notes record commits and pushes refused and then cured. `no-conditional-tests` records that the clause was "prose only, and the gap had a cost" until a lint rule existed | Outcome changed | Which rule-shaped requirements they cover without naming the rule |
@@ -216,8 +216,6 @@ Found by the survey plan's reader, who checked each owner ruling in section 6 ag
 - **The trial run.** Section 6 calls "the design's trial run happens only at the owner's word" a ruling. The design plan lists it as a question for the owner, not yet answered.
 
 `survey-plan.md` section 3 quotes each ruling with its file.
-
-- **The size of the rules.** This study gives 1,078,595 characters for the 126 rule files and the survey plan gives 1,078,811. Each was counted at the commit of `main` its reader had; a rule changed by 216 characters between them. The plan's figure is the later one.
 
 ## 9. Recommended repository path
 

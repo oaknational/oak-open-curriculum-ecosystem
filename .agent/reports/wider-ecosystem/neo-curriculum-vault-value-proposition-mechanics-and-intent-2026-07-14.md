@@ -137,7 +137,7 @@ This report evaluates the value proposition, mechanics, and apparent intent of
 the public curriculum vault. It does not inspect, describe, or infer the
 contents of private Nudge repositories or private curriculum material.
 
-Public sibling repositories are used only where they clarify the vault's
+The organisation's other public repositories are used only where they clarify the vault's
 operating context. The principal contextual source is NEO's public
 [Teaching and Learning Policy](https://github.com/nudgeeducation/nudge-policy-vault/blob/73d59c491ee42b2e9e4794324aeb78b1e7c4f406/content/neo-only/neo-teaching-and-learning-policy.md#L29-L70).
 The report does not attempt an organisation-wide governance, security, or
@@ -843,7 +843,7 @@ NEO's cost of maintaining external curriculum anchors.
 
 The first research pass treated the repository as one part of a wider public
 organisation and therefore surfaced governance, publishing, and software
-questions. The owner's clarification changed the consequence test: sibling
+questions. The owner's clarification changed the consequence test: the organisation's other
 repositories matter only insofar as they explain the curriculum vault's
 purpose or use.
 
