@@ -103,8 +103,8 @@
   this lane's: a dedicated architecture session with the owner on points 1, 2, 3 and 7 of the
   ADR-233 analysis (configuration-only against ADR-227 ruling 11 and ADR-154; the named product
   repository and the junior-developer requirement undispositioned; decision 6 and invariant I07
-  against ADR-029/030; the two soft tests) before any adoption; the merge tool's owed-ness fix in
-  both estates; the plan-schema owner gates under PDR-100. Two local refs on this machine for the
+  against ADR-029/030; the two soft tests) before any adoption; the merge tool's owed-ness fix;
+  the plan-schema owner gates under PDR-100. Two local refs on this machine for the
   owner's word: `archive/pr356-seat-work-2026-10-17` and the retired
   `coordination/2026-10-05-efe69f` at `SHA:93363641a` (its content is on the successor branch).
 
@@ -124,65 +124,48 @@
   is the capture the removal rule requires in this estate (the napkin on the primary is the reviewer
   seat's uncommitted file). The decision put to the owner on 2026-10-02 and carried by four seats was
   moot from 2026-10-05: no seat listed the default branch. His rulings of this date on the items above:
-  the merge-tool work is needed in both repositories, in parallel, the defect being a design coupled to
-  one GitHub configuration; the missing suppressed-findings hold is a consistency choice for the seat
+  the merge-tool work is needed, the defect being a design coupled to one GitHub configuration; the missing suppressed-findings hold is a consistency choice for the seat
   doing that work, since "if they are low confidence findings then ignoring them is a valid approach";
   the bot's 403 refusals are "either a token freshness or a working directory issue" (the seat's
-  reading: the token was minted from a shell the harness had reset to another Practice repo's primary, so
-  re-mint from inside this checkout before any claim about permissions); Copilot's silence at open for
+  reading: the token was minted from a shell the harness had reset to another checkout, so re-mint from
+  inside this checkout before any claim about permissions); Copilot's silence at open for
   bot-authored pull requests is "possibly expected" since the subscription is his, so the agent requests
   a review "ONLY once the agent is confident that the PR is ready, not simply because code was pushed";
-  the profanity tooling stays in another Practice repo only for now, deliberately, so the parity item is closed.
   His cost word: "half an hour is TOO LONG FOR A PR, ten minutes is reasonable"; this estate's
   ten-minute quiet window after checks green waits for a review the configuration says never comes, and
-  its removal is part of the tool work. His naming word: say OCE, never "the sibling". Walrus seeks
-  Maelstrom is active in this estate on their branch; their uncommitted files are theirs. The
-  cross-estate thread record in another Practice repo carries the full list and the inherited-premise cure.
+  its removal is part of the tool work. Walrus seeks Maelstrom is active in this estate on their
+  branch; their uncommitted files are theirs.
 - **2026-10-16T16:0xZ: the merge tool derives what a tip is owed from this repository's review
   configuration; pull request 359 merged by this estate's bot at the UNOWED leg** (Flint guards Vapor, 9b835d, the owner's routing of
   2026-10-16: the tooling was over-coupled to Copilot reviewing every push; the `engraph` ruleset's
-  `copilot_code_review` rule reviews no later push, the same configuration as another Practice repo,
-  whose pull request 339 landed the same change this afternoon and was merged by its bot at the
-  UNOWED leg with no hand-made request). What the port does here: `pr state` reads the base branch's
+  `copilot_code_review` rule reviews no later push). What the change does here: `pr state` reads the base branch's
   rule with every reading; Copilot's leg reads UNOWED on a tip the vendor is not asked about once it
   has reviewed an earlier tip and no Copilot body binds the tip; this estate's pending-request
   surface never lists a bot, so the leg honours the rounds asked in the pull request's history
   (`round-requests.ts`), the finding both vendors made and the cure; an unread or absent
   configuration keeps every leg owed, named in the evidence; the lifecycle skill and the merge-bot
-  reference carry the same passages as in another Practice repo. Written against this estate's own `pr-watch`
-  shape rather than carried as bytes; the gh payloads the integration suites share moved to a test
-  helper at their second consumer. Parity items from the port, each with its home here: this estate
-  carries no suppressed-findings hold, so the cure in another Practice repo for the hold on an unreviewed head
-  (Copilot's finding on 339) has no counterpart, and the hold itself is a parity gap; another Practice repo's
-  `pr tally` divergence (its own owed-ness without the configuration) is recorded on its thread
-  record and applies here if `pr tally` is carried. Observations of the day, one or two instances
+  reference carry the passages. Written against this estate's own `pr-watch` shape; the gh payloads
+  the integration suites share moved to a test helper at their second consumer. This estate carries
+  no suppressed-findings hold for an unreviewed head. Observations of the day, one or two instances
   each: the bot's `pull-request-work` token was refused 403 on the branch delete, the review
   request, the thread reply and the thread resolution (pull request creation works), where the
   lifecycle skill's item 5 records 201 for the request; the operator credential did each; Copilot's
   rule registered no review at open for this bot-authored pull request and for 355 at ready-mark,
-  both first requests made by hand. Unchanged: the J2 worktree (put to the owner 2026-10-02, exact
-  on another Practice repo's thread record), the profanity tooling parity, the primary checkout's re-homing to
-  the successor when the reviewer seat commits.
+  both first requests made by hand. Unchanged: the J2 worktree (put to the owner 2026-10-02), the
+  profanity tooling, the primary checkout's re-homing to the successor when the reviewer seat commits.
 
-- **2026-10-14T11:2xZ: the third dedicated two-estate consolidation's stage from another Practice repo landed on lane
-  `docs/consolidation-3`** (Flint guards Vapor, 9b835d, guest curator under the join ceremony; the
-  curator claim of 2026-10-11 adopted in place). Pending graduations here 1, down from 16: the
-  operator-profile half of the Oak GitHub read ruling, a write to the owner's own profile at his
-  word. Another Practice repo's register reaches 0 with this stage, its last entry being the carry into
-  this estate's wrap skill. What landed: twenty-two shared files took another Practice repo's graduation hunks
-  as bytes; seven shared-doctrine files are the same bytes as its settled copies
-  (owner-signal-interpretation, the cross-estate rule, downstream-checkout, consolidate-until-done,
-  wrap, PDR-117, the shell gotchas less one bullet about a gate unverified here); five
-  host-flavoured files took their shared passages only; five directive homes took the eight shared
-  texts the owner agreed on 2026-10-14. Left divergent with the reason named: the fold doctrine of
-  2026-10-10 in coordination-fold and pr-lifecycle, which names another Practice repo's merge-bot class
-  detection and fold clock that this estate's tooling lacks (this estate's door doctrine stands
-  until its tool learns the class, as its own prediction says); another Practice repo's harness-integrations
-  bullet about its own write hook; the two build-system documents. The lane is unpushed at the
+- **2026-10-14T11:2xZ: the third dedicated consolidation's stage landed on lane
+  `docs/consolidation-3`** (Flint guards Vapor, 9b835d; the curator claim of 2026-10-11 adopted in
+  place). Pending graduations here 1, down from 16: the operator-profile half of the Oak GitHub
+  read ruling, a write to the owner's own profile at his word. What landed: graduation hunks in
+  twenty-two files; seven doctrine files (owner-signal-interpretation, the cross-estate rule,
+  downstream-checkout, consolidate-until-done, wrap, PDR-117, the shell gotchas less one bullet
+  about a gate unverified here); five directive homes took the eight texts the owner agreed on
+  2026-10-14. The lane is unpushed at the
   owner's standing word; the live seat's three uncommitted files on the primary checkout are
   untouched. Next here at the owner's word: the six slow-lane rows, this record's own disposition
   (it stands over its limit), and the napkin's rotation once the live seat's uncommitted block is
-  committed. The slow lane was decided the same day at the owner's word: two rows promoted as carried by doctrine that now exists, four standing to their dates with the day's evidence logged in the register. The owner's word of the same day, verbatim: "There is ONE Practice with local instances, if OCE needs an update, it needs an update", so the fold passages of 2026-10-10 are not left divergent: the code lane `fix/merge-bot-records-class-and-fold-clock` is open here, cut from the default branch in a linked worktree, to bring this estate's merge tool the records-class detection and the fold clock (pull request 328 of another Practice repo as the change set; eight merge-bot files and the fold clock's eleven to carry, forty-one shared merge-bot files differing, this estate's own thirty-five watch files kept), its tests green in this estate's gate, after which the fold and lifecycle passages land as the same bytes; one pull request at the owner's push word. Done the same afternoon, three commits on that lane: the fold clock (sixteen files, its directory's tests green), the records-class door (twenty-six files: the eight merge-bot files, the two divergent modules ported by hand, the pull request's author carried through the view schema and the reading, the records merge set derived from this estate's own ladder as seven reviewer-leg states with UNCLASSIFIED-EVIDENCE excluded, the records-class execution tests in their own file with a shared input builder), and the five fold and lifecycle passages as the same bytes as in another Practice repo, riding with the tool they describe. Gates on the lane: type check, eslint, prettier, the full agent-tools suite (679 files, 8,030 tests), the dependency cruiser, and knip once the env-resolution package was built in the worktree (a fresh linked worktree has no package dist and knip's config loader fails on the smoke config; this records lane fails the same way; the host, not the lane). The two lanes touch no file in common and merge clean in simulation, and in the merged tree both skills are byte-identical to another Practice repo's copies; the shared-path divergence measure falls from 39 files and 3,410 lines to 37 and 3,306.
+  committed. The slow lane was decided the same day at the owner's word: two rows promoted as carried by doctrine that now exists, four standing to their dates with the day's evidence logged in the register. The owner's word of the same day, verbatim: "There is ONE Practice with local instances, if OCE needs an update, it needs an update", so the fold passages of 2026-10-10 land here with the tool they describe: the code lane `fix/merge-bot-records-class-and-fold-clock` is open here, cut from the default branch in a linked worktree, to bring this estate's merge tool the records-class detection and the fold clock (this estate's own thirty-five watch files kept), its tests green in this estate's gate; one pull request at the owner's push word. Done the same afternoon, three commits on that lane: the fold clock (sixteen files, its directory's tests green), the records-class door (twenty-six files: eight merge-bot files, two modules written by hand, the pull request's author carried through the view schema and the reading, the records merge set derived from this estate's own ladder as seven reviewer-leg states with UNCLASSIFIED-EVIDENCE excluded, the records-class execution tests in their own file with a shared input builder), and the five fold and lifecycle passages, riding with the tool they describe. Gates on the lane: type check, eslint, prettier, the full agent-tools suite (679 files, 8,030 tests), the dependency cruiser, and knip once the env-resolution package was built in the worktree (a fresh linked worktree has no package dist and knip's config loader fails on the smoke config; this records lane fails the same way; the host, not the lane). The two lanes touch no file in common and merge clean in simulation.
 
 - **2026-10-13T13:0xZ: the review lane for pull request #356 (the retained-framework rearchitecting
   programme, ADR-233) opened at the owner's word; the seat at its compaction boundary** (Walrus
@@ -311,11 +294,9 @@ forbidden); reflect on the integration of the planning body and report; plan the
 owner; correct; merge. Merge is not blocked on the Education corpus; adoption is. The consolidation's
 state below stands untouched, and the coordination branch's fold stays suspended.
 
-STATE, 2026-10-14T12:1xZ (Flint guards Vapor, 9b835d, the third dedicated two-estate consolidation's seat,
-working this estate non-resident from another Practice repo on lane docs/consolidation-3 in a linked worktree): the
-consolidation's own pickup is another Practice repo's thread record `two-estate-consolidation.next-session.md`,
-newest block first, on its lane worktree; this estate's §Current State entry of 2026-10-14 carries the stage. The
-state blocks of 2026-09-21 to 2026-10-11 that stood here are archived byte-identical in
+STATE, 2026-10-14T12:1xZ (Flint guards Vapor, 9b835d, the third dedicated consolidation's seat, on lane
+docs/consolidation-3 in a linked worktree): this estate's §Current State entry of 2026-10-14 carries the stage. The
+state blocks of 2026-09-21 to 2026-10-11 that stood here are archived in
 `archive/repo-continuity-next-safe-steps-2026-09-21-to-2026-10-11.md`; the work they still held, compacted, each
 at the owner's routing:
 
@@ -327,10 +308,9 @@ at the owner's routing:
    pull request against the default branch at the owner's push word; it and this records lane touch no file
    in common and merge in either order.
 3. Carried from the 2026-10-05 states: `--fail-if-no-match` on every filtered alias in the family manifest
-   with a validator case, the same bytes in both estates; the 23 `.css` knip hints this estate reads as
-   errors and another Practice repo as information, one reading in both; `authored-surfaces`'s POSIX joins owed to
-   this estate; the merge-bot's merge side and `pr-watch` to one shape in both estates (the code lane
-   carried the records-class door; forty-one shared merge-bot files still differ); the two Copilot
+   with a validator case; one reading of the 23 `.css` knip hints this estate reads as errors;
+   `authored-surfaces`'s POSIX joins owed to this estate; the merge-bot's merge side and `pr-watch` to one
+   shape (the code lane carried the records-class door); the two Copilot
    observations on one-body modules (the cluster signature's `|` join, the review-cost base-merge
    exemption).
 4. The J2 docs-validators port: the worktree `oce-wt-j2-docs-validators` on `feat/exchange-j2-docs-validators`
@@ -340,15 +320,14 @@ at the owner's routing:
    consolidation above the fold on 2026-10-13.
 
 STATE, 2026-10-15T09:5xZ (Flint guards Vapor, 9b835d, the consolidation's finish at the owner's one-hour word):
-the owner's word of 14 October on swearing is a section of the rule `records-are-technical-not-emotional`, the
-same bytes in both estates (no swearing in tracked files of the Practice or the key documentation; records
+the owner's word of 14 October on swearing is a section of the rule `records-are-technical-not-emotional`
+(no swearing in tracked files of the Practice or the key documentation; records
 censored with The Good Place's words; rules and decision records elided with the omission marked; content never
 read; history unrewritten). This estate's Practice is censored: nineteen matches in fourteen records, the three
-rules and two decision records elided as in another Practice repo, one finding left and named (a truncated word inside an
-API-path capture in a report), a zip not read. The replacement ran with another Practice repo's tool from there,
-because this estate's agent-tools carries neither the profanity topic, the staged-files repo-check command nor
-the pre-commit hook: a parity item for this estate's implementer beside item 3 above, a code lane with its own
-pull request. The merge-tool code lane (item 2) is pushed to the remote and its pull request opened against the
+rules and two decision records elided, one finding left and named (a truncated word inside an
+API-path capture in a report), a zip not read. This estate's agent-tools carries neither the profanity topic,
+the staged-files repo-check command nor the pre-commit hook: an item for this estate's implementer beside item 3
+above, a code lane with its own pull request. The merge-tool code lane (item 2) is pushed to the remote and its pull request opened against the
 default branch; the merge-bot settles it. This records lane lands on the coordination branch by fast-forward
 push; the branch is DUE to fold at day ten (item 5). Item 1's rotation still waits on the reviewer seat's
 uncommitted block; the register's one entry is the operator-profile scope line named in item 1, written on his
@@ -357,8 +336,8 @@ word only.
 STATE, 2026-10-15T11:1xZ (Flint guards Vapor, 9b835d, amendment at the owner's word): the `.agent/experience/`
 register is excluded from the censoring; the three experience records the pass above had censored are written
 back to their captured bytes in a forward commit on this lane; the research notes and probe data stay censored at
-his word; the rule's section carries the exclusion, the same bytes in both estates. The parity item's hook, when
-built here, honours the exclusion.
+his word; the rule's section carries the exclusion. The profanity hook, when built here, honours the
+exclusion.
 
 STATE, 2026-10-16T10:3xZ (Flint guards Vapor, 9b835d, amendment at the owner's correction): "owner-gated" was
 abolished by PDR-100 and "at the owner" names no item, so work behind either phrase is lost; the two phrases this
@@ -370,7 +349,7 @@ written on his word only; the register's one entry graduates on the write. (2) T
 scripts, markdown links and lineage names, uncommitted since 2026-09-29, no commit ahead of its base, 346 behind
 the default branch; commit and push to its branch, or drop. Work needing a seat, not him: this coordination
 branch at day eleven, over its lifetime; the four bot review comments on the merge-tool pull request (item 2
-above); the profanity tooling parity (item 3 above, the hook honouring the experience-register exclusion).
+above); the profanity tooling (item 3 above, the hook honouring the experience-register exclusion).
 
 None. The ten items this section carried until 2026-10-02 were re-trued against the estate on
 2026-10-02 14:2xZ (each read first-hand at its paths) and retired the same day under the owner's

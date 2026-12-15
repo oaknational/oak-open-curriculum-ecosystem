@@ -60,7 +60,7 @@ The pieces, each with the route by which it lands:
    owner's word of 17:38:20 and checked; the owner then chose, at 19:45:24, a first-hand
    reading, which keeps `consolidate-until-done`'s single-agent rule (his word of 2026-10-11).
    - 1,395 of the 1,800 non-heartbeat events after the watermark 2026-09-25T11:17:35Z were
-     bundled for mappers by the two-estate consolidation of 2026-10-01 (its working folder,
+     bundled for mappers by the consolidation of 2026-10-01 (its working folder,
      `comms-analysis-2026-10-01/`, is the earlier checkout's untracked state); that reading
      counts as their sweep.
    - The seat reads the other 405 first-hand under step 3a: 261 of 2026-10-01 to 10-03, 10 of
@@ -489,14 +489,12 @@ your direction"; item 10, "I read its six additions once, land what is still tru
 rest and delete the patch"; item 12, "One pull request, one fresh read after the cure, then
 stop".
 
-The readiness read then changed that scope in three ways, and each went back to him with the
+The readiness read then changed that scope in two ways, and each went back to him with the
 node as written. ADR-187 is ten changes across seven sections, and it removes what the ADR
 calls its guard against a deferral nobody pursues. The sentence on evals has to answer the
 directive's passage on what is not eval-shaped, and returns to him if a sentence in the host
-bindings cannot. And the seat read the rule `cross-estate-work-must-reduce-divergence` as
-current, and put to him a further pull request in another Practice repo. He approved the node
-as written the same day, by the session's plan approval, and withdrew that part later the
-same day (below).
+bindings cannot. He approved the node as written the same day, by the session's plan
+approval.
 
 His sentence of the same day on session ids, verbatim: "session IDs change after a clear,
 they do not change after a resume". The status line sketch now holds it.
@@ -510,10 +508,6 @@ The owner's words of that day that changed it, each verbatim, in native chat:
 
 - On pull request 1117, which was held for his read of the amended ADR: "merge our open PRs
   then stop". The sentence is recorded on that pull request, and the merge followed it.
-- On the plan's step that copied its changes to another Practice repo: "There is no "sibling
-  estate", that is utterly outdated guidance". Nothing was copied. The counts of differing
-  files between two checkouts that this record held are removed, and the two sketches of
-  that day no longer ask for a second pull request elsewhere.
 - On a check the seat had recorded as added by a code review: "Code reviews don't have any
   power. They are suggestions to be critically analysed and considered, they do not have
   agency." The seat added the check, and kept it when asked to decide it on its merits. The
@@ -521,18 +515,11 @@ The owner's words of that day that changed it, each verbatim, in native chat:
 - On the plan's closing step, as the seat had reported it: "it sounds like ceremony and
   machinery rather than real value". The seat cut that step to the archiving of the node.
 
-The seat's note, not the owner's words. The copy came from the rule
-`cross-estate-work-must-reduce-divergence`, which the seat read as current. The plan
-`remove-instance-state-and-personal-names-from-tracked-files` already held his answer of
-2026-11-21, that passages about other Practice repos are removed from this estate's rules and
-skills; pull request 1047 took such sentences out of nineteen rules and kept that rule,
-reworded. The seat first left the rule standing, for the lessons it held about porting code
-between two estates, and kept a private note beside it that called it outdated. The owner,
-2026-12-01, in native chat: "remove the superseded rule, conflicting instructions in place
-of a clean removal is exactly the sort of entropy increasing hack that degrades this code
-base". The rule was removed that day, and with it the sentences in three other rules and
-three skills that told a seat to do something for another Practice repo. That plan names
-them, and lists what still speaks of another Practice repo, under what is still open.
+The seat's note, not the owner's words. The seat first left the rule `cross-estate-work-must-reduce-divergence` standing, and
+kept a private note beside it that called it outdated. The owner, 2026-12-01, in native chat:
+"remove the superseded rule, conflicting instructions in place of a clean removal is exactly
+the sort of entropy increasing hack that degrades this code base". The rule was removed that
+day.
 
 **What the pass leaves true**, for a later consolidation that would otherwise assume more.
 
@@ -604,23 +591,18 @@ and a per-pass file since retired with its directory, 2026-09-26); the comms arc
 2026-09-25T11:17:35Z, disposition `absorbed`).
 
 *Update, 2026-09-25 ~15:05Z, the same seat after its compaction (supersedes the paragraph below
-where they differ).* The owner's word at about 14:53Z, verbatim: "you are now responsible for
-managing the flow of Practice enhancements from JC.net to OCE". So this seat took the exchange
-seat first, in this context (the pickup is in `repo-continuity.md` §PICKUP for the exchange);
-the four directive-bound rows wait for this seat's next compaction, not for a fresh seat: the
+where they differ).* The four directive-bound rows wait for this seat's next compaction, not for a fresh seat: the
 Director's ruling of 15:04Z reads PDR-052's 30 % floor as a deferral that a compaction
 satisfies, never a stop. The lane-doctrine patch and the comms table's rows stay owed to a
 curator context as the paragraph below says; the PDR-142 row is decided and gone from the
 register (2026-09-26: the owner's words on pace and goal landed on engraph in PR 225, and the
 napkin table's four sentences were read as a seat's inference, so the owner's default stands).
 
-**First acts of the successor, in the Director's order (Wick binds Temper, 13:2xZ)**: (1) in a
+**First acts of the successor, in the Director's order (13:2xZ)**: (1) in a
 fresh context below 30 % (PDR-052), land the four directive-bound rows in pending-graduations
-(continuity-practice, metacognition, principles, agent-collaboration); (2) then take the
-lineage's exchange seat with no closeout between (Marten mends Shadow's handoff record and
-Geyser rides Pewter's note carry the seat's state; the owner's 11:00Z decision lands the test
-retirement now, alone; the joint cure from another Practice repo for the Cricket templates' no-inferred-gender line is
-queued to that seat). The doctrine batches that remain go to a lane branch cut from engraph in a
+(continuity-practice, metacognition, principles, agent-collaboration); (2) then, with no
+closeout between, the owner's 11:00Z decision lands the test retirement now, alone (Marten mends
+Shadow's handoff record and Geyser rides Pewter's note carry the seat's state). The doctrine batches that remain go to a lane branch cut from engraph in a
 worktree with its own draft PR, never the successor coordination branch (the Director's routing
 of 13:1xZ, coordination-branch-24h-lifetime clause 4): first the six post-snapshot homes in
 `.agent/research/agentic-engineering/continuity-memory-and-knowledge-flow/consolidation-2026-09-25/lane-doctrine.patch` (101 lines; the commit skill's
@@ -992,7 +974,7 @@ first-hand and the fact is surfaced to the owner (2026-07-05).
 
 | agent_name | platform | model | session_id_prefix | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |
-| Myrtle turns Canopy | claude-code | claude-fable-5-1 | bf4957 | curator (claim 4173ed39; team window with Swallow holds Drift, Titan turns Ether, Geyser rides Pewter and Siren herds Rudder of another Practice repo live) — the owner-launched dedicated consolidation of 2026-09-25, mode dedicated-knowledge-curation: the napkin analysed by nine readers from the committed snapshot and the comms window since the 2026-08-14 watermark by eight, every move verified at source; the owner's word via the Director at 11:35Z: this seat takes the exchange seat at the consolidation's close | 2026-09-25 | 2026-09-25 |
+| Myrtle turns Canopy | claude-code | claude-fable-5-1 | bf4957 | curator (claim 4173ed39; team window with Swallow holds Drift, Titan turns Ether, Geyser rides Pewter live) — the owner-launched dedicated consolidation of 2026-09-25, mode dedicated-knowledge-curation: the napkin analysed by nine readers from the committed snapshot and the comms window since the 2026-08-14 watermark by eight, every move verified at source | 2026-09-25 | 2026-09-25 |
 | Zephyr guards Leeward | claude-code | claude-opus-5 (was claude-fable-5-1 until 2026-09-15) | 281e44 | curator (claim 9119d251; n=1, no Director) — the owner-launched second dedicated drain of the Claude per-user buffer, 2026-09-14: 495 files read first-hand, ten corroborating agents, graduation commit `0e4173b43`, 488 buffer files retired, the operator profile seeded; then the owner-launched dedicated consolidation of 2026-09-16/17 (curator claim c16450da): the raw sources and the whole napkin read first-hand, three governing texts cured and the graduations landed (`63b544464`), the napkin rotated (`8c48a6669`), the directive and Core passes queued for a fresh context; the memory-file pass and the wrap of 2026-09-20/21; the #169 fold's records and their post-merge cures, 2026-09-21 | 2026-09-14 | 2026-09-21 |
 | Leopard seeks Whisper | claude-code | claude-fable-5-2 | 89d5c1 | curator (claim 9da37f73; solo, the owner-interface directly) — the owner-launched dedicated consolidation of 2026-11-28, mode dedicated-knowledge-curation: the napkin window of 2026-11-19 to 2026-11-28 and the Claude per-user buffer read first-hand; the homes on lane `docs/consolidation-2026-11-28`; the finish of 2026-11-29 and the close of 2026-11-30 at the owner's word, in §State (claim 5a2e2dea for the close) | 2026-11-28 | 2026-11-30 |
 | Supernova wakes Dusk | claude-code | claude-opus-5-5 | 835e41 | implementer (claim e7cbf77e; Coordinator Hedgehog seeks Catacomb 28a23a, by SendMessage) — the owner-launched graduation pass of 2026-12-12, mode dedicated-knowledge-curation, on lane `records/graduation-2026-12-12` | 2026-12-12 | 2026-12-13 |
@@ -1002,6 +984,6 @@ first-hand and the fact is surfaced to the owner (2026-07-05).
 | Mistral holds Cumulus | claude-code | fable-5 | 3cfe8f | curator | 2026-07-04 | 2026-07-04 |
 | Hedgehog stirs Rime | claude-code | fable-5 | da727a | curator | 2026-07-04 | 2026-07-05 |
 | Corsair guards Channel | claude-code | claude-fable-5 | ecdd12 | curator — 2026-07-08 dedicated consolidation (R0-arc window): register drained to zero, PDR-126 + PDR-027 amendment, practice box cleared, napkin rotated; see repo-continuity §Next Safe Steps 0a | 2026-07-08 | 2026-07-08 |
-| Gull lifts Nimbus | claude | claude-fable-5 | 3da0ae | curator + consolidator (claim de328d24) — 2026-08-07 curator pass (16/27 MCP-455 rows homed, pending-graduations drained then re-registered directive-gated) then the owner-launched whole-goal dedicated consolidation: napkin corpus processed to homes across four checkpoint commits, 7c thread-register audit + index cures under Director scope extension, step 3a first archive batch (6,045 events under the recorded PDR-094 gates) + the 995-event post-watermark absorption sweep, another Practice repo's practice-box bundle receipted, napkin rotated | 2026-08-07 | 2026-08-07 |
+| Gull lifts Nimbus | claude | claude-fable-5 | 3da0ae | curator + consolidator (claim de328d24) — 2026-08-07 curator pass (16/27 MCP-455 rows homed, pending-graduations drained then re-registered directive-gated) then the owner-launched whole-goal dedicated consolidation: napkin corpus processed to homes across four checkpoint commits, 7c thread-register audit + index cures under Director scope extension, step 3a first archive batch (6,045 events under the recorded PDR-094 gates) + the 995-event post-watermark absorption sweep, napkin rotated | 2026-08-07 | 2026-08-07 |
 | Juno seeks Apogee | claude | fable-5.1 | a693fb | implementer (consolidation seat, claim 38ec1aaf; Director Flounder turns Estuary c5cc2c) — the owner-named dedicated consolidation on the Engraph fork, mode dedicated-knowledge-curation, bottom-up: raw sources (comms window after Kiln's 2026-08-14T06:16Z watermark, handoffs, experience, platform memories) then the napkin, distilled, the registers and the homes; lane `chore/consolidation-2026-09-06` | 2026-09-06 | 2026-09-06 |
 | Vanilla lifts Nectar | claude-code | claude-fable-5-1 | e1dced | curator (claim f8a2daca; Director Nettle guards Pistil 2de368) — the owner-launched dedicated consolidation of 2026-09-09 on the Engraph fork, mode dedicated-knowledge-curation, bottom-up by hand: the napkin window 2026-09-07 16:5xZ → 2026-09-09 read whole, distilled, the registers, the per-user and platform memories, the comms bodies; homes on PRs #107 (plan units), #105 (skills) and #106 (rules, PDR-027, the gotchas); the front-door liveness defect found at source and routed as a fix (#109, then its successor #113, held as an owner item at the drain); the napkin rotated from the post-fold tip 2d17c6e46 on the drain PR | 2026-09-09 | 2026-09-10 |

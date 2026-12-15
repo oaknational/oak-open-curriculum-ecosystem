@@ -2540,11 +2540,7 @@ seat are RUNNING — the front door on #139 and the reviewer wake — and will n
 ### The owner's words this window, verbatim
 
 "you are not currently acting as a Director, you are a sole operator, I mention this in case it allows you to
-drop some ceremony" (dropped: no title in signatures, no broadcasts, no team bootstrap). "there are two agents
-operating on this machine, you are the only agent in the OCE checkout, and Cauldron herds Lustre (880ff9) is
-operating in the […]/[another Practice repo's] checkout" (the machine-local prefix elided by this record)" (a third, Coal weaves Pumice, f67c69, in
-castr). "Lustre is working on transplanting the Practice to their repo … some communication at some points may
-be helpful" (exchanged by SendMessage; nine findings received, each verified here before disposition). "reflect
+drop some ceremony" (dropped: no title in signatures, no broadcasts, no team bootstrap). "reflect
 deeply on the state and direction of the pull requests" (the reflection: fourteen rounds with zero rejections;
 the verification point "merge" made every wording defect over-bar; the cure was pricing against a named reader
 — the next two rounds closed by rejection). "for the next three hours please do everything first-hand, no
@@ -2567,12 +2563,12 @@ pause and prepare for compaction".
 ### Next work, in order
 
 1. Land #139. 2. pr-tally todo 2 (the command, `--json`, the validation script; harvest check-run history for
-SKIPPED/timeout settlement; emit the one-line disposition template for every undispositioned body item — the
-format the seat wrote by hand only 40% of the time, see the napkin). 3. The small source lane for the transplant
-findings (hook context line before the env-file check; ADR-203 citation; reference-local source glob;
-CLAUDE_CODE_SESSION_ID seed source with a PDR-027 amendment). 4. The PDR-008 records lane (its tables name a
-script convention package.json no longer has; practice-verification item 9). 5. Fold #137 at its DUE check with
-§Scope and the records-class intake declared.
+   SKIPPED/timeout settlement; emit the one-line disposition template for every undispositioned body item — the
+   format the seat wrote by hand only 40% of the time, see the napkin). 3. The small source lane for the
+   findings (hook context line before the env-file check; ADR-203 citation; reference-local source glob;
+   CLAUDE_CODE_SESSION_ID seed source with a PDR-027 amendment). 4. The PDR-008 records lane (its tables name a
+   script convention package.json no longer has; practice-verification item 9). 5. Fold #137 at its DUE check with
+   §Scope and the records-class intake declared.
 
 ### Owner-held, unchanged
 
@@ -2677,16 +2673,16 @@ reasoning; the front door was polling at the boundary and will have exited THREA
 - **Open PRs:** #137 (draft fold) only. Both lanes retired; worktrees removed; the coordination
   branch is the only branch besides engraph.
 
-## 2026-09-13 00:4xZ — transplant findings, batch 1 (Cauldron herds Lustre, 880ff9), dispositioned on merit
+## 2026-09-13 00:4xZ — findings, batch 1, dispositioned on merit
 
-Owner-ruled 2026-09-13: OCE-affecting findings from the transplant seat come here batched;
+Owner-ruled 2026-09-13: OCE-affecting findings come here batched;
 disposition on merits, no reply owed. Each verified first-hand at `origin/engraph` before its
 disposition.
 
 1. **Plan-corpus validator crashes on a host without `docs/strategy`** — verified true
    (`validate-plan-corpus.ts:48-60`: bare `readFile` of the strategy README, no fail-closed
    message). No failure on this estate (the directory exists); a portability defect under
-   `practice-core-portability`. **Routed** to the small transplant source lane already listed
+   `practice-core-portability`. **Routed** to the small source lane already listed
    under Next work (with the hook context line, the ADR-203 citation, the reference-local
    globs, the session-id seed): fail closed with the family's message.
 2. **Archived plan nodes are validated live for ever** — verified true
@@ -2695,20 +2691,19 @@ disposition.
    conformant so a resumed lane reads a valid node; the cost is one directory walk. Revisit
    only if the validator's runtime ever registers on the gate profile.
 3. **`renderPatternIndex([])` on an empty corpus** — not reachable here (242 patterns);
-   **below-bar** for this estate; the transplant lane may adopt the one-line render when the
+   **below-bar** for this estate; the source lane may adopt the one-line render when the
    validator is next touched.
 4. **pnpm 12 rejects `pnpm -s`** — verified: this estate pins pnpm 11.20.0 and carries nine
    `pnpm -s` sites in `agent-tools/package.json` and one in the commit skill. **Routed** with
    its trigger: the pnpm major bump is the landing that replaces every `-s` with `--silent` in
    the same push; nothing before it.
 5. **pr-lifecycle cites PR #135 by number** — **rejected** here: the practice cites worked
-   instances by pull request number on every surface; the transplant rewrites them
-   generically on its side.
+   instances by pull request number on every surface.
 6. **session-handoff forbids handover commits; wraps commit as `chore(continuity)`** — both
    rulings hold by estate; **recorded** for the lineage's next consolidation of that clause
    (no OCE change).
 7. **cited-scripts validator: `.agent/collaboration/rapid-comms/` excluded** — **recorded**
-   with the validator shape already noted; lands with the transplant lane.
+   with the validator shape already noted; lands with the source lane.
 
 ## 2026-09-13 09:3xZ — COMPACTION BOUNDARY 10 (Nettle guards Pistil, 2de368, sole operator, Fable 5.1, n=1)
 
@@ -2723,7 +2718,7 @@ disposition.
 - **#142 (survey, ledger, wrap step; SHA:92018c1f1).** Settlement push 1 of 2 taken; round one's seven findings cured and resolved; round two: Copilot errored ("unable to review", re-requested at 09:2xZ), Codex not yet landed on this head, no open threads. Two failed jobs re-run as the bot under the `workflow-dispatch` scope (actions: write): CodeQL `Analyze (javascript-typescript)` (run 34748348080; a parallel run of the same job on the same commit had passed; no error line in the log — cause unknown, the rerun is the test) and `schema-drift` (run 34748348052; failed in 81 s with no steps — runner-level; not a required check). Required checks on engraph: `run-quality-gates` (green) and `CodeQL`. Post-compaction: read #142's state — Copilot's re-review, both reruns — then the front door; if the front door reads SILENT-WAIT on a skip marker with the state settled, that is the pr-watch predicate defect recorded at boundary 9's successor block, not a timer: read the state and act as on #139.
 - **#143 (the consolidation; SHA:f762426f1).** Opening head; Copilot requested at 09:2xZ; no round yet; budget two. Carries: rule `one-instance-is-an-observation` (core; Claude, Cursor, Codex wrappers; RULES_INDEX row; PDR-130 prediction line), the `verify-dont-trust` instrument clause, the `reason` warrant's count-and-comparison sentence, the principle "A signal is not the fact it stands for", the anti-pattern `signal-read-as-fact` (seven instances as proof), and the owner's two research reports under `.agent/research/cognitive-systems/structured-thinking/` with index rows. **Owed on #143 once #142 lands** (they edit surfaces #142 carries; a sync merge prices zero at the gate): the wrap step's rigour line ("which claims this session made from fewer observations than they need, and which recorded falsifiers fired"), the pr-lifecycle round step (the cricket conscience check at every round boundary and before every durable write, as a step, not a memory), the ledger's falsifier column and its weight-change rule (a change only against a disagreement in at least three independent pull requests carrying the owner's label, every change naming its rows, the first change recording that the initial weights were fit on the loops they were then scored against). Pre-review push if #143's round one has not landed, else settlement push one.
 - **Then the wrap's own survey step** for this session (#142's ledger, once merged): `review-cost survey --since 2026-09-12`, rows for #142 and #143 with the seat's stop-round reading, no inference from them.
-- **Transplant batch 1** dispositioned above (00:4xZ block); items 1, 4, 7 are routed and wait on the transplant source lane and the pnpm major bump respectively.
+- **Findings batch 1** dispositioned above (00:4xZ block); items 1, 4, 7 are routed and wait on the source lane and the pnpm major bump respectively.
 - **Held by the owner, unchanged:** the four sync-workflow findings; the upstream report; directives-tier placement; #100 deny lines; F-181; the redaction node (paused); the tutoring research; the retrospective offer; the pr-watch `isSkipMarker` substring defect (real instance on #139's tip; a fixture at pickup with `pr-tally`'s `skipOnly` as the shape).
 
 **What this window established (conserved where).** The failure class and its cure are in #143's pattern and principle, not only here: a signal acted on as the fact it stands for; the cure is a stop at the point of action or of writing, never a label on the work; prose stops bind on invocation, mechanical stops bind on every model. The gate is the mechanical stop for pushes; the survey and ledger make the seat's claims about the gate checkable by the instrument rather than by the seat's own labels; one policy prices every pull request and no class is named before the rows show a cluster. **Inference flagged as inference:** that the reviewer block changed Copilot's behaviour rests on two reviews that opened with "Observation:" (n = 2); it is recorded as an observation.
@@ -2732,42 +2727,39 @@ disposition.
 
 **Metaloss recursion.** Compressed reasoning: the day's diagnosis survives in the pattern file, the principle line and this block, decision-sufficient. Promises: every commitment is in the open-work list above with a named landing. Attribution: the one inference is flagged. Fence sweep: no owner word was held off the repository this window; the verbatim quotes above are the owner's words to the practice, recorded as such. Index of homes: this block; the per-user memory tail points here. A third pass would only re-find the CodeQL cause and Codex's pending review; the recursion closes here.
 
-## 2026-09-13 10:0xZ — transplant findings register (Cauldron herds Lustre, 880ff9), kept for analysis
+## 2026-09-13 10:0xZ — findings register, kept for analysis
 
-Owner, 2026-09-13, verbatim: "ask them to make sure that they have reported all of their findings. When they
-report findings please make a note of them for analysis." The ask was sent (session channel, 09:5xZ). This
-register is the note: every finding the transplant seat has sent, one row each, in arrival order, with the
-first-hand verification and the disposition. Later batches append rows here; the analysis is the owner's and
-is not drawn in this record (`one-instance-is-an-observation`: sixteen findings from one transplant of one
-estate are one instance of a transplant, not a distribution over transplants).
+At the owner's word of 2026-09-13, every finding received about this estate's code is noted
+here for analysis, one row each, in arrival order, with the first-hand verification and the disposition. The
+analysis is the owner's and is not drawn in this record (`one-instance-is-an-observation`: sixteen findings
+from one source are one instance).
 
 | # | Sent (UTC) | Pin | Surface | Finding | Verified here | Disposition |
-|---|---|---|---|---|---|---|
-| T01 | 09-12 13:45 | SHA:a55fd8fdd | `agent-tools/src/claude/session-identity-hook.ts:87-99` | context line "env file is set" emitted before the `CLAUDE_ENV_FILE` check | TRUE | transplant source lane |
-| T02 | 09-12 13:45 | SHA:a55fd8fdd | `collaboration-seed.ts:46-70`, `agent-identity-cli.ts:130-152` | no harness-native seed source for a Claude seat; add `CLAUDE_CODE_SESSION_ID` | sound proposal | transplant source lane, with a PDR-027 amendment |
+| --- | --- | --- | --- | --- | --- | --- |
+| T01 | 09-12 13:45 | SHA:a55fd8fdd | `agent-tools/src/claude/session-identity-hook.ts:87-99` | context line "env file is set" emitted before the `CLAUDE_ENV_FILE` check | TRUE | source lane |
+| T02 | 09-12 13:45 | SHA:a55fd8fdd | `collaboration-seed.ts:46-70`, `agent-identity-cli.ts:130-152` | no harness-native seed source for a Claude seat; add `CLAUDE_CODE_SESSION_ID` | sound proposal | source lane, with a PDR-027 amendment |
 | T03 | 09-12 13:45 | SHA:a55fd8fdd | `state-file-seeds.ts:2`, `start-right.md:326` | "ADR-199 / PDR-094" cited for untracked state files; PDR-094 is event rotation | TRUE (owner of the term: ADR-203; PDR-127 `:39` also) | rejected at the 2026-09-16 consolidation: ADR-203:24-25 grounds untracked-by-design in PDR-094 Invariant 6 and ADR-199, the pair cited |
 | T04 | 09-12 13:45 | SHA:a55fd8fdd | `start-right.md:244-267` | "clear run for Matt" clause's removal trigger fires from nothing | TRUE, by design | the owner's, untouched |
-| T05 | 09-12 13:45 | SHA:a55fd8fdd | skill gate lists vs `package.json` | hand-copied gate lists drift; no validator for cited pnpm scripts | does not reproduce here (19 of 19 exist); drift was transplant-side | validator shape received (T09); candidate instrument, no lane |
+| T05 | 09-12 13:45 | SHA:a55fd8fdd | skill gate lists vs `package.json` | hand-copied gate lists drift; no validator for cited pnpm scripts | does not reproduce here (19 of 19 exist) | validator shape received (T09); candidate instrument, no lane |
 | T06 | 09-12 13:45 | SHA:a55fd8fdd | PDR-006, -008, -137, -139, README | Core links to host docs paths | does not reproduce; peer RETRACTED 13:51 (inventory conflation) | rejected |
-| T07 | 09-12 13:45 | SHA:a55fd8fdd | `validate-markdown-links.ts:62` | `SOURCE_IGNORE_GLOBS` lacks `**/reference-local/**`; nested checkouts walked | TRUE | transplant source lane |
+| T07 | 09-12 13:45 | SHA:a55fd8fdd | `validate-markdown-links.ts:62` | `SOURCE_IGNORE_GLOBS` lacks `**/reference-local/**`; nested checkouts walked | TRUE | source lane |
 | T08 | 09-12 13:47 | — | #136, #138 pointers | request, not a finding | — | answered |
 | T09 | 09-12 14:36 | peer's tree | cited-scripts validator | shape shared (tokenizer, resolution, scan roots, exclusions, empty allowlist) | not a finding | held with T05, T16 |
-| T10 | 09-12 14:36 | SHA:a55fd8fdd | `agent-tools/src/bootstrap/bootstrap.ts:78-82` | `WORKSPACE_DEPS` hard-codes `packages/core/*` | TRUE, correct here; a host-profile value in a transplant | recorded, no change |
+| T10 | 09-12 14:36 | SHA:a55fd8fdd | `agent-tools/src/bootstrap/bootstrap.ts:78-82` | `WORKSPACE_DEPS` hard-codes `packages/core/*` | TRUE, correct here | recorded, no change |
 | T11 | 09-12 14:36 | SHA:a55fd8fdd | `turbo.json` | site build outputs omit `.next/` | does not reproduce (`turbo.json:225-241` names `.next/**`) | rejected |
 | T12 | 09-12 15:38 | SHA:2b1b15ab8 | PDR-008 `:90-92,109-125,338-347`; practice-verification item 9 | tables define `check`/`check:fix`/`check:ci`; `package.json` has `check`/`fix` and per-leg names, no `check:ci` | TRUE | PDR-008 records lane (next-work item 4) |
-| T13 | 09-13 08:53 | SHA:e477e62f7 | `validate-plan-corpus.ts:48-60` | bare `readFile` of `docs/strategy` README; ENOENT instead of the fail-closed message | TRUE | transplant source lane |
+| T13 | 09-13 08:53 | SHA:e477e62f7 | `validate-plan-corpus.ts:48-60` | bare `readFile` of `docs/strategy` README; ENOENT instead of the fail-closed message | TRUE | source lane |
 | T14 | 09-13 08:53 | SHA:e477e62f7 | `plan-corpus-loading.ts:52` | archived nodes under the scan root validated live for ever | TRUE, by design | answered, no change |
 | T15 | 09-13 08:53 | SHA:e477e62f7 | `validate-patterns-index-helpers.ts` | `renderPatternIndex([])` renders links to absent files | not reachable here (242 patterns) | below-bar |
 | T16 | 09-13 08:53 | SHA:e477e62f7 | `agent-tools/package.json` (nine sites), commit skill `:391` | pnpm 12 rejects `pnpm -s` | TRUE (pin 11.20.0) | lands with the pnpm major bump as one `--silent` sweep |
-| T17 | 09-13 08:53 | SHA:e477e62f7 | pr-lifecycle fixture | cites PR #135 by number; dead pointer in a transplant | TRUE as described | rejected here; the practice cites worked instances by number |
+| T17 | 09-13 08:53 | SHA:e477e62f7 | pr-lifecycle fixture | cites PR #135 by number | TRUE as described | rejected here; the practice cites worked instances by number |
 | T18 | 09-13 08:53 | SHA:e477e62f7 | session-handoff SKILL-CANONICAL | forbids handover commits while wraps commit as `chore(continuity)` | TRUE; both rulings hold by estate | recorded for the lineage's next consolidation of the clause |
 | T19 | 09-13 08:53 | peer's tree | cited-scripts validator | `EXCLUDED_PATH_FRAGMENTS` gains `.agent/collaboration/rapid-comms/` | not a finding | held with T09 |
 | T20 | 09-13 10:4x | SHA:e477e62f7 | `.claude/settings.json:222` | CORRECTION to T01's cause hypothesis: the 5 s hook timeout was not it (shim runs in 0.11 s; the hook did not exist at that session's start) | accepted; this record never carried the hypothesis | T01 stands; timeout unchanged |
-| T21 | 09-13 10:4x | SHA:e477e62f7 | `session-identity-hook.ts:104-113`, `.claude/hooks/practice-session-identity.mjs:89` | `appendLine` planned on every SessionStart with no presence check; the shim appends; startup, resume and compaction each add an identical line | TRUE (this seat's env file: 13 lines, 1 distinct) | transplant source lane: skip when present or write the single line; unit test on the planner |
+| T21 | 09-13 10:4x | SHA:e477e62f7 | `session-identity-hook.ts:104-113`, `.claude/hooks/practice-session-identity.mjs:89` | `appendLine` planned on every SessionStart with no presence check; the shim appends; startup, resume and compaction each add an identical line | TRUE (this seat's env file: 13 lines, 1 distinct) | source lane: skip when present or write the single line; unit test on the planner |
 
 Counts, for the analysis and nothing more: nineteen rows; sixteen findings (T08, T09, T19 are a request and
-two shape notes); twelve verified true or sound here (T06 retracted, T11 does not reproduce, T05 reproduces
-only transplant-side, T15 not reachable here); five routed to the transplant source lane (T01, T02, T03, T07,
+two shape notes); twelve verified true or sound here (T06 retracted, T11 does not reproduce, T05 does not reproduce here, T15 not reachable here); five routed to the source lane (T01, T02, T03, T07,
 T13), one to the pnpm major bump (T16), one to the PDR-008 lane (T12), four true with no change (T04, T10,
 T14, T18), one below-bar (T15), one rejected on doctrine (T17). Standing: further batches append rows T20
 onward.
@@ -2780,7 +2772,7 @@ cross-platform surface matrix occurs only under `.agent/plans-old-archive/`; `.c
 the pin. Held by the peer for later batches, not withheld: the installable-Practice extraction proposals
 (after the owner ratifies its practice-completion node) and the cited-paths validator shape (when it lands).
 The peer states nothing else OCE-affecting is held. Running counts: twenty-one rows, eighteen findings,
-thirteen verified true or sound, six to the transplant source lane (T21 added).
+thirteen verified true or sound, six to the source lane (T21 added).
 
 ## 2026-09-13 10:3xZ — #143 round one settled; #142 refused by the door on a vendor outage; the ruling's path taken
 
@@ -2817,7 +2809,7 @@ non-skip tip-bound body as SATISFIED — declaring the bot as an expected review
 from those empties alone. Not exercised for a verdict here (the substantive review is posted first, and
 the declaration names it); the predicate needs "non-empty" beside "non-skip".
 
-**Transplant register:** rows T01–T21 (10:0xZ block above); the register is the note the owner asked
+**Findings register:** rows T01–T21 (10:0xZ block above); the register is the note the owner asked
 for; batch 2 closed the completeness ask.
 
 **#142 round two (10:1xZ).** Copilot's third request answered at 10:10Z: "Approval recommended", 0 new,
@@ -2873,7 +2865,7 @@ archived at this close. Open pull requests: #143, #137 (draft fold).
 # 140 SHA:527fd11ff (reviewer context block in AGENTS.md and copilot-instructions); #141 SHA:ae57ef111
 
 (review cost gate in the pre-push hook); #142 SHA:ebf0c4251 (survey, ledger, wrap step 6). On the
-coordination branch: the transplant findings register (T01–T21), the 10:3xZ block, and the sketch plan
+coordination branch: the findings register (T01–T21), the 10:3xZ block, and the sketch plan
 node `.agent/plans/delivery/review-round-predicates.plan.md` (SHA:04f08cd8e; unratified, governs
 nothing).
 
@@ -2943,10 +2935,7 @@ The seven, with this seat's first read (a read, not a verdict; verify each first
 4. `review-round-predicates`: put the node to the owner for ratification (one ask, the node's
    path); on the word, todo 1 (record `pr-142-harvest.json`, `pr-143-harvest.json` after #143
    merges) then PR A, then PR B, as the node says.
-5. Transplant register: further batches from Cauldron herds Lustre (880ff9) append rows from T22
-   in the 10:0xZ block's table, each verified first-hand before its disposition; the owner's
-   standing word 2026-09-13: "When they report findings please make a note of them for analysis."
-   Routed there and waiting on lanes: the transplant source lane (T01, T02, T07, T13, T21; T03
+5. Findings register: routed there and waiting on lanes: the source lane (T01, T02, T07, T13, T21; T03
    rejected at the 2026-09-16 consolidation),
    the PDR-008 records lane (T12), the `-s` → `--silent` sweep at the pnpm major bump (T16).
 
@@ -3008,13 +2997,6 @@ command named, an overclaim about the pre-commit hook, the owner's private repos
 tracked records, a missing cut-recipe fallback). Pickups: start-right invokes the profile pull once
 the sync tool lands (it landed as #145, which carried no start-right edit; the binding is the
 2026-09-15 successor branch's first doctrine commit); step 11's pending-checks sentence landed in this branch's first records commit.
-
-Delivered at the owner's word: the delta note for another Practice repo's transplant (base
-`e477e62f7`) into its Practice Box with its paired delivery event; Cauldron herds
-Lustre (880ff9) messaged with the path, and replied: received and read, routed as that
-Practice's update pass (a three-way read against the transfer base after their closure's
-remaining items land), with one overlap noted for that pass between their suppressed-findings
-hold and this line's pr-tally family; nothing further asked of this line.
 
 At this fold the thread's pickup contract was the 2026-09-13 SESSION CLOSE block above: #143's
 last settlement push, the owed-items records PR, the survey rows. It is superseded by the
@@ -3461,15 +3443,12 @@ session starts.
    - the owed-items records PR (pickup 5);
    - the eight local defects from the 1.181.3 sync.
 5. **Scheduled maintenance: TypeScript strictness to the target set.** Owner direction, relayed at
-   15:13Z by Cauldron herds Lustre (880ff9, Director of another Practice repo) as directed event
-   `42fe1d6f-7d2a-4fe8-9f9d-f36bc7ea2928` in its stream. The owner's words, verbatim:
-   *"I would like the typescript strictness levels brought up to the highest levels we are aiming
+   15:13Z. The owner's words, verbatim:
+   _"I would like the typescript strictness levels brought up to the highest levels we are aiming
    for after the next slices, but to schedule it as maintenance, I am happy with that label because
    it should always have been that strict, it drifted over time."*
 
-   **When.** Cauldron's reading is that it runs after another Practice repo's strictness slices now in
-   flight land (its #94, #95 and those after), so this estate inherits a proven method. It needs a
-   plan node; none is authored yet.
+   **When.** It needs a plan node; none is authored yet.
 
    **Target set.** Every tsconfig resolves it from one base, and no workspace config restates or
    relaxes a flag: `strict`, `noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`,
@@ -3479,7 +3458,7 @@ session starts.
    `noPropertyAccessFromIndexSignature` ("more pain than it is worth" — mostly stylistic, and it
    fights ESLint dot-notation).
 
-   **Measured by Cauldron** (read-only, 2026-09-16, TypeScript 6.0.3, `tsc --showConfig` on all 99
+   **Measured** (read-only, 2026-09-16, TypeScript 6.0.3, `tsc --showConfig` on all 99
    tracked tsconfigs; not re-verified here):
    - 98 of the 99 are consistent, and all 98 resolve `strict`, `noUnusedLocals`,
      `noUnusedParameters`, `noImplicitReturns`, `noFallthroughCasesInSwitch` and

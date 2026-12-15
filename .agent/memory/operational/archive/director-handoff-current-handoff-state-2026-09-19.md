@@ -1,6 +1,6 @@
 # Director handoff, the current-state blocks of 2026-09-19
 
-Moved byte-identical from `.agent/memory/operational/director-handoff.md` §CURRENT HANDOFF STATE on 2026-09-30 by the two-estate consolidation (Hawthorn binds Bracken, b3f117). The Director lane closed on 2026-09-29; these blocks are the state it left, kept for citation. The record's POINTER paragraph names the live handoff.
+Moved from `.agent/memory/operational/director-handoff.md` §CURRENT HANDOFF STATE on 2026-09-30 by the consolidation of that day. The Director lane closed on 2026-09-29; these blocks are the state it left, kept for citation. The record's POINTER paragraph names the live handoff.
 
 > **§FOLD, 2026-09-19 (Zephyr guards Leeward, `281e44`, curator; no Director seated) — supersedes the
 > 2026-09-12 fold block (#135, SHA:69a537717), which is verbatim in
@@ -10,14 +10,13 @@ Moved byte-identical from `.agent/memory/operational/director-handoff.md` §CURR
 > cut from #175, landed by the merge door with both review legs bound to the tip; the live branch
 > is `coordination/2026-09-24-f66fd0`. A fold's rounds, findings and price live in the
 > estate-coordination record's journal and the review-cost ledger, never in this block. _moved
-> for teachers:_ nothing. _moved for the Practice:_ both estates hold one PDR-142 byte for byte
-> and the same amendment texts in PDR-125; the owner's Director ruling recorded as a rule. The
+> for teachers:_ nothing. _moved for the Practice:_ PDR-142 and the amendment texts in PDR-125;
+> the owner's Director ruling recorded as a rule. The
 > folds before it: #175 (SHA:0ea8fb232, 2026-09-23 11:57Z), about eighteen hours past its
 > lifetime because the seat paused at the owner's word; the shared definition of the best of
 > each Practice written and ratified. #171
-> (SHA:56bd4de6a, 2026-09-21 17:45Z), the #170 fold's records, the operator-profile twin's
-> landing and the first day of the three-estate exchange; #170 (SHA:1a125f65d, 2026-09-21 10:12Z), the #169 fold's records and the exchange channel
-> tracked; #169
+> (SHA:56bd4de6a, 2026-09-21 17:45Z), the #170 fold's records and the operator-profile
+> landing; #170 (SHA:1a125f65d, 2026-09-21 10:12Z), the #169 fold's records; #169
 > (SHA:72cab5667, 2026-09-21 09:09Z), the consolidation's close and the citation line; #159
 > (SHA:efb2942e9, 2026-09-21 00:03Z), the memory-file pass — every large memory file says where its
 > current state is, with its narrative whole in a dated archive; #156 (SHA:44729c98c, 2026-09-20
@@ -33,11 +32,8 @@ Moved byte-identical from `.agent/memory/operational/director-handoff.md` §CURR
 >
 > **Seats.** No Director is seated. From 2026-09-20 20:36Z the estate ran at n = 1 (Zephyr guards
 > Leeward, the dedicated consolidation, whose curator claim closed at its terminal wrap, 2026-09-21
-> 06:33Z); from 2026-09-21 09:2xZ it runs at n = 2: Zephyr guards Leeward as this estate's seat of
-> the three-estate Practice exchange (no claim open; one opens when the first inbound row lands)
-> and the guest exchange seat Brazier spins Temper (`c70341`, from another Practice repo; registered
-> `b1c30d15`, adopted `821a3b59`; comms, one ARC channel and the Practice Box only, no claim on
-> this tree). Dynamo turns
+> 06:33Z); from 2026-09-21 09:2xZ Zephyr guards Leeward holds the seat again
+> (no claim open). Dynamo turns
 > Temper (`2a4c8a`, the owner-approved Oak integration lane) closed out at 20:36Z with the lane
 > complete — Oak `main` `d9138c8b9` (1.185.0) an ancestor of `engraph`, #160–#168 landed — and
 > handed its remaining responsibilities to the curator (five items, absorbed; recorded in the
@@ -46,7 +42,7 @@ Moved byte-identical from `.agent/memory/operational/director-handoff.md` §CURR
 >
 > **Landed since the 2026-09-12 snapshot:** the folds #137, #148, #150, #152, #153, #155, #156
 > #159, #169, #170 and #171 (`56bd4de6a`, 2026-09-21 17:45Z; successor `coordination/2026-09-21-56bd4d`) and the
-> lanes #139, #143–#147, #149, #157, #158, #160–#168 and the operator-profile twin, pull request
+> lanes #139, #143–#147, #149, #157, #158, #160–#168 and the operator-profile pull request
 > 172 (`272910f1d`, 2026-09-21 14:45Z). Each is in the estate-coordination record's
 > journal by merge commit, and in git; the list as it stood is in
 > `archive/director-handoff-2026-09-20.md`.
