@@ -117,10 +117,11 @@ the owner's word. What is removed is removed in every estate that carries it.
 ### How each kind travels
 
 - **Core decision records:** bytes, identical, naming no host in their doctrine (read through
-  "Concepts travel" below); where a Core record records an estate's act (a word given there, a
-  landing made there, a measure taken there), it names that estate by its name, never by a
-  role or a pronoun (the owner's word of 2026-09-30, "it's not 'the lineage', it's OCE", and
-  the owner's card answer of 2026-10-04 confirming it against this clause's earlier reading).
+  "Concepts travel" below); where a Core record records an act (a word given, a landing made,
+  a measure taken), it says what was done. An act of OCE's names OCE (the owner's word of
+  2026-09-30, "it's not 'the lineage', it's OCE"); where the source of an act in another
+  repository matters, the record calls it another Practice repo (the owner's card answer of
+  2026-12-15).
 - **Text the estates held at the copy point:** the donor's BYTES, by three-way merge from that
   point, where they carry the concept (read through "Concepts travel" below). One side moved:
   the evolved text is the candidate, never the verdict; newer is not
@@ -454,7 +455,7 @@ plan implies is its cost and is counted before work starts.
 shows regressing the text both estates already shared. One such instance reopens this entry with
 the owner, and this log says so.
 
-### 2026-10-05 — a Core record names an estate by its name where it records that estate's act
+### 2026-10-05 — a Core record names OCE where it records OCE's act
 
 **Context.** The doctrine landing of `practice-alignment-by-class` (another Practice repo's
 pull request 321, OCE #353) carried the Core's records as one text, and its reviewers raised the same finding in both
@@ -463,12 +464,25 @@ this record's clause "naming no host". The conflict was put to the owner with th
 never decided by the seat: the owner's word of 2026-09-30 ("it's not 'the lineage', it's OCE")
 against the clause. The owner's card answer of 2026-10-04, verbatim: "Your words stand".
 
-**Decision.** The clause in §How each kind travels now reads that a Core record names no host
-in its doctrine and names an estate by its name where it records that estate's act (a word
-given there, a landing made there, a measure taken there). A reviewer's finding on such a name
-is answered by this entry, not cured. The Core's heading gate (`validate-no-host-names-in-core-headings`)
+**Decision.** The clause in §How each kind travels reads that a Core record names no host in
+its doctrine and names OCE where it records OCE's act (a word given there, a landing made
+there, a measure taken there). A reviewer's finding on that name is answered by this entry. The Core's heading gate (`validate-no-host-names-in-core-headings`)
 is unchanged: a host's name stays out of headings, where it would bind the record's subject.
 
 **Falsifier.** A Core record whose doctrine, not its account of an act, needs an estate's name
 to read true in a further Practice repo. One such instance reopens this clause with the owner, and this
 log says so.
+
+### 2026-12-15 — an act in another repository is named generically (the owner's card)
+
+**Context.** The Core's records were reworded so that no particular other Practice repository is
+identified. The clause in §How each kind travels and the private-upstream clause of the
+documentation-hygiene rule were put to the owner by card, and the owner answered "Rewrite both (Recommended)".
+
+**Decision.** A Core record says what was done. Where the source of an act in another repository
+matters, it calls that source another Practice repo; an act of OCE's names OCE (the entry above).
+A citation of a private upstream follows the same rule in the documentation-hygiene rule.
+
+**Falsifier.** A Core record whose account of an act cannot be followed by its reader without the
+other repository's name. One such instance reopens this clause with the owner, and this log says
+so.
