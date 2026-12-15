@@ -28,13 +28,14 @@ permalinks — stand independently (907 of 16,235 lines on the 2026-09-06 import
 import is atomic under the estate's gates — "split it into smaller PRs" is not available —
 and only its link-free members are a valid partial-review surface for size-capped tools.
 
-A research package imported from outside the repository keeps the exact original bytes
-(an archive) beside its readable Markdown projections, and a manifest records each file's
-source and projection hashes, the source revision, the archive's identity, every link
-transformation, and the authority boundary: skills, directives and code copied inside a
-package are frozen evidence, never active instructions. Projections are not claimed
-byte-identical: reformatting (a footnote rewritten to the repository validator's multiline
-form, line endings normalised) is listed in the manifest.
+A research record imported from outside the repository is held as readable reading copies
+and a manifest. The manifest records the SHA-256 of each reading copy and of the original
+file it was made from, the source revision, every link transformation, and the authority
+boundary: skills, directives and code copied inside a record are frozen evidence, never
+active instructions. The reading copies cite the original record's evidence files by their
+original record paths. Every difference between a reading copy and its original
+(reformatting such as a footnote rewritten to the repository validator's multiline form, or
+line endings normalised) is listed in the manifest.
 
 ## Research by Topic
 

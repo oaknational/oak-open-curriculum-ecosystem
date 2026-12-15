@@ -35,8 +35,9 @@ evidence files (its evidence manifest, source ledgers, audit, validation
 record, repository snapshots and private-origin source exports) name files of
 the original record; this folder holds the reading copies listed above.
 
-The readable Markdown files add one import notice. The source index gives the
-record's evidence files by their original record paths, and the report's
+The readable Markdown files add one import notice. The source index and the
+report's Appendix B give the record's evidence files by their original record
+paths, and the report's
 citation of the private S04 framework links to its own original project
 source access section. The report uses multiline footnote definitions compatible with
 the repository's Markdown validator. The framework and the experimental
