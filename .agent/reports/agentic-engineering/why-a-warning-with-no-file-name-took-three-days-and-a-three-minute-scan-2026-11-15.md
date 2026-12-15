@@ -35,9 +35,7 @@ accounts of this arc told a larger story than that, and this record corrects the
 ## Timeline
 
 Instants are UTC. "PR 406" rows come from `gh pr view 406 --json commits` and from the
-"SonarCloud Code Analysis" check-run on each commit
-(`gh api repos/EngraphCode/open-curriculum-ecosystem/commits/<sha>/check-runs`). "Transcript" rows
-are message and tool-call times in the session transcript. "Scan log" is the local scanner's log.
+"SonarCloud Code Analysis" check-run on each commit. "Transcript" rows are message and tool-call times in the session transcript. "Scan log" is the local scanner's log.
 
 | When (UTC)     | Event                                                                                                                                                                     | Source                   |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |

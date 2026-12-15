@@ -76,7 +76,7 @@ DIRS="$HOME/.claude/projects/<checkout-dir> $HOME/.claude/projects/<worktree-dir
 for f in $(for d in $DIRS; do find "$d" -maxdepth 1 -name '*.jsonl' -newermt "$SINCE" ! -newermt "$UNTIL"; done); do sid=$(basename "$f" .jsonl); \
   grep -a -o -E '"name":"Skill","input":\{"skill":"[^"]+"|<command-name>/[a-z0-9-]+</command-name>' "$f" \
   | sed -E 's/.*"skill":"([^"]+)".*/\1/; s#<command-name>/([a-z0-9-]+)</command-name>#\1#' \
-  | sed -E 's/^(oak|jc|engraph)-//' | sort -u | sed "s/^/$sid /"; done
+  | sed -E 's/^(oak|jc)-//' | sort -u | sed "s/^/$sid /"; done
 # (every prefix era maps to the canonical id; this report's window held oak- keys only)
 
 # Instrument B2: sessions in which a skill's canonical path appeared (a read or a reference)
@@ -167,7 +167,6 @@ appeared. Sorted by harness invocations, ascending.
 | `the-codex-dialogues` | 1 | 2026-08-06 | 1 | 7 |
 | `curator-pass` | 1 | 2026-08-07 | 1 | 5 |
 | `working-with-graphs` | 1 | 2026-08-07 | 1 | 2 |
-| `inter-practice-collaboration` | 1 | 2026-08-08 | 0 | 2 |
 | `update-bulk-download-schema` | 1 | 2026-08-12 | 1 | 3 |
 | `napkin` | 1 | 2026-08-13 | 0 | 4 |
 | `comms-channels` | 1 | 2026-09-03 | 1 | 9 |
@@ -200,19 +199,12 @@ The harness keys usage by the invoked name, so the estate's earlier prefixes rem
 | Prefix | Distinct skills | Invocations | Last invocation |
 | --- | --- | --- | --- |
 | `jc-` | 15 | 910 | 2026-08-09 |
-| `engraph-` | 18 | 359 | 2026-07-19 |
 | `oak-` | 35 | 3,118 | 2026-09-03 |
 
 The harness record is per machine, not per repository, so the earlier eras are not all this
-repository's history. An `engraph-` prefixed estate ran on this machine through July; its 18
-skills are the same core that dominates the `oak-` era. The `jc-` invocations after the
-2026-05-22 migration, including the six keys last used on 2026-08-08 and 09, come from a
-personal repository on the same machine that runs its own `jc-` prefixed copy of the Practice
-(verified: the only in-window transcript holding a `jc-` invocation sits under that
-repository's project directory, and none under this repository's five), so this cohort is
-complete and held `oak-` keys only. The table's "harness uses" column is the `oak-` era by
+repository's history. This cohort is complete and held `oak-` keys only. The table's "harness uses" column is the `oak-` era by
 construction, and every never-invoked reading in this report is scoped to it: mapping the
-earlier prefixes to canonical ids adds their 1,269 uses onto the same core, and touches the
+earlier prefixes to canonical ids touches the
 never-invoked set in exactly three places, each a single invocation — `jc-gates` (2026-03-08),
 `jc-ground-truth-design` (2026-05-11) and `jc-codex-helper` (2026-05-12). Five old-era names
 (`decide`, `design-brief`, `lean-task-subagents`, `start-right`, `wrap-up`) are not current
@@ -234,7 +226,7 @@ The 29 never-invoked skills fall into classes with different meanings:
 | The parallax family | `parallax-audit`, `parallax-decide`, `parallax-design-experiment`, `parallax-design-inquiry`, `parallax-frame`, `parallax-learn`, `parallax-product-experiment`, `parallax-synthesise` (the orchestrator `parallax`: 3) | All eight components never invoked, ever; only the orchestrator has been used: the largest idle block, nine skill listings for one instrument |
 | Design and visual | `claude-design-pipeline`, `ui-visual-design`, `visual-comparison`, `visual-verification` (`design-system-usage`: 5) | Never invoked, though their canonical files were read or referenced in a few sessions. Not explained by the lane's later pause: `ui-visual-design` landed 2026-08-12 (612bb7f3a) and `visual-verification` 2026-08-13 (d46242a41), and the lane shipped visual work on 2026-08-18 and 19 (05897c076, 3b276f0d6, e54be4b4d) matching their stated triggers without invoking them — the same bypass shape as the dependency wave |
 | Search quality | `ground-truth-design`, `ground-truth-evaluation` | Idle with the search-quality lane |
-| Multi-seat and cross-vendor instruments | `slack-watcher`, `talk-to-slack-watcher`, `sif`, `codex-helper` (`the-codex-dialogues`: 1, `inter-practice-collaboration`: 1, `comms-channels`: 1) | Need a second seat or a second vendor. Seat count per session was not measured: `start-right-team` (34 sessions) is the standard opener at any seat count, so its count says nothing about team size; the claims register's concurrent-seat history is the measure not taken. Until it is, the zero is either "no second seat" or a routing gap |
+| Multi-seat and cross-vendor instruments | `slack-watcher`, `talk-to-slack-watcher`, `sif`, `codex-helper` (`the-codex-dialogues`: 1, `comms-channels`: 1) | Need a second seat or a second vendor. Seat count per session was not measured: `start-right-team` (34 sessions) is the standard opener at any seat count, so its count says nothing about team size; the claims register's concurrent-seat history is the measure not taken. Until it is, the zero is either "no second seat" or a routing gap |
 | Authoring and orientation aids | `tsdoc`, `chatgpt-report-normalisation`, `working-with-agentic-ai`, `gates`, `ticket-management` (`go`: 1, `under-the-hood`: 1, `retrospective`: 1) | `working-with-agentic-ai` is a primer whose path sits in every session's boilerplate (hence its 33 appearances) and which has never been invoked; whether people read it, these instruments cannot say. `under-the-hood` is the directed orientation entry and was invoked once (2026-06-28), otherwise its path appeared. `tsdoc` is the anomaly, since code shipped in the window |
 
 ## Skills and rules present in two locations

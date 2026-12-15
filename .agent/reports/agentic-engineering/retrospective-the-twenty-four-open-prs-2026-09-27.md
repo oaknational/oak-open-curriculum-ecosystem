@@ -24,8 +24,7 @@ proposals carry a warrant and a falsifier. The owner's word that framed it (2026
 
 ## 2. The timeline, from the forge and the records
 
-Counts are open non-coordination pull requests on the lineage (EngraphCode/open-curriculum-
-ecosystem) unless a line says otherwise; every instant is the forge's `mergedAt` or `createdAt`,
+Counts are open non-coordination pull requests on the lineage unless a line says otherwise; every instant is the forge's `mergedAt` or `createdAt`,
 or the record it names.
 
 | merged (UTC) | by | files | PR | opened (UTC) |
@@ -106,7 +105,7 @@ the owner by hand). Read against it:
 Each layer answers why the layer above was possible; the stack stops where the next "why" leaves
 the estate's control.
 
-**Technical root: a serial door under strict currency.** The engraph ruleset (21202096) requires
+**Technical root: a serial door under strict currency.** The base branch's ruleset (21202096) requires
 every branch up to date before merge (`strict_required_status_checks_policy: true`, read
 first-hand on 2026-09-26). Every landing therefore knocks every other open PR BEHIND, and each
 landing costs one sync push plus the full CI on the synced head (13.5 to 15 minutes across the
@@ -154,7 +153,7 @@ no seat could open past three, so every seat's next act was a cure or a door tur
 per PR fell to the door's own turn. The owner's hand is the other counterfactual: seventeen
 landings in forty minutes under the ruleset bypass, in changed-file order, on the 26th morning. It
 is a real capability the Practice cannot copy (the bypass is the owner's), but its order (smallest
-first) is the door's order now, and its price was paid forward: engraph's push CI on the final
+first) is the door's order now, and its price was paid forward: the base branch's push CI on the final
 owner-landed tip (81e126e8e) had to be read green before the seat door resumed, and two of the
 fast landings drew fix-forward cures the same afternoon.
 

@@ -69,7 +69,7 @@
   },
   {
    "window": "w06",
-   "leafCount": 63
+   "leafCount": 59
   },
   {
    "window": "w07",
@@ -77,7 +77,7 @@
   },
   {
    "window": "w08",
-   "leafCount": 40
+   "leafCount": 39
   },
   {
    "window": "w09",
@@ -4399,58 +4399,6 @@
    "confidence": "med"
   },
   {
-   "id": "w06-L42",
-   "window": "w06",
-   "category": "motif",
-   "statement": "A round-trip translation between two independent estates requires reading the receiving estate's write-governance BEFORE the first guest write, since a joining agent's cross-repo comms event tripped resonance's donor-neutrality doctrine by naming the donor repo/branch.",
-   "grounding": [
-    {
-     "napkinDate": "2026-07-05",
-     "quote": "tripped the home estate's donor-neutrality doctrine (its PDR-127)... Protocol lesson ratified into the plan: read the home's write-governance BEFORE the first guest write"
-    }
-   ],
-   "confidence": "med"
-  },
-  {
-   "id": "w06-L43",
-   "window": "w06",
-   "category": "surprise",
-   "statement": "The same environment variable session seed resolves to a different agent codename per repo in cross-estate work, so the session_id_prefix is the only cross-repo join key.",
-   "grounding": [
-    {
-     "napkinDate": "2026-07-05",
-     "quote": "the SAME session env var (PRACTICE_AGENT_SESSION_ID_CLAUDE) resolves to a DIFFERENT agent name per repo... session_id_prefix (25ece9) is the only cross-repo join key"
-    }
-   ],
-   "confidence": "high"
-  },
-  {
-   "id": "w06-L44",
-   "window": "w06",
-   "category": "tension",
-   "statement": "Exchanging material between estates conflates timeless self-contained concepts with time-bound pointers; a commit SHA appearing in exchange material is the symptom of a pointer masquerading as a concept, cured by layering box file as concept payload and paired comms event as time-bound pins.",
-   "grounding": [
-    {
-     "napkinDate": "2026-07-05",
-     "quote": "conflating exchanging CONCEPTS... with exchanging POINTERS... A SHA in exchange material is the symptom of a pointer masquerading as an un-reinterpreted concept"
-    }
-   ],
-   "confidence": "med"
-  },
-  {
-   "id": "w06-L45",
-   "window": "w06",
-   "category": "shift",
-   "statement": "On 2026-07-06 the resonance estate canonicalised heartbeat-filtered comms watchers as the default (arm filtered by default, unfiltered only under named warranting conditions), reconciled back into oak's own comms-all-channels-watcher rule via the cross-repo exchange.",
-   "grounding": [
-    {
-     "napkinDate": "2026-07-06",
-     "quote": "the resonance owner canonicalised heartbeat-filtered watchers as the DEFAULT... routed to the exchange lane as an inbound conjugation item"
-    }
-   ],
-   "confidence": "high"
-  },
-  {
    "id": "w06-L46",
    "window": "w06",
    "category": "tension",
@@ -5514,19 +5462,6 @@
     {
      "napkinDate": "2026-07-15",
      "quote": "The validator moved from 929 broken links to zero across 2,594 scanned files... No knowledge was deleted to clear the count."
-    }
-   ],
-   "confidence": "med"
-  },
-  {
-   "id": "w08-L13",
-   "window": "w08",
-   "category": "tension",
-   "statement": "The owner's open-source-first constraint and the fast-iteration source-checkout preference for Castr are treated as complementary via explicit source/released/byte-parity modes with no silent fallback.",
-   "grounding": [
-    {
-     "napkinDate": "2026-07-15",
-     "quote": "The source-first preference and the open-source constraint are complementary rather than contradictory."
     }
    ],
    "confidence": "med"

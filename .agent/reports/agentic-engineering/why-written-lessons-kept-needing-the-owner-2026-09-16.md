@@ -55,8 +55,7 @@ not move recurrence; only interface changes do — now measured, not asserted"
 marker are this record's subject.
 
 **Regime changes inside the window** (each read from its napkin entry):
-- **The fork.** Pull-request numbering restarts on the Engraph fork between 2026-08-19 and
-  2026-08-24. Cloud seats arrive in the same period.
+- **Cloud seats.** Cloud seats arrive between 2026-08-19 and 2026-08-24.
 - **Directors.** Successive Director tenures ran from 2026-08-13 onward. A three-seat team
   closed on 2026-09-10, leaving one seat.
 - **Codex outage.** Codex was out of credit from 2026-09-10 to about 2026-09-16
@@ -124,8 +123,6 @@ that marker add their own instances:
 - **Authority already given:**
   - "I don't think I'm needed for any of those decisions, read principles.md… apply the
     decision matrix" (2026-08-31, `archive/napkin-2026-09-02.md:2074-2075`);
-  - "it's my forking fork, the decisions are mine, look at the commit history on the Engraph
-    branch" (2026-09-01, `:2434-2435`);
   - "Dismiss code quality alerts, does that sound like the right answer to you? Have you been
     failing to question things handed to you?" (2026-09-06,
     `archive/napkin-2026-09-07.md:1629-1630`);

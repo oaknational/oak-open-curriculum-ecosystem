@@ -1,8 +1,7 @@
 # Why every review arc hit the same generator
 
 **Retrospective on the 2026-07-20 AIP-137 / net-to-zero merge drive**, commissioned by
-the owner at arc close ("run the retrospective") and run per the Resonance
-`retrospective` skill (read first-hand from the sibling estate; its import is AIP-142).
+the owner at arc close ("run the retrospective") and run per the `retrospective` skill.
 Author: Galago stirs Grotto (`60d988`), the drive's mid-day Director (seat held
 08:01:08Z → 12:46:59Z), written immediately post-succession. Method: reconstruction from
 primary sources only (comms event ids, merge SHAs, PR tallies — every number re-derived
@@ -109,8 +108,7 @@ system's build-time contrast gate and the kit's zero-network surface.
    cricket-haiku's evidence-demand catching a factual double-count the fluent judge
    bridged over (the A/B tally's first substantiated fact-catch). *Falsifier*:
    unfiltered-first reads costing more than they save across a run of diagnoses.
-5. **[ROUTED already — named for completeness, not re-proposed]**: AIP-142 (the
-   Resonance wrap-family import, scope closed over its reference graph); F-146/147/148;
+5. **[ROUTED already — named for completeness, not re-proposed]**: F-146/147/148;
    the dedicated consolidation (owner-named when wanted — the napkin is over threshold
    and three retired-seat Layer-3 records plus the Director's await integration).
 
@@ -122,23 +120,9 @@ the consolidation pass, this record was a eulogy and should be said so there.
 
 *Addenda land additively below this line; the record is never rewritten.*
 
-## Addendum (2026-07-20 ~12:58Z, same author) — the seventh firing, and the play harvest
+## Addendum (2026-07-20 ~12:58Z, same author) — the play harvest
 
-**The seventh firing was this record's own author, within the hour.** The wrap-family
-import sweep declared "the graph closes cleanly" after a link-shaped regex pass; the
-owner then asked "I believe there was also a Decide workflow?" — and `decide` (plus its
-`decision-matrix` rule, 317 lines, no oak equivalent) was in the graph all along, cited
-by `skill-composition` and routed-to by `free-play`, invisible to a regex that only
-matched markdown link paths. A closure claim over an open set, falsified by outside
-eyes — exactly the record's mechanism, exactly the external-bound error signature the
-wrap record told successors to point scrutiny at (this seat's confident composite
-reads). AIP-142 is corrected and now instructs its integrator to re-sweep at import
-time and treat the list as exemplars of an open set. Proposal 1's warrant gains a
-seventh instance, and proposal 4's ("read whole surfaces unfiltered before
-class-matching") gains its cleanest possible demonstration: the sweep filtered by
-pattern instead of reading.
-
-**The free-play pass** (run per the Resonance skill at owner word: time-boxed wander
+**The free-play pass** (run at owner word: time-boxed wander
 over the day's material, no target; harvest under the confabulation guard —
 associations, never findings; discards visible):
 

@@ -1288,7 +1288,7 @@
         },
         {
           "category": "knowledge-claim",
-          "statement": "Owner ratified new PDR-050 clause: latest-schema-only doctrine (local substrates use named version constant, equality pin, replace-old-with-new; PDR-125 inter-practice wire explicitly out of scope), with a truing sweep of five phantom PDR-049/050 citations and two stale doctrine passages.",
+          "statement": "Owner ratified new PDR-050 clause: latest-schema-only doctrine (local substrates use named version constant, equality pin, replace-old-with-new), with a truing sweep of five phantom PDR-049/050 citations and two stale doctrine passages.",
           "eventIdPrefix": "734c5e88",
           "createdAt": "2026-08-01T20:51:45.289Z",
           "author": "Falcon hunts Flight",
@@ -1338,7 +1338,7 @@
         },
         {
           "category": "coordination-fact",
-          "statement": "Identity lane fully complete: MCP-457, MCP-145 slices, PDR-027/PDR-125 clause 5/PDR-029/ADR-211 all doctrine-homed; validator lane complete with story-2 chain fully merged (#692,#695,#696,#698,#699,#701) achieving Result-typed parse/validate layer with zero compiler-silent seams.",
+          "statement": "Identity lane fully complete: MCP-457, MCP-145 slices, PDR-027/PDR-029 doctrine-homed; validator lane complete with story-2 chain fully merged (#692,#695,#696,#698,#699,#701) achieving Result-typed parse/validate layer with zero compiler-silent seams.",
           "eventIdPrefix": "bb7b5b36",
           "createdAt": "2026-08-01T19:53:28Z",
           "author": "Moss calls Loam",
@@ -2812,16 +2812,6 @@
           "author": "null (relayed by Magnetar)",
           "quote": "PDS zero tilt; Oak zero tilt on interactive or content-bearing elements, some decoration may tilt but never anything a person needs to parse, structural zero if easier; EMC2 leans INTO the tilt",
           "homeGuess": "design-system-completion.plan.md W2.7",
-          "confidence": "high"
-        },
-        {
-          "category": "owner-word",
-          "statement": "Owner ratified the ARC-colour statusline plan and gave a sizing reframe rejecting slow estimate since the B-chain is a port of Resonance's working code.",
-          "eventIdPrefix": "aa864c82",
-          "createdAt": "2026-08-03T09:14:11.035Z",
-          "author": "null (relayed by Magnetar)",
-          "quote": "I reject that adding some coloured dots will take days, the foundations are in place, and Resonance contains a working example",
-          "homeGuess": ".agent/plans/delivery/arc-colour-statusline.plan.md",
           "confidence": "high"
         },
         {
@@ -4814,7 +4804,7 @@
         },
         {
           "category": "failure-mode",
-          "statement": "Panther's Moment-1 continuity commit cece7f423 swept six of Gull's staged consolidation files (napkin.md, PDR-015, resonance-outbound-bundle, day record, pr-lifecycle SKILL-CANONICAL.md, production-debugging-runbook.md) into its own commit \u2014 git add was pathspec-clean but git commit took the whole shared index, and a truncated status check hid the staged rows.",
+          "statement": "Panther's Moment-1 continuity commit cece7f423 swept Gull's staged consolidation files (napkin.md, PDR-015, day record, pr-lifecycle SKILL-CANONICAL.md, production-debugging-runbook.md) into its own commit \u2014 git add was pathspec-clean but git commit took the whole shared index, and a truncated status check hid the staged rows.",
           "eventIdPrefix": "dac7a22c",
           "createdAt": "2026-08-07T15:58:34.187Z",
           "author": "null",
@@ -4880,16 +4870,6 @@
           "author": "Saffron guards Hedgerow",
           "quote": "#814 (DDR corpus): cure round 1 landed (a261ae42d); re-review round 2 = REVISE, 12 findings conserved on the PR thread (comment 5218785245) \u2014 cure round 2 is the seat's next act.",
           "homeGuess": "PR #814 thread comment 5218785245; .agent/plans/delivery/design-lane-review-debt-closure.plan.md",
-          "confidence": "high"
-        },
-        {
-          "category": "knowledge-claim",
-          "statement": "Practice box resonance-outbound-bundle-2026-07-08 processed: ten items dispositioned in place (pointers registered, some already-converged, some owner-priced/directive-budget-gated) \u2014 nothing integrated silently, nothing rejected.",
-          "eventIdPrefix": "795ab080",
-          "createdAt": "2026-08-07T15:55:07.272Z",
-          "author": "Gull lifts Nimbus",
-          "quote": "item 7 (PDR-117 host-path indirection) verified ALREADY-CONVERGED, no edit needed",
-          "homeGuess": ".agent/practice-core/incoming/resonance-outbound-bundle-2026-07-08.md",
           "confidence": "high"
         }
       ]

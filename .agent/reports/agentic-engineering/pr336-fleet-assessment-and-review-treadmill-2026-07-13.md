@@ -1,7 +1,7 @@
 # PR #336: the review treadmill, the diff fleet, and what each taught — 2026-07-13
 
 Session record (Monsoon herds Airstream, 8c566b; owner-directed). Two
-assessment regimes ran against one artefact — PR #336's cross-estate
+assessment regimes ran against one artefact — PR #336's
 doctrine diff (~600 added lines over 15 files) — and this report records
 the analysis results, how the fleet mechanisms and protocols performed,
 and how both relate to upcoming work in this estate. Companion evidence:
@@ -11,10 +11,8 @@ own review threads (every one dispositioned), and the batch commit
 
 ## 1. What was assessed
 
-PR #336 lands the cross-estate window's doctrine: PDR-125 clause
-amendments, PDR-063 §Retirement authority + §Deliberate succession,
-PDR-064 intersection updates, the join-ceremony skill and cross-repo
-rule, start-right-team mirrors, ADR-182/ADR-211 phenotype notes, the
+PR #336 lands doctrine: PDR-063 §Retirement authority + §Deliberate
+succession, PDR-064 intersection updates, start-right-team mirrors, the
 controlling plan's clause mirror, and the practice-core changelog.
 
 ## 2. Regime one — the bot review treadmill (rounds 1–28)
@@ -27,9 +25,7 @@ raw thread ledger runs higher because bots auto-outdate and supersede
 threads between harvests, and a 16-thread post-merge tail wave landed
 after round 28), every one
 dispositioned with byte-verified replies (fixed, already-fixed-race, or
-declined-with-rationale; three declines: a received exchange artefact's
-wording per corrections-are-new-events, one estate-idiom flag, and the
-changelog's bracketed estate name — that ledger's defined function).
+declined-with-rationale; three declines).
 
 The shape is NOT a clean asymptote. Substantive fixes to portable
 doctrine created mirror obligations (skill, rule, adapters, changelog,
@@ -42,21 +38,16 @@ but at ~10 minutes and one full re-review per iteration.
 
 ## 3. Regime two — the diff fleet (owner-directed, ultracode)
 
-One background workflow over the same diff, modelled on the sibling
-estate's fleet-hardening runs (its 2026-07-12 deep review: expert
-passes + a Haiku verification fleet, "every subagent claim
-spot-verified or cross-converged before acceptance", with recorded
-Haiku literalism overridden by first-hand reads).
+One background workflow over the same diff.
 
 Design:
 
 - **66 Haiku finders** — one file × one lens each (contradiction,
   undefined-mechanism, counts, chronology, verified references,
-  language, portability), low effort, ≤8 findings, anti-stub schema:
+  language), low effort, ≤8 findings, anti-stub schema:
   every finding carries an EXACT verbatim quote (declared as
   byte-checked), and an empty result is declared a success.
-- **6 Sonnet cross-surface agents** — the retirement family, the
-  ceremony family, the plan mirror, provenance coherence,
+- **Sonnet cross-surface agents** — the retirement family,
   doctrine-vs-code (mechanism claims checked against
   `types.ts`, the wire schema, `derive.ts`, claims-adopt), and
   authority coherence.
@@ -99,10 +90,7 @@ in session-authored text ("pend authority to", "waits that window"),
 a wrong ordinal citation (move 6 → move 7), a stale `last_updated`,
 the QUIET classification made operational (three coordination
 surfaces, all silent), estate-deictic worked examples made
-role-neutral, two load-bearing clause-3 rules restored to the
-ceremony's cold-read surface, an ADR list-indent defect, a missing
-article, and a truings-vs-mirrors provenance split in PDR-125's
-status. The critics added four design-level follow-ups (§7) and one
+role-neutral, an ADR list-indent defect, and a missing article. The critics added two design-level follow-ups (§7) and one
 claim the primary refuted (a §Retirement-authority "tension" that
 misread Step 1's routing sentence).
 
@@ -221,11 +209,7 @@ ratio that produced 28 rounds here.
   deterministic context-budget tooling — that tooling's plan should
   cite ruling 3's deadline contract as a consumer; (b) the
   effectiveness-window calibration exists for one model only, with no
-  recalibration procedure for other models; (c) the
-  guest-retirement intersection (PDR-063 firing while under the
-  inter-practice ceremony) is unaddressed in both records; (d) the
-  ceremony's adoption and closeout events carry no message_kind
-  discriminator. Routed to the `agentic-engineering-enhancements`
+  recalibration procedure for other models. Routed to the `agentic-engineering-enhancements`
   thread record's agenda by this report.
 
 ## 8. Failure-mode log (for the next fleet author)
@@ -295,7 +279,7 @@ handoff, held only in one very long session context.
 - The fleet's design, yields, failure modes, and reuse guidance — §3–§5,
   §8 of this report.
 - The OCE-relevance bridges — §7, plus the AEE thread record's
-  2026-07-13 lane update (the re-twin obligation and the four critic
+  2026-07-13 lane update (the critic
   design gaps, routed as that lane's standing follow-ups).
 - Session-behavioural lessons (the missed post-merge wave and its cure,
   the batching discipline, the watcher-assert lesson, the update-branch
@@ -315,9 +299,9 @@ handoff, held only in one very long session context.
 - The fleet's raw per-agent transcripts and the workflow journal
   (session-local): the durable extract is the companion evidence file
   [`pr336-fleet-raw-findings-2026-07-13.jsonl`](pr336-fleet-raw-findings-2026-07-13.jsonl)
-  (all 85 raw findings, finder and cross-surface phases combined —
-  81 deduped after the 4
-  dedup-duplicates — and all 66 verdict rows; the arithmetic is
+  (raw findings, finder and cross-surface phases combined, and verdict
+  rows; the run produced 85 raw findings, 81 deduped after the 4
+  dedup-duplicates, and 66 verdict rows; the arithmetic is
   85 − 4 = 81 and 81 − 66 = 15 unverified, whose bodies are among the
   81 but carry no verdict-to-finding linking key, so they are bounded
   as a set rather than individually recoverable — see §4 and §8).
@@ -337,7 +321,7 @@ handoff, held only in one very long session context.
   whose absence is exactly what prevents identifying WHICH 15 of the
   81 deduped findings carry no verdict — and the per-finding
   adjudication depth beyond the extract's 500-character evidence caps
-  (see §4): all 81 finding bodies and all 66 verdict bodies survive
+  (see §4): the finding and verdict bodies survive
   in the companion evidence file and are not lost — what is lost is
   the linkage and depth. The refute-rate and failure-mode
   analysis (§5) is the durable signal; re-adjudicating fleet-output
@@ -355,5 +339,3 @@ handoff, held only in one very long session context.
 - The napkin is well over its rotation threshold (~700 lines) — a
   dedicated consolidation pass is DUE (recorded here per the
   consolidation gate; not run at this handoff, which is session-scoped).
-- The re-twin bundle for the sibling estate (the changelog's 2026-07-13
-  per-item dispositions are the manifest).

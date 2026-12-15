@@ -1,10 +1,10 @@
 # Why the environment outage outlived its six-character fix
 
 **Retrospective on the 2026-08-24 cloud-environment outage and validation-harness
-arc** (OCE PR #12, castr PRs #46/#47), commissioned by the owner at arc close
+arc** (OCE PR #12), commissioned by the owner at arc close
 ("carry out, record and merge a deep retrospective") and run per the
 `retrospective` skill. Author: Buzzard weaves Airstream (`01e90b`), the arc's
-sole seat, written in the same session immediately after both merges. Method:
+sole seat, written in the same session immediately after the merge. Method:
 reconstruction from primary sources only (git log of the merged branch,
 webhook merge events, PR-API thread totals, in-session measurements — every
 number re-derived at writing time); causal stack; same-arc counterfactuals;
@@ -44,8 +44,8 @@ review-driven segment runs 08:29Z→11:50Z at a near-constant cadence —
 twenty-five review-cure commits (twenty-four fix plus the review-driven
 09:34Z docs commit) in about three and a half hours; the remaining fix
 commit (`8836e4247`, 12:34Z) is the outage cure itself, not a review
-round. The twin PRs accumulated 51 review
-threads on OCE #12 and 10 on castr #47 (PR-API totals read ~13:00Z). The
+round. PR #12 accumulated 51 review
+threads (PR-API total read ~13:00Z). The
 owner stopped the loop at ~11:52Z with one question — "are we doing the right
 thing?" — after which zero further fidelity cures were pushed: fifteen
 then-open threads were dispositioned in a single pass (eight
@@ -55,9 +55,8 @@ reply. The diagnosis endgame ran as three owner pastes: the preflight
 (12/12 — every network hypothesis, including the prime-suspect redirect
 host, exonerated in one round-trip), the instrumented script (failure card
 naming phase, line 57, and pipe status `1 0`), and the fixed script (fresh
-build succeeded). castr #47 merged 12:54:40Z; OCE #12 merged 13:03:15Z
-(merge `63002eeb3`, +1259/−9 across 9 files). Engraph OCE main was separately
-restored to mirror Oak main (`1173c1adf`) the same morning.
+build succeeded). OCE #12 merged 13:03:15Z
+(merge `63002eeb3`, +1259/−9 across 9 files).
 
 ## The causal stack
 
@@ -65,7 +64,7 @@ restored to mirror Oak main (`1173c1adf`) the same morning.
 root is missing — the builder image ships no `/workspace` — while still
 printing every match; under `set -euo pipefail` the assignment pipeline died
 at the discovery line on every fresh container, before any network fetch.
-Evidence: reproduced in-session (find exit 1 with both repos printed;
+Evidence: reproduced in-session (find exit 1 with every match printed;
 `/workspace` ENOENT), the instrumented card's own attribution, and the fixed
 paste building. Fatal from the script's birth commit; no environment change
 occurred.
@@ -236,11 +235,6 @@ the working-with-agentic-ai surface.
   The regularity itself was an observable the missing tally would have
   surfaced. Association, routed to the consolidation pass alongside
   proposal 2.
-- KEPT (small) — *compression choosing the wrong representative*: castr's
-  squash title adopted the first commit's subject, so main now names the
-  whole twin arc "actually bypass metadata on corepack's default path" — a
-  tiny wrong label on a large box, the closure mechanism in miniature.
-  Napkin-seed grade; rides here.
 - DISCARDED (visibly): an attempted association between the one long
   inter-commit gap (11:02→11:19) and the session's compaction event —
   forced; the gap is push-gate latency.

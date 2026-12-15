@@ -8,7 +8,7 @@ names the cheapest structural cure. Findings without a concrete failure path
 were discarded.
 
 Ground rule applied throughout (the designs' own): a zero from a detector
-never shown to fire is not a finding (I4); the loss arithmetic's claim is
+never shown to fire is not a finding; the loss arithmetic's claim is
 only as good as the set it divides by.
 
 Verdict: **needs-rework** — the six facets are individually strong, but the
@@ -77,8 +77,7 @@ class the owner directive forbids.
 amendment-numbered paths) with their own identity proofs and scoped
 inventory/tiling extension — the ledger gains delta rows, the arithmetic
 stays exact. (b) Specify banner-aware comparison in `refound-merge-recheck`:
-strip the exact ratified banner block (a closed sanctioned-survivor set, kit
-item 4 shape), then byte-compare; anything else is an arrival. (c) Re-bind
+strip the exact ratified banner block (a closed sanctioned-survivor set), then byte-compare; anything else is an arrival. (c) Re-bind
 the recheck cadence to events that exist: every stable point, every batch
 open/close, AND a scripted retirement-tranche precondition — per retired
 file, `live bytes == frozen + banner + routed amendments` proven in the
@@ -196,7 +195,7 @@ HAVE a detection path. (b) Cheapest real second net: reader dispatches over
 a declared-rate deterministic sample of NON-hit sweep windows (the same
 grep-first, read-second economics F2 already prices), with the measured
 sample yield deciding whether full coverage is needed. (c) At minimum, a
-kit-10 declared residue: the G1 freeze-rule packet states verbatim that
+declared residue: the G1 freeze-rule packet states verbatim that
 sweep surfaces carry single-net, unproven-zero coverage, and the owner signs
 that risk knowingly. (a) costs minutes; (b) costs ~1–2M cheap-tier tokens;
 (c) costs a paragraph. Silence costs the completeness claim.
@@ -274,7 +273,7 @@ both estates' proofs through retirement of everything around it.
 
 **Cheapest cure.** Force the rooting decision to G1 and encode it in the
 freeze rule itself: a named `new-corpus` class with an explicit verdict and
-sub-reason (kit item 10), consumed by merge-recheck by rule; pair it with an
+sub-reason, consumed by merge-recheck by rule; pair it with an
 LR-side rule that any file under the new root NOT conforming to V0-plus-
 registry is a red gate (so the carve-out cannot shelter non-lane content).
 
@@ -310,7 +309,7 @@ volume and the binding clause keeps briefs narrow (F3 §3.2).
 
 ### C8 — The "two-verdict audit as recomputation" claim is inflated: no facet designs the claim census or the claim→probe step for the old estate
 
-**Cited:** F5 D1 ("this makes the r2-equivalent two-verdict audit a
+**Cited:** F5 D1 ("this makes the two-verdict audit a
 *recomputation*"); F5 §3.1 (`proof` absent in audit mode = attested-shaped);
 F2 §9/OQ2 ("unknown until F5's claim census"; "the claim census defines
 locator targets"); F5 §7 F2-interface row (consumes "nothing at worker
@@ -319,8 +318,8 @@ level"); F3 §1.1 (no J-map row for per-claim probe selection).
 Old-estate todos carry no proof fields; the mapping table types statuses, it
 does not manufacture probes. So the audit adapter, as designed, can
 recompute only that recorded values were typed — nearly the whole old estate
-lands `ATTESTED`, and the audit's headline direction (resonance's
-pending-but-done finds, which "justified the entire arc") requires someone
+lands `ATTESTED`, and the audit's headline direction (pending-but-done
+finds) requires someone
 to select a probe per claim: is completion of THIS todo provable by
 `merged-to-main` of WHICH ref, `path-exists` of WHICH artefact? That
 selection is judgement; it appears in no J-map row (an H6 condition by F3's
@@ -370,7 +369,7 @@ declaration doctrine.
    suffice). The candidate-table folding script and rulings queue cannot
    cite as specified. Cure: one derived field — deterministic id =
    hash(file, line, sha1) — added to `inventory.v1.jsonl`; reconcile the
-   D6-vs-kit-6 doctrine in one sentence (frozen line spans for byte
+   D6 citation doctrine in one sentence (frozen line spans for byte
    citation, ids for cross-artefact reference).
 3. **Loss-bearing locator-target classes: consumed, never produced.** F2 §5
    step 4 and §10 require F3 to declare which locator-target classes are

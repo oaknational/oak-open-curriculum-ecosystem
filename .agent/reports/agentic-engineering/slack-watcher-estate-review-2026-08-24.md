@@ -30,12 +30,10 @@ should test: does the leg-1 inventory really enumerate every projection
 the published sweep method would find; is each drift finding
 reproducible from the named files; are severity readings warranted by
 the evidence rather than the prose? Evidence standard: every finding
-re-derivable from named files at named paths (castr paths are in the
-read-only clone at commit `89914b4`). Authority boundary: this record
+re-derivable from named files at named paths. Authority boundary: this record
 AUTHORISES NOTHING — verdicts and proposals land in leg 5 and their
 adoption is the owner's consolidation decision. Non-goals: amending
-Watcher skills or rules (out of scope for this lane); the castr loop
-review's territory (cross-estate findings route there as pointers).
+Watcher skills or rules (out of scope for this lane).
 A successful review either confirms the findings against their files or
 names the specific finding, file, and mismatch.
 
@@ -51,12 +49,10 @@ names the specific finding, file, and mismatch.
 2. Permission sweep: `grep -i "watcher\|slack"` over
    `.claude/settings.json`.
 3. Consumer sweep: `grep -rln "SLACK_WATCHER"` over the whole repo
-   (node_modules excluded) and over the castr clone.
+   (node_modules excluded).
 4. Out-of-repo store sweep: `find ~/.claude` for watcher-named skills
    (caught the account-synced store at `/root/.claude/skills/synced/`)
    and the plugin registry (`installed_plugins.json` — empty).
-5. Castr twin sweep: the same filename sweep over the castr clone, plus
-   `diff` of every twin against its OCE counterpart.
 
 ### Inventory (every surface read in full this session)
 
@@ -71,12 +67,11 @@ names the specific finding, file, and mismatch.
 | 7 | `.agent/rules/liveness-heartbeat-cron.md` (+ same 3 projection tiers) | rule + projections | outgoing visibility; PDR-078/ADR-186; consumer-absent exemption |
 | 8 | `.agent/rules/silence-is-never-liveness.md` (+ same 3 projection tiers) | rule + projections | positive-deadman invariant |
 | 9 | `.agent/skills/comms-channels/SKILL-CANONICAL.md` | canonical (overlay) | delivery lanes; agent-collaboration-channels card named as routing authority |
-| 10 | `.agent/claude-harness-integrations/cloud-environment.md` §Environment settings | ops doc | `SLACK_WATCHER_CHANNEL_ID` + `SLACK_WATCHER_WORKSPACE` live in the write-only environment dialog; "not secrets"; probed live this session: both set (`C0B9AQ2BK5E` / `engraph-workspace`) |
+| 10 | `.agent/claude-harness-integrations/cloud-environment.md` §Environment settings | ops doc | `SLACK_WATCHER_CHANNEL_ID` + `SLACK_WATCHER_WORKSPACE` live in the write-only environment dialog; "not secrets"; probed live this session: both set (channel `C0B9AQ2BK5E`) |
 | 11 | `.agent/plans-backlog-2026-07/slack-assistants/` (README, roadmap, `current/ask-oisin.plan.md`, `future/ask-oak.plan.md`) | backlog | adjacent Slack-assistant organ (Ask Oisín/Ask Oak); shares Slack coupling, does not define Watcher behaviour |
 | 12 | `.agent/plans-backlog-2026-07/speculative/watcher-liveness-self-heal.md` | speculative idea | honest "do NOT build yet" status; names the unowned-restart gap on Claude Code |
 | 13 | `.agent/research/outreach/slack-assistant-logging-observability-design.md` | research note | resolved 2026-07-08; assistant-scoped observability topology, not Watcher-scoped |
 | 14 | `/root/.claude/skills/synced/oce-slack-watcher/SKILL.md` | **account-synced, out-of-repo** | a second, live, older Watcher playbook in every session's roster — see finding L1-F6 |
-| 15 | castr `.agent/skills/slack-watcher/` + `talk-to-slack-watcher/` canonicals; `.claude/skills/engraph-*` + `.agents/skills/engraph-*` wrappers; `.agents/rules/` + `.cursor/rules/` watcher rules (clone `89914b4`) | castr twins | see findings L1-F1..F4 |
 
 Plugin marketplaces: `~/.claude/plugins/installed_plugins.json` is empty
 — no plugin-delivered watcher skill exists (PR #14's letter confirmed;
@@ -84,31 +79,6 @@ but see L1-F6 for its spirit).
 
 ### Drift findings
 
-- **L1-F1 — castr `talk-to-slack-watcher` canonical: one-character
-  whitespace drift.** Line 40 lost its three-space continuation indent
-  (`<account holder>'s Slack):`). Semantically nil; evidences that twin
-  sync is prose-discipline only — no instrument diffs cross-repo skill
-  twins (the cloud-environment twins have a declared byte-identical
-  doctrine; the skill twins have no equivalent check).
-- **L1-F2 — castr `comms-all-channels-watcher` rule is doctrinally
-  behind OCE.** Castr's canonical mandates "self-exclusion only" against
-  the `(agent_name, platform, session_id_prefix)` tuple; OCE's mandates
-  self-exclusion via the PDR-076a `sameAgentRoutingKey` comparator PLUS
-  the sanctioned F-146 `--exclude-tag` mechanism with its
-  mandatory F-75 peer-liveness pairing. A castr seat following its own
-  rule is out of contract with the OCE fleet's standby economics; the
-  two estates' watcher obligations have silently forked. (Routes as a
-  pointer to the castr estate; recorded here as cross-estate drift
-  evidence.)
-- **L1-F3 — castr `liveness-heartbeat-cron`: formatting-only drift**
-  (`*emphasis*` vs `_emphasis_` throughout — different formatter
-  passes). Cosmetic; same no-instrument evidence class as L1-F1.
-- **L1-F4 — `silence-is-never-liveness` is absent from castr
-  entirely** (no canonical, no projections), while castr's
-  `slack-watcher` canonical — byte-identical to OCE's — states "silence
-  is never liveness" as load-bearing doctrine (§3, the fallback-pairing
-  paragraph). A castr Watcher seat is told to obey a rule its estate
-  does not carry. (Pointer to castr; drift evidence here.)
 - **L1-F5 — OCE `.cursor/rules/comms-all-channels-watcher.mdc`
   description is stale doctrine.** It says "self-exclusion only" while
   the canonical it points at sanctions `--exclude-tag` (F-146). The
@@ -125,7 +95,7 @@ but see L1-F6 for its spirit).
   ("become the Slack Watcher", "take over the Watcher mantle"). It
   hard-codes what the repo canonical forbids hard-coding ("Channel and
   workspace come from the environment … never from this repo"): channel
-  `C0B9AQ2BK5E`, `#remote-coding`, engraph-workspace, and the first
+  `C0B9AQ2BK5E`, `#remote-coding`, the workspace name, and the first
   holder's name. Protocol-wise it predates the canonical's hardening:
   no mantle-state validity resolver, no tenure-bound vacancy sign-off,
   no gap-sweep on relief (baseline is its own intro), no exit criteria,
@@ -138,7 +108,7 @@ but see L1-F6 for its spirit).
 - **L1-F7 — inventory-shape finding (already cured in the ratified
   plan): the pre-refinement leg-1 enumeration missed four projection
   tiers.** The PR #14-cured list named only the canonicals, the
-  `.claude/skills/oak-*` wrappers, and castr twins; the sweep found
+  `.claude/skills/oak-*` wrappers; the sweep found
   `.agents/skills/`, `.agents/rules/`, `.cursor/rules/`, the
   `.claude/settings.json` permission entries, and the out-of-repo
   synced store besides. Recorded as evidence for the discovery-sweep
@@ -250,7 +220,7 @@ Single-sourcing verdicts per variable (plan acceptance 4):
   store can re-sync from the claude.ai account, so the durable removal
   is the owner deleting it account-side.
 - **`SLACK_WATCHER_WORKSPACE`** — same verdict, same violator, same
-  disposition (live probe: `engraph-workspace`).
+  disposition (live probe: set).
 - Caveats on both: the dialog is write-only (the 2026-08-24 outage's
   lesson — the repo reference file is the only readable authority, and
   no instrument can diff dialog against reference; drift is detectable
@@ -294,7 +264,6 @@ intro's stated cadence is where that price is declared.
 | Account-synced `oce-slack-watcher` | **RETIRE — owner-ruled 2026-08-24** | Removed from this container this session; account-side deletion is the owner's remaining act (re-sync residual) |
 | `watcher-liveness-self-heal.md` | **KEEP** as gated speculative | Its go/no-go honesty held; this review's leg 2 is new evidence for its "ground" step |
 | `slack-assistants` backlog + observability research note | **KEEP** | Adjacent organ; no Watcher authority; no drift found |
-| castr twins (watcher rule behind; `silence-is-never-liveness` absent) | **Pointer to castr** (L1-F2/F4) | ship-independent-coordinate-dependent; never absorbed here |
 
 ### Proposals (each: warrant, falsifier, PDR-130 lane)
 

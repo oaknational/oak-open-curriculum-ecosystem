@@ -69,10 +69,7 @@ addendum lineage, effective main-branch rules API).
   `.agent/reports/cognitive-structure/`; no plan owns the application work.
   Proportionate shape: ONE seat reads the two practice-facing docs (~230KB)
   and produces a per-principle accept/revise/reject disposition record; the
-  foundational doc is background; no fleet justified. The resonance guide
-  (`.agent/reference/resonance-research-programme-design-guide.md`) is the
-  proven METHOD for the owner's plan-corpus mining item (its Part VII is a
-  worked translation for exactly that job).
+  foundational doc is background; no fleet justified.
 
 ### Superseded (dispositioned this hour or delete-safe)
 

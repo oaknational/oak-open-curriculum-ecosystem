@@ -463,21 +463,19 @@ Lines 740–1480:
   "source-reading cannot settle wire questions"; "universal negatives need published
   enumerations".
 - 1269–1340: The 08-24 cloud-environment outage (its own retrospective:
-  `why-the-outage-outlived-its-six-character-fix-2026-08-24.md`). **PR numbers
-  restart here (#12, #17, #18). The estate crossed to the Engraph fork between 08-19
-  and 08-24: a regime boundary.**
+  `why-the-outage-outlived-its-six-character-fix-2026-08-24.md`).
 - 1406–1417: "The class survives its own cure" reached n=2 measured, across two
   independent seats: "diagnosis does not immunise the diagnostician".
 - 1418–1428: The BATCH-CADENCE lesson, "read at session open, lost to the cloud
   durability drive. Passive guidance loses to artefact gravity, n+1."
 
-Lines 1480–2279 (the Engraph-fork and cloud-session era):
+Lines 1480–2279 (the cloud-session era):
 
 - 1482–1503 → 1580–1593: A "PR #15 BLOCKED ON OWNER" record was stale within 90
   minutes and was relayed to the owner five days later as live fact. Owner: "typically
   it is an excuse". *A blocked-state record with no supersession marker reads as
   authoritative.*
-- 1514–1520: The step-back worked in both estates: "the convergence guard, not reviewer
+- 1514–1520: The step-back worked: "the convergence guard, not reviewer
   patience, is what ends such loops".
 - 1521–1530: **Owner rulings (2026-08-25): "No work is safe until pushed and in a PR";
   "No test ever performs IO"**, recorded with a tolerated instance (happy-dom fetches
@@ -555,9 +553,6 @@ Lines 2279–3093:
 - 2364–2373: A bare `gh` authored a PR as the owner again, at a seat that had the rule.
 - 2422–2432: Owner: **"we do not trim information to meet targets, we maximise developer
   experience"**. Sonar counts, line limits and widths had been optimised as targets.
-- 2433–2443: Owner: **"it's my forking fork, the decisions are mine, look at the commit
-  history on the Engraph branch"**. Ratified decisions were reopened as "cards". 30 fork
-  PRs, all authored and merged by the owner.
 - 2444–2454: Owner: **"Use the proper tools for finding content, and generally sort out
   the discipline here"**. About 430 KB went into context, a PR watch was hand-rolled
   "re-committed with the lesson loaded", and there was no visible plan before mutation.
@@ -611,7 +606,7 @@ role and authority ("my forking fork", "support Luna", "I'm not needed").
 
 Lines 1–640:
 
-- 23–62: The 09-02 napkin-only consolidation (Kiln) landed five pattern files:
+- 23–62: The 09-02 napkin-only consolidation landed five pattern files:
   - `surface-that-misinforms-without-failing`;
   - `all-or-nothing-scripted-transforms`;
   - `de-serialise-dependent-prs…`;
@@ -759,7 +754,6 @@ Lines 1339–1978 (09-05 → 09-06):
     you been failing to question things handed to you?"**;
   - "Worktrees and branches that are proven safe to remove must be removed, this is
     already policy, it does NOT require anything from me";
-  - "The Engraph fork does NOT use Linear, ever";
   - **"We do NOT allow design by review in PRs, we have a vision that PR bots have no
     visibility of … the fact that the mechanism is capable of producing incoherent
     designs is not a failure, it is power"**.
@@ -774,8 +768,6 @@ Lines 1339–1978 (09-05 → 09-06):
 - 1750–1756: Owner: IO tests are errors; precedence is not correctness. "Precedence is
   not correctness was in my context as an always-applied rule (PDR-091) and I routed it
   upward anyway."
-- 1798–1802: **OWNER RULING: "This is the Engraph fork, do not access the Oak repo without
-  permission and NEVER write to the Oak repo, to Linear, or any other Oak surface"**.
 - 1814–1819: DECLARED-VS-LANDED at the state layer: the 09-02 pass declared 4,420 archive
   moves, but this checkout's archive did not have them (machine-local).
 - 1898–1904: **`pr-watch --watch` emitted nothing through a full round (09-06, F-164
@@ -980,7 +972,7 @@ Lines 380–780 (09-08):
   pair. **Check whether `pr-tally` was built by 09-16.**
 - 649–650: Owner on the October re-integration: "we should not let the intention overly
   influence the decisions we make now".
-- 663–671: Owner: "delete the rule, it was a hacky fix … the default is `engraph` now".
+- 663–671: Owner: "delete the rule, it was a hacky fix".
   The rule was deleted, leaving eight serial PRs queued on one seat.
 - 711–716: "Fluency overriding the artefact's own contract — a quotation's, a hook's, a
   schema's."

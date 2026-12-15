@@ -13,7 +13,7 @@ drain the buffers, they are still critical 2 days later?"
 ## Timeline, from primary sources
 
 Instants are commit times in UTC, read from `git log` on 2026-09-20; merges are first-parent on
-`origin/engraph`; review figures are the rows of `review-cost-ledger.md`.
+the base branch; review figures are the rows of `review-cost-ledger.md`.
 
 | When (UTC) | Event | Register entries (directive-bound) |
 | --- | --- | --- |

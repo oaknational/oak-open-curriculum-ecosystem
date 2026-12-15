@@ -3,7 +3,7 @@
 **Retrospective on the 2026-07-20 dedicated knowledge-consolidation session**
 (Siren lifts Trench, `af11f9`; owner-commissioned at wrap: "a retrospective
 would be very helpful"). Run per this estate's `retrospective` skill — which
-the session under examination imported hours before this record was written.
+the session under examination landed hours before this record was written.
 Method: reconstruction from primary sources only (the session's comms events,
 the merged PR #446 and its commits, the napkin archive `napkin-2026-07-20.md`,
 the Director-staged input brief); causal stack; counterfactual test from
@@ -36,13 +36,12 @@ an owner-staged input manifest, closed the same evening with PR #446 MERGED
 into `coordination/estate-2026-07` (merge `aabf46a86`; Phase-8 clean at
 19:20Z). The pass processed the staged napkin window (dated range
 2026-07-14 → 07-20, the multi-seat drive corpus as manifested), graduated the drive's seven-firing closure
-generator into doctrine (the open-set clause + PDR-129), imported the
-Resonance wrap family (AIP-142) with PDR-130, authored one new rule and five
+generator into doctrine (the open-set clause + PDR-129), authored one new rule and five
 patterns, amended six rules and two skills, drained three registers to empty
 by decision, rotated the napkin with a byte-identical archive, and rescued a
 machine-local-only owner-approved plan into the canonical estate. The
 session's first act of substance was a base-branch correction; its last was
-running its own freshly-imported wrap skill as that skill's first live use.
+running its own freshly-landed wrap skill as that skill's first live use.
 
 ## The causal stack
 
@@ -115,10 +114,10 @@ control.
 
 The dedicated-pass model bought what dribbled graduation could not: the
 generator synthesis, the four-seat verification pattern, three registers at
-zero simultaneously, the wrap-family import done coherently with its
+zero simultaneously, the wrap family landed coherently with its
 reference graph swept, and a single curator judgment over a frozen corpus
 (the union-duplication resolved at rotation rather than compounding). The
-session also stress-tested its own imports same-day: wrap ran the closeout,
+session also stress-tested its own new skills same-day: wrap ran the closeout,
 and the settled-round predicate governed the PR that carried it. The cost
 side is equally real: days of graduation latency for fast-lane lessons,
 paid in recurrences — the worked specimen (re-surfaced 2026-07-17, homed
@@ -195,7 +194,7 @@ retrospectives are eulogies, and says so here in advance.
   (base recompute) before reading it, graduated a generator and then
   caught its own audit script committing the same class (a filtered read
   answering the wrong question), and closed out under a skill it had
-  imported that afternoon. These look shaped alike — **an estate whose
+  landed that afternoon. These look shaped alike — **an estate whose
   doctrine loop is fast enough now that a lesson can fire the same day it
   is named**. An association about loop latency, routed to nowhere —
   proposal 1 already carries its actionable edge.

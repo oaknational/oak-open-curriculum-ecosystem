@@ -382,8 +382,7 @@ already externally checked.
      not the classification column.
   7. **Composition map ← navigation only**
      (`.agent/reference/skill-composition.md`): the
-     modes/workflows/programmes hierarchy (imported from the Resonance
-     estate, PDR-125 exchange) has NO mechanical consumer; its
+     modes/workflows/programmes hierarchy has NO mechanical consumer; its
      hand-kept "Current composition map (2026-07-20)" went stale
      within days and nothing bit — evidence that hand-kept maps decay
      silently (supports WS4's derived-projection direction). Its two
@@ -1155,7 +1154,7 @@ conserved hits retained untouched):
 - Operative readers re-pointed: ADR-197 operationalisation line +
   registry-state line; PDR-038 worked-instance narrative and
   instance list (present-truth graduation note, structural surface
-  named as surviving); PDR-125 origin/checkout clause; the
+  named as surviving); the
   practice-index PDR-038 row removed; the ARC reference's
   repo-root-relative clause; repo-continuity's invariant line; two
   session prompts (hook concept name trued; rule → principle).

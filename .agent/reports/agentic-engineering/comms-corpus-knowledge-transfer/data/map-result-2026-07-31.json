@@ -1,7 +1,7 @@
 {
   "complete": true,
   "deadWindows": [],
-  "totalLeaves": 981,
+  "totalLeaves": 980,
   "windows": [
     {
       "window": "w02",
@@ -169,7 +169,7 @@
           "id": "w02-L12",
           "window": "w02",
           "category": "pointer",
-          "statement": "Zenith's hub-migration lane handoff (four Resonance-wrap layers, PR #413 state) is recorded at .agent/state/collaboration/handoffs/2026-07-20-zenith-aip137-hub-lane-full-handoff.md, adopted by Eagle under claim 3dbdc579.",
+          "statement": "Zenith's hub-migration lane handoff (PR #413 state) is recorded at .agent/state/collaboration/handoffs/2026-07-20-zenith-aip137-hub-lane-full-handoff.md, adopted by Eagle under claim 3dbdc579.",
           "grounding": [
             {
               "eventId": "3991d9d4-ebd2-4a04-bbbe-045744e4a175",
@@ -479,21 +479,6 @@
           ],
           "homeGuess": "pr-lifecycle skill / step-back doctrine",
           "confidence": "high"
-        },
-        {
-          "id": "w02-L34",
-          "window": "w02",
-          "category": "other-signal",
-          "statement": "Owner expanded the Resonance wrap-skill import to the closed reference graph, updating AIP-142 (four skills + skill-composition reference + two PDRs), flagging a PDR-066 numbering collision.",
-          "grounding": [
-            {
-              "eventId": "bc2c0cde-91dc-468e-a7c7-366f4b4bf0a8",
-              "quote": "The owner expanded the wrap-skill import to the CLOSED reference graph; AIP-142 updated...a flagged PDR-066 numbering collision",
-              "createdAt": "2026-07-20T12:55:04.244Z"
-            }
-          ],
-          "homeGuess": "AIP-142; PDR-066",
-          "confidence": "med"
         }
       ]
     },
@@ -1654,7 +1639,7 @@
           "id": "w01-L38",
           "window": "w01",
           "category": "pointer",
-          "statement": "Statusline-port thread's oak port plan lives at .agent/plans/agent-tooling/current/arc-colour-statusline-infrastructure.plan.md, committed via PR #426, with the castr-side work fully merged (PR #22 63a7e675c, PR #29 8f9597b4d).",
+          "statement": "The statusline thread's plan lives at .agent/plans/agent-tooling/current/arc-colour-statusline-infrastructure.plan.md, committed via PR #426.",
           "grounding": [
             {
               "eventId": "bff7b9f7-e838-46c5-a5fb-3264f7362c8b",
@@ -2048,7 +2033,7 @@
           "id": "w03-L22",
           "window": "w03",
           "category": "obligation",
-          "statement": "Eagle's hub-lane full handoff record (four Resonance layers + promises sweep) lives at .agent/state/collaboration/handoffs/2026-07-20-eagle-aip137-hub-lane-full-handoff.md, naming successor duties: per-landing Phase-8 harvests, \u00a77(b) composed-pairs gate build at #442's landing, the secondary-role follow-up after #438+#440 land, and worktree pruning.",
+          "statement": "Eagle's hub-lane full handoff record (promises sweep) lives at .agent/state/collaboration/handoffs/2026-07-20-eagle-aip137-hub-lane-full-handoff.md, naming successor duties: per-landing Phase-8 harvests, \u00a77(b) composed-pairs gate build at #442's landing, the secondary-role follow-up after #438+#440 land, and worktree pruning.",
           "grounding": [
             {
               "eventId": "386d10ce-0c1e-462a-bdda-48869e235e0c",
@@ -13632,7 +13617,7 @@
           "id": "w23-L36",
           "window": "w23",
           "category": "pointer",
-          "statement": "Owner-attention items still pending, riding Ingot's closing report: axe-core#3978 paste-block posted-or-not, macOS idle-sleep power-management decision (pmset/caffeinate during fleet windows), practice-box cross-estate session re-confirmation, and Falcon's owner-agreed reflection synthesis as a VISION-adjacent candidate.",
+          "statement": "Owner-attention items still pending, riding Ingot's closing report: axe-core#3978 paste-block posted-or-not, macOS idle-sleep power-management decision (pmset/caffeinate during fleet windows), and Falcon's owner-agreed reflection synthesis as a VISION-adjacent candidate.",
           "grounding": [
             {
               "eventId": "0158ef2a-6ce1-4223-87a3-3aecc4174ab0",

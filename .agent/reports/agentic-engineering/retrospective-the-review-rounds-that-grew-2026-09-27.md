@@ -61,7 +61,7 @@ Read against the ledger (every number recomputed from the API reads at 16:0xZ):
   preparation with worktree-hygiene; separate the Director's reading from the owner's ruling),
   eleven hours after the last content push. Siren's cure d899b423e lands at 09:37Z; settlement
   push two, 33d225657 at 10:26Z (pushed 10:30Z), a merge commit carrying 16a16ffae, d899b423e and
-  engraph's tip, which the gate reads as a sync and prices at zero. Round four on it (10:33Z, both
+  the base branch's tip, which the gate reads as a sync and prices at zero. Round four on it (10:33Z, both
   reviewers): three threads (exclude coordination PRs from the count, twice; reservations across
   per-repo streams), two Accepted with the cure riding the next carrier and one Rejected, by
   signed lines at 10:34Z. Merged 10:43:58Z. Lead 775 minutes, about 660 of them in the pause and
@@ -384,7 +384,7 @@ than rule text; its round-one count is the datum once the PR opens.
   So 266 is three reviewed heads and three root threads (Fixed 2; Rejected 1, on the sync), and the
   sync's round is one more instance for proposal 4.
 - Proposal 1's shrink of the rollback to one pointer did not land: the rollback remains a 27-line
-  procedure (engraph's lines 232 to 258), and it drew one more rollback finding on the tail (266's
+  procedure (lines 232 to 258 on the base branch), and it drew one more rollback finding on the tail (266's
   opening, the symlink mode case, Fixed in ff330377d), which restates the warrant; the falsifier
   needs the pointer version on a head and is untested.
 - This record's own rounds, as proposal 3's data: five reviewed heads (c06667ee9, 8c803cbac,

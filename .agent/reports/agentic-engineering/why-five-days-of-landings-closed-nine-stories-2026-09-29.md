@@ -18,7 +18,7 @@ this record. A gatherer's claim that was not re-read is absent or marked. The au
 is in scope, and the owner caught most of it first; a successor pointing outside eyes at this record
 should start with §4's last part.
 
-Tip read: lineage `origin/engraph` 3c4e6e219.
+Tip read: lineage 3c4e6e219.
 
 ## 1. The question
 
@@ -73,7 +73,7 @@ slower gates, and what is the smallest change that turns both?
   It read 8 of 27 at 01:12Z and 16 of 32 by 11:3xZ.
 - The lineage's `apps/` and `packages/` took ten non-merge commits, two of them releases. The
   Practice work was the owner's priority, so Practice-only work is expected here.
-- On the lineage, 126 `engraph` push runs of CI: 106 green, 14 cancelled, 6 red. The three red
+- On the lineage, 126 push runs of CI: 106 green, 14 cancelled, 6 red. The three red
   runs of 09-28 and 09-29 followed bot merges of PRs 293, 300 and 302 after green PR checks, and
   the next green run completed 36 to 48 minutes later. One red log was read (36512775382): its
   unit step shows a knip crash-class error raised inside agent-tools' tests and a PostHog flush
@@ -139,8 +139,8 @@ none, and added 18 rules and deleted 5.
 ### The learning loop
 
 - The 09-27 reader retrospective made three fast-lane proposals. None is present in its target
-  file at `engraph`, and the class the third one targeted recurred on 09-29.
-- No rule, skill, memory or Core file at `engraph` cites any of the three 09-27 retrospectives.
+  file on the lineage, and the class the third one targeted recurred on 09-29.
+- No rule, skill, memory or Core file on the lineage cites any of the three 09-27 retrospectives.
 - The lineage frictions register gained F-210 to F-217 in the window. None is closed.
 - The rules on gender, verification, worktree hygiene and piped exit codes all predate the window.
 - Coordination text ran at 386,000 to 534,000 characters a day on the lineage's comms stream.

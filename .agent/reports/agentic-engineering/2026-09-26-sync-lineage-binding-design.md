@@ -121,8 +121,8 @@ Siren herds Rudder (158275), in the change that adds `pr-watch/content-binding.t
   sweep and its Phase 7 landing slot say what a content binding means. Item 3 defines a pure
   sync, and item 5 is the one home of the rule that a pure sync push requests nothing.
 
-The recorded observation (2026-09-28, both ids read against `engraph` after the sync, so after
-PR 276 had landed): on the lineage's PR 277, the pure sync merge of `engraph` into the branch
+The recorded observation (2026-09-28, both ids read after the sync, so after PR 276 had
+landed): on the lineage's PR 277, the pure sync merge of the base branch into the branch
 left the compare-diff patch-id unchanged (`462e143cc012…` before, at
 `6977776e3`, and after, at `e275882f9`), and an earlier commit, before the branch's last content
 change, carried a different one (`8233d5437abe…` at `48ee393a7`).
@@ -134,7 +134,7 @@ change, carried a different one (`8233d5437abe…` at `48ee393a7`).
   pushes drew none, such as #278's open and #264's last two pushes. The door waits for a
   requested round only, never for an unrequested run. After a pure sync, first green already
   sits past the run's window (the runs above reported 6 to 14 minutes after their commits, and
-  engraph's CI ran 17 minutes). A result that lands after the merge is a post-merge finding,
+  the base branch's CI ran 17 minutes). A result that lands after the merge is a post-merge finding,
   fixed forward (the Director's ruling, 2026-09-28). No surface read so far shows a Codex run
   composing. Reopen condition: a Codex run on a pure-synced tip that lands an over-bar finding
   after the merge reopens the hold question on that instance. One instance is an observation,

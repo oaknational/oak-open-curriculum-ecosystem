@@ -83,8 +83,7 @@ owner-visible artefact) is assembled from facet models. Either the phantom
 reduction is silently dropped (declared spend nearly doubles vs F3/F4's
 stated totals, surprising the owner at scale-up) or someone builds a
 terminal-file filter mid-run without a ratified rule — a per-file judgement
-filter, "the single biggest conservation risk" by resonance's own finding and
-F1 D2's explicit prohibition.
+filter, the single biggest conservation risk by F1 D2's explicit prohibition.
 
 **Cure.** Either design the pre-partition as a real F1 rule-driven mechanism
 (a freeze-rule-grade classifier over lifecycle folders, owner-ratified at G1,
@@ -137,8 +136,8 @@ commit; pilot" — walk before freeze — while F4 requires the evidence pass
 over the frozen inventory as Walk A's input. The true dependency order
 (freeze → inventory → evidence pass → Walk A → pilot) is stated by no facet
 and contradicted by two. Finally, F6 makes "R0 before any freeze" a
-"phase-ordering commitment" on kit-item-9's authority — but kit item 9
-warrants tool-before-AUDIT, not tool-before-FREEZE. The freeze needs only
+"phase-ordering commitment" — but tool-first warrants
+tool-before-AUDIT, not tool-before-FREEZE. The freeze needs only
 F1's freeze scripts; holding a cheap, churn-exposed freeze hostage to the
 full instrument phase (2–4 sessions) is a blocking-legitimacy defect: the
 estate merges daily, and every week of delay grows the amendment stream the
@@ -157,7 +156,7 @@ as freeze → inventory → evidence pass → Walk A → pilot.
 
 ### C5 — The owner-gate union is never aggregated, contains duplicates and a contradiction, and misses one genuine owner moment
 
-Every facet claims a scale-independent owner spine (I8/I11) — but only for
+Every facet claims a scale-independent owner spine — but only for
 its own gates. The union: F1 G1–G3; F3 OG-1–OG-5; F4 Walk A + 3–6 ruling
 batches + Walk C; F5 OG-1–OG-3; F6 G2–G8 (G7 recurring per tranche). Even
 with the batching each facet promises, this is ~15–20 distinct owner
@@ -215,8 +214,7 @@ Full tiling (every frozen line in exactly one ledger row) plus
 challenge-ALL-loss-bearing-rows already guarantees every line's conservation
 regardless of whether any reader ever runs. The reader's actual contribution
 is block-granularity/omission hints — quality assistance, not conservation.
-The measured prior cuts against it: resonance's workers "caught nothing the
-dispatcher missed" (F1 D1 quotes this). Yet F2 defaults to reader coverage of
+Yet F2 defaults to reader coverage of
 EVERY window (~3.5–5M tokens plus the full verification machinery), and the
 calibration keep/drop bar is "set-difference yield is non-empty" — a single
 hit in a 3.5k-line pilot licenses estate-wide rollout at 47× pilot scale.
@@ -229,7 +227,7 @@ price it against the challenge layer's existing coverage of the same risk.
 
 The anchor-ratio halt band (20–70%), the expected anchor set (50–65k), the
 32% work-bearing ratio, and the ~8,000-row estimate are all extrapolated
-from one resonance datapoint (32.4% of 4,452 lines). But the nets are
+from a single prior datapoint. But the nets are
 deterministic scripts over a corpus that is sitting in the working tree
 right now: the actual anchor ratio, per-net capture counts, anchor-block
 size distribution, and row-count denominator are measurable this week for

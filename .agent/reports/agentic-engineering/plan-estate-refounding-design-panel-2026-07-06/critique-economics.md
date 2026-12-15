@@ -8,10 +8,6 @@ a concrete failure scenario. All paths repo-root-relative.
 Priors used (from `tmp/refounding-designs/brief.md` and first-hand measurement
 this session):
 
-- Resonance: 15 sources / 4,452 lines / 1,443 inventory lines / 223 ledger
-  rows ≈ 17 h wall incl. owner gates; ~1.3M subagent tokens on verification
-  waves. Density: **223 rows / 15 sources ≈ 14.9 rows per source**; 1 ledger
-  row per ~20 source lines; 6.5 inventory lines per row.
 - Oak: 618 md files / 165,066 lines, measured again this session:
   **8,809,086 bytes ≈ 53 bytes/line ≈ 13–15 tokens/line**, so one full LLM
   reading pass over the corpus ≈ **2.2–2.5M input tokens** before any output,
@@ -83,8 +79,7 @@ plausibly challenge + authoring even where their token share is minority.
 **Cite:** `tmp/refounding-designs/F3-judgement-and-error-correction.md` §8
 ("F6's mechanical pre-partition (terminal/archived → sweep-class checks)
 plausibly leaves 40–60% of files in the full pipeline… ~3,000–5,000 ledger
-rows across ~350–500 work-bearing sources (~6–9 rows/source, matching
-resonance density)"); `tmp/refounding-designs/F4-intent-layer-and-lanes.md`
+rows across ~350–500 work-bearing sources (~6–9 rows/source)"); `tmp/refounding-designs/F4-intent-layer-and-lanes.md`
 §14 ("minus F3's mechanical pre-partition of terminal/sweep-class sources");
 `tmp/refounding-designs/F6-sequencing-and-roadmap.md` — contains **no
 pre-partition design anywhere** (grep-verified this session; F6's Wave-0
@@ -100,10 +95,8 @@ sweep in §5 covers `.agent/plans-old-archive/` only, a different surface).
    row carrying a disposition with quorum evidence for conserving rows (F3
    §5.2 item 2). Nothing in any design removes a source from the per-source
    quorum vote before it happens. The 40–60% discount is unbacked.
-2. *False density claim.* "~6–9 rows/source, matching resonance density" —
-   resonance density is 223 rows / 15 sources ≈ **14.9 rows/source** (equivalently
-   1 row per 20 lines → 165k lines ≈ 8.3k rows, which is exactly F6 §10's own
-   "~8,000 ledger rows"). F3's 6–9 appears to be a transcription of the
+2. *Unit-count disagreement.* At 1 row per ~20 lines, 165k lines ≈ 8.3k rows,
+   which is exactly F6 §10's own "~8,000 ledger rows". F3's 6–9 appears to be a transcription of the
    *6.5 inventory-lines-per-row* figure into the wrong unit. F3 and F6
    disagree by ~2× on the run's fundamental unit count and neither notices.
 
@@ -221,7 +214,7 @@ number H5's cost backstop can fire against at run grain.
 **Failure scenario:** each seat opens its batch with a facet-local
 declaration; the run's cumulative spend crosses what any owner would have
 sanctioned as a whole-arc figure without any individual H5 tripping, because
-no backstop watches the sum. The scale-independent owner-gate spine (I8)
+no backstop watches the sum. The scale-independent owner-gate spine
 becomes the mechanism by which the aggregate number is never seen.
 
 **Cure:** R0 produces one owned cost ledger (Director-owned per F6 §6):
@@ -236,7 +229,7 @@ cheapest critical cure in this document.
 **Cite:** `tmp/refounding-designs/F6-sequencing-and-roadmap.md` §10 ("Pilot
 B1… ~1.5–2 sessions" for 16 md files / 3,537 lines; "12–18 batch working
 sessions" for the whole arc; "4–8 calendar weeks"); F6 §10 and F3 §8 both
-adopt Kiln Q1.4 — "cost scales with source count, not line count"; F3 §8
+say "cost scales with source count, not line count"; F3 §8
 ("Adjudication (J3): in-session executor context, not fan-out spend —
 wall-clock, not fleet tokens"); F6 §10 ("~100–170 refounded plans…
 10–20k tokens each") prices authoring in tokens only.
@@ -258,8 +251,7 @@ terms are absent from the session count entirely:
   reader set-differences, orphan candidates, UNMAPPED statuses,
   conserving-class disagreements, sweep hits, DONE_BUT_RED rows, PULLED
   tasks. At ~8k rows and a 5–10% aggregate routing rate that is 400–800
-  items through a single executor context — the exact in-session judgement
-  load that dominated resonance's 17 h at **223** rows. The design
+  items through a single executor context. The design
   concentrates judgement into one seat (correct epistemically) and then
   omits the seat's throughput from the model (fatal economically).
 
@@ -290,7 +282,7 @@ non-concurrence on a terminal class → `terminal-candidate` flagged "for the
 next batched owner ruling"); F3 §1.2 + F5 §4 (UNMAPPED residue with policy
 weight → OG-4); F6 §9 (G6 "per ~2–3 batches").
 
-**The defect:** ruling *capacity* is fixed by design (I8) but ruling *demand*
+**The defect:** ruling *capacity* is fixed by design but ruling *demand*
 scales with corpus size, and the designs' own estimates already exceed
 capacity: 60–110 cross-regime lane escalations (F4 §14) + terminal-candidates
 from non-concurrence (measured prior: cross-regime disagreement is 40%
@@ -304,7 +296,7 @@ scale-independence claim is a hope about upstream deciding, not a mechanism.
 falsifier fires ("audit the escalation criteria") mid-run; batches stall at
 stable points waiting on rulings that gate their loss checks
 (`terminal-candidate` rows cannot close as terminal); either the owner's
-15–30-minute batches become hour-long slogs (I8 broken in substance) or
+15–30-minute batches become hour-long slogs (scale-independence broken in substance) or
 agents start pre-deciding owner-grade items to keep batches moving (the
 worse failure — exactly what the queue exists to prevent).
 
@@ -435,8 +427,8 @@ context.
 | F4 third lane lens (F4 §3.2) | **Theatre-adjacent** | ~0.4 effective votes as default spend, contra F3's own rule; see C3. |
 | Reader over every live window (F2 §2.1) | **Conditionally earned** | Legitimate as the second blind net, but its value test is mis-specified (M1); it is the largest *discretionary* line in the ensemble. |
 
-The verification architecture as a whole passes the law far better than
-resonance's did: the ~1.3M-token verification-wave class is genuinely
+The verification architecture as a whole passes the law: the
+verification-wave class is genuinely
 deleted (F1 §15 is correct), and the surviving LLM verification spend is
 concentrated where the measurements say loss actually lives.
 
@@ -465,8 +457,7 @@ In order of expected first failure:
 1. **The owner ruling queue (C6)** — demand scales with rows, capacity is
    fixed by doctrine; F4's own numbers already breach it. Breaks during R2.
 2. **In-session adjudication throughput (C5)** — 400–800 queue items through
-   one executor context re-creates resonance's 17-hour regime at 37× the
-   input; the designs shrank fan-out cost and concentrated the residual into
+   one executor context is a single-seat bottleneck; the designs shrank fan-out cost and concentrated the residual into
    the one seat with no budget. Breaks as batches queue behind adjudication
    from B4–B5 onward.
 3. **The arrival-halt feedback loop (C5)** — wall-clock underestimate →

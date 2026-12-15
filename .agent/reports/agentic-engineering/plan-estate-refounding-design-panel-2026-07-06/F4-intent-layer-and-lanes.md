@@ -7,8 +7,7 @@ AND bottom-up from what the estate expresses), the conserving holding lane,
 the three owner walks (lane-taxonomy ratification; batched mid-flight
 rulings; final recomputed-state ratification), the coexistence/accretion
 policy, two-way supersession banners, and live-lane coordination during
-freeze and repoint. It designs against the Kiln/Basalt invariants I1–I12 and
-the Wildfire I1–I10 as ground truth, and against ADR-200's standing rulings.
+freeze and repoint. It designs against ADR-200's standing rulings.
 
 Notation: decisions are `D-n`, each with warrant and falsifier. Interfaces to
 other facets are named, not designed.
@@ -36,12 +35,10 @@ destination carrier (the new plans-root README / lane registry). It is:
   the sanctioned optional decomposition `SDK-*`/`SEARCH-*`/`GRAPH-*`/`EEF-*`.
 
 **Warrant.** ADR-200 records "vision + strategy STAND, at most minor tweaks,
-NOT re-authored" — so Oak's r3-equivalent differs from resonance's exactly
-here: resonance ratified north-star *wording*; Oak's wording is already
+NOT re-authored" — Oak's wording is already
 ratified and standing. The owner walk (Walk A, §6) therefore ratifies the
 **lane taxonomy** derived beneath the standing wording, never the wording
-itself. This also keeps the owner-gate count scale-independent (invariant
-I8/I11).
+itself. This also keeps the owner-gate count scale-independent.
 
 **Mechanism.** The destination carrier quotes T0 and T1 verbatim (quotation,
 not paraphrase — the intent layer is the owner's words, not an agent summary
@@ -107,7 +104,7 @@ join is the plan's `serves_strategic_choice` value, validated against the
 enclosing lane's anchor set.
 
 **Validator rules** (specified here; built by F1, run by F5, each
-prove-it-fires with a planted violation per invariant I4):
+prove-it-fires with a planted violation):
 
 - **LR-1** — the set of lane directories equals the set of `status: ratified`
   registry entries (no unregistered directory; no empty registered lane
@@ -142,8 +139,7 @@ resolvable anchor, per V0's own rule.
 - *Lanes = the existing 17 area directories* — rejected: that is the cowpath
   (design-from-impact-not-the-cowpath); the census shows 2 areas ≈49% of
   plans and 149 unlinked docs — the current areas encode where work came
-  from, not where it is going, which is precisely the harm resonance
-  measured.
+  from, not where it is going.
 - *Lanes = threads* — rejected: strategy doc is explicit that streams and
   threads are different axes (a thread may cross streams); lanes are the
   destination axis, threads remain the continuity axis, joined via the
@@ -162,7 +158,7 @@ sole input to Walk A. Neither side alone decides: strategy without estate
 evidence produces empty cathedrals; estate clustering without strategy
 anchors reproduces the cowpath.
 
-### 3.1 Top-down seed (deterministic, zero LLM tokens — invariant I1)
+### 3.1 Top-down seed (deterministic, zero LLM tokens)
 
 Enumerate candidates mechanically from T2/T3:
 
@@ -180,8 +176,8 @@ This is a script over the strategy corpus's registry table, not judgement.
 
 Every work-bearing inventory unit (F1's denominator; per-source briefs per
 F2) receives a **lane-evidence verdict**: which candidate anchor(s) its
-content serves, or `no-acceptable-anchor`. Placement of judgement (Kiln Q2
-doctrine — judgement is placed and named):
+content serves, or `no-acceptable-anchor`. Placement of judgement
+(judgement is placed and named):
 
 - **Workers (F2) extract, never classify.** Worker output is verbatim
   evidence: the plan's own stated goal/`serves_*` values/thread references,
@@ -207,7 +203,7 @@ A script (F1) folds the verdicts into the table Walk A consumes. Per
 candidate lane: anchor, one-sentence draft boundary, provenance
 (top-down / bottom-up / both), evidence weight (unit count, line count,
 source-file count — all recomputed from the inventory, never hand-tallied),
-and 3–5 exemplar refs **by stable inventory id** (kit item 6 — never line
+and 3–5 exemplar refs **by stable inventory id** (never line
 numbers). Plus two residue lists: `no-acceptable-anchor` clusters (holding
 candidates) and `new-lane-candidate` clusters (§5).
 
@@ -226,8 +222,7 @@ prep can start; NOT a pre-decision).** Current areas → likely anchors:
 | school-data-search, user-experience, icebox | holding-lane candidates | each unit individually adjudicated, never area-wholesale |
 | upstream-feature-requests | new-lane-candidate or FRAME | coordination surface, weak strategy fit — expect a ruling |
 
-**Warrant.** Resonance's r3 derived four pillars from strategy alone and it
-worked at 15 sources; Oak's owner directive explicitly names the difference
+**Warrant.** Oak's owner directive explicitly says
 ("not all Oak plans align with the current vision/strategy — understand them
 fully, identify what they express") — so the bottom-up side is mandatory
 here, and it is exactly the stage where "if they make judgements we lose
@@ -267,8 +262,8 @@ form that satisfies the estate's no-open-holding-state doctrine.
 - `serves_strategic_choice: "pending"` — valid here and only here (LR-3);
 - a **provenance block**: the frozen originals it conserves (frozen-archive
   paths), the conservation-ledger row ids, and the frozen-spec binding
-  clause (the frozen sections remain the authoritative detail contract —
-  kit item 2, applied from first draft);
+  clause (the frozen sections remain the authoritative detail contract,
+  applied from first draft);
 - re-expression is real authoring: the held plan states what the material
   expresses in destination terms, it is not a link-farm to frozen files.
 
@@ -338,7 +333,7 @@ forced into a lane to make a cluster tidy.
 
 ---
 
-## 6. Walk A (D-6) — the lane-taxonomy ratification walk (r3-equivalent)
+## 6. Walk A (D-6) — the lane-taxonomy ratification walk
 
 **Decision D-6.** One interactive owner walk, after the bottom-up evidence
 pass and before ANY authoring into choice-anchored lanes. Scale-independent
@@ -353,8 +348,8 @@ proposed banner texts (§10).
 
 **Protocol, per candidate lane:** owner verdict ∈
 `ratify | rename | re-bound | merge-with | split | reject→route`. The
-boundary sentence is captured in the **owner's verbatim words** (r3
-principle: the intent layer is the owner's words) into the registry's
+boundary sentence is captured in the **owner's verbatim words** (the
+intent layer is the owner's words) into the registry's
 `boundary` field. For `split`/`merge`, the affected evidence rows re-run
 through §3.3 folding (script) and return at the next ruling batch — the walk
 never blocks on re-tallying.
@@ -371,16 +366,13 @@ naming date, verdicts verbatim, and the evidence table hash) — the record
 recomputes (the record exists and matches), the decision does not (V0/PDR
 `ratified` semantics).
 
-**Warrant.** Resonance's r3 was the load-bearing owner moment; audit-adjusted
-boundaries (their pillar that shrank by the proven-done set) require the
+**Warrant.** Audit-adjusted boundaries require the
 two-verdict audit results to be visible at the walk — hence sequencing after
 the evidence pass. Bundling the policy ratifications keeps the owner-gate
-count scale-independent (I8/I11).
+count scale-independent.
 
 **Falsifier.** If the walk cannot complete in ~2 hours because verdicts keep
-demanding file-level reads, the candidate table was not decision-complete
-(kit item 7 — a critic's/owner's brief is decision-complete or its findings
-are noise): stop the walk, repair the table, resume. A walk that degrades
+demanding file-level reads, the candidate table was not decision-complete: stop the walk, repair the table, resume. A walk that degrades
 into corpus-reading is a prep failure, not an owner burden to push through.
 
 ---
@@ -421,8 +413,7 @@ are recorded verbatim in the queue AND applied: registry amendments land in
 the same commit as the ruling record. Expected volume: 3–6 batches across
 the arc (one per major stable point), 15–30 minutes each.
 
-**Warrant.** Resonance ran "a handful of mid-flight rulings" as the r3→r7
-connective tissue; at 37× scale, unbatched rulings would either interrupt
+**Warrant.** At Oak's scale, unbatched rulings would either interrupt
 the owner continuously or (worse) get answered by agents. Batching at stable
 points matches owner-attention-at-action-moments; the blocking flag
 preserves the halt path (F3's halt conditions must never queue behind a
@@ -434,11 +425,10 @@ audit the escalation criteria before running the batch.
 
 ---
 
-## 8. Walk C (D-8) — the final recomputed-state ratification walk (r7-equivalent)
+## 8. Walk C (D-8) — the final recomputed-state ratification walk
 
 **Decision D-8.** One closing owner walk over the NEW estate, every number
-recomputed at walk time (validators-must-recompute; resonance r7: "todo
-counts recomputed at walk time, not read from records").
+recomputed at walk time (validators-must-recompute).
 
 **Inputs, all live-derived at the walk (interface F5 — the plan-state
 recomputation tool is the walk's instrument; if F5's build-first
@@ -450,10 +440,10 @@ recommendation lands, Walk C consumes tool output directly):**
 - the `attested`-count per lane (F5's honest quality signal), presented as a
   number to drive down in the destination estate, never a blocker;
 - the expected-deltas list from the accretion log (§9) — so growth since
-  authoring is expected, not explained ad hoc (kit item 8);
+  authoring is expected, not explained ad hoc;
 - the two-verdict divergence summary (claim-vs-derived, F3/F5);
 - residue: any inventory line without a green ledger row (must be zero or
-  each carried by a metaloss declaration with sub-reason — kit item 10).
+  each carried by a metaloss declaration with sub-reason).
 
 **Protocol:** owner walks lane by lane; verdicts: ratify the lane's
 re-expressed estate; ratify or defer each retirement tranche (repoint-
@@ -479,7 +469,7 @@ re-derive. A ratification over remembered state is void by design.
 
 **Decision D-9.** The coexistence window runs from the freeze commit (F1) to
 the last retirement landing (F6). Policy, pre-declared and ratified at
-Walk A (kit item 8):
+Walk A:
 
 **The old estate stays the live execution surface, per area, until that
 area's tranche cuts over.** Post-freeze writes to old-estate files are
@@ -487,7 +477,7 @@ limited to three sanctioned classes:
 
 - **C1 — live execution updates** (status/todo edits on actively-worked
   plans): allowed; caught mechanically by denominator re-derivation at every
-  merge into the working branch (I2/I6) — deltas enter the inventory as
+  merge into the working branch — deltas enter the inventory as
   addenda at the next stable point (scripted diff of freeze manifest vs main
   HEAD; F1).
 - **C2 — genuinely new plans needed by live work**: authored where the work
@@ -515,8 +505,7 @@ adversarially challenged (F3) + banners in place (§10) + coordination clear
 remain bannered-live until their retirement tranche lands (repoint-before-
 retire, one commit per tranche, F1/F6).
 
-**Warrant.** Resonance's one post-freeze arrival was caught by a critic —
-"luck-shaped diligence"; at Oak's daily-merge velocity, uncoordinated
+**Warrant.** At Oak's daily-merge velocity, uncoordinated
 coexistence is a certainty, not a risk. Pre-declared write classes + a
 mechanical re-derivation net + an accretion log turn the live estate from a
 threat to the denominator into ordinary, expected inputs.
@@ -531,8 +520,8 @@ containing it does not retire until resolved.
 ## 10. Two-way supersession banners (D-10): two banner classes, scripted, additive
 
 **Decision D-10.** Two banner classes, both inserted by script (F1 —
-mechanical, zero judgement, idempotent, self-excluding from probes per kit
-item 4), both **additive** (history is annotated, never rewritten — I12;
+mechanical, zero judgement, idempotent, self-excluding from probes), both
+**additive** (history is annotated, never rewritten;
 consistent with the no-tombstones seam: these are history-record surfaces,
 not living doctrine).
 
@@ -568,15 +557,13 @@ on live files are a known, closed diff class the denominator re-derivation
 recognises by exact banner-text match (closed sanctioned-survivor set).
 
 **The forward direction** is carried by the new plan itself from its first
-landed draft (r4 discipline): `supersedes:` frontmatter edges + a Provenance
+landed draft: `supersedes:` frontmatter edges + a Provenance
 section naming the frozen originals, ledger rows, and the frozen-spec
 binding clause. **First-read surfaces** (`.agent/plans/README.md`,
 `.agent/plans/high-level-plan.md`, the VISION.md "How we achieve this" link
 row) get one routing update per event: a refounding notice at Walk A, a
-routing-row update at each tranche cutover, durable pointers at retirement.
-(Resonance's interim/durable two-step was context economics, per their
-do-not-copy list — Oak collapses it to per-event updates on three named
-surfaces.)
+routing-row update at each tranche cutover, durable pointers at retirement:
+per-event updates on three named surfaces.
 
 **Warrant.** The two-way banner is what keeps the coexistence window honest:
 no fresh reader is ever routed into an unsigned estate in either direction.
@@ -619,17 +606,15 @@ named concretely:
   routes where, from when); directed pings for overlaps. All timestamps UTC.
 - **The commit queue** — `pnpm agent-tools:commit-queue` declared commit
   windows serialise the two commit classes that must not interleave with a
-  concurrent merge: the atomic freeze+denominator commit (I2) and each
-  repoint-before-retire tranche commit (I9/I10).
+  concurrent merge: the atomic freeze+denominator commit and each
+  repoint-before-retire tranche commit.
 - **Daily merges to main** are not fought, they are absorbed: denominator
-  re-derivation at every merge into the working branch (I2/I6, F1's
+  re-derivation at every merge into the working branch (F1's
   mechanism) plus the §9 addenda diff. Coordination prevents collisions on
   writes; recomputation makes the reads immune.
 
-**Warrant.** Resonance ran three concurrent seats through the same shape
-(claims + all-channels watcher + declared commit windows) with zero
-collisions — and Oak already operates every one of these mechanisms as
-standing rules; the design adds no new coordination machinery, only the
+**Warrant.** Oak already operates claims, the all-channels watcher and
+declared commit windows as standing rules; the design adds no new coordination machinery, only the
 per-tranche claim discipline and the defer-don't-contest default.
 
 **Falsifier.** Any refounding write that lands on an area with an active
@@ -671,9 +656,9 @@ scale-independent (driven by lane count and ruling count, not file count).
 ## 14. Cost model sketch (grounded in the measured priors)
 
 - **Top-down seed, candidate folding, registry validation, banners:**
-  scripts; zero LLM tokens (I1). Build cost sits in F1's estimate.
+  scripts; zero LLM tokens. Build cost sits in F1's estimate.
 - **Bottom-up lane-evidence pass:** ~618 files (minus F3's mechanical
-  pre-partition of terminal/sweep-class sources — Kiln Q1.4 suggests the
+  pre-partition of terminal/sweep-class sources — the
   live work-bearing subset is materially smaller; assume 350–450 enter the
   judgement stage). Per file: decision-complete brief ~2–4k tokens in,
   ~0.3k out, 3 cheap lenses ⇒ ~4–7M tokens cheap tier. Cross-regime
@@ -712,7 +697,7 @@ scale-independent (driven by lane count and ruling count, not file count).
 6. **`serves_stream` retirement path** — replaced by lane membership +
    `serves_strategic_choice`; the ledger records the routing; confirm no
    live tooling consumes the free-text field before retirement (verify at
-   plan-author time, kit item 5).
+   plan-author time).
 
 ---
 
@@ -728,7 +713,6 @@ scale-independent (driven by lane count and ruling count, not file count).
 | Holding lane as an open `paused` state | V0 §3.4 / no-hedging-vocabulary forbid it; `kind: strategic` + `promotion_trigger` is the sanctioned form |
 | `HOLD` value in the strategic-choice registry | Pollutes an owner-signed strategy registry with non-strategy |
 | Unsupervised corpus clustering to discover lanes | Produces provenance-shaped clusters; destroys quorum-checkability of the judgement stage |
-| Workers assigning lanes | The owner's "if they make judgements we lose information"; resonance's measured judgement-leakage taxonomy |
-| Unbatched ad hoc owner rulings | Interrupt cost at 37× scale; batching at stable points preserves owner-attention-at-action-moments; halt class keeps the escape valve |
-| Interim + durable pointer two-step on first-read surfaces | Resonance's own do-not-copy list marks it context economics, not method |
+| Workers assigning lanes | The owner's "if they make judgements we lose information" |
+| Unbatched ad hoc owner rulings | Interrupt cost at Oak's scale; batching at stable points preserves owner-attention-at-action-moments; halt class keeps the escape valve |
 | Contesting active claims to keep batch order | Defer-don't-contest is cheaper and the claims rule's consultation artefact makes deferral auditable |
