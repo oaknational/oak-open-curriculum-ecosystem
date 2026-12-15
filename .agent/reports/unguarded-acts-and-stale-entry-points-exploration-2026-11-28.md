@@ -17,8 +17,8 @@ Nothing here is built. The section "What became of each proposal" says where eac
   handoff's "nothing is owed" is produced by reading the dialogue, not by recalling it.
 - **I checked that a file exists and reported that it was ready.** Three times on 2026-11-24
   I told the owner the Attendant lane's step 2 had a ready entry point. The opener was
-  written on 2026-11-12. Its second step tells the seat to branch from `origin/engraph`, to
-  open the pull request against `engraph` and to write under the owner's account. The
+  written on 2026-11-12. Its second step names a stale branch as the base and the pull-request
+  target, and tells the seat to write under the owner's account. The
   change: an entry point is read against the day's state before it is called ready.
 - **What I got right was refused first.** Each act that something outside me refuses in its
   wrong form went right at the first refusal. Each act that nothing refuses went wrong. I
@@ -100,7 +100,7 @@ turns on.
   that window is mine.
 - The opener for step 2, and one line of that lane's thread record, instruct the route that
   was correct before 2026-11-18. Two more live files carry one forward instruction each that
-  names `origin/engraph`.
+  names the same stale branch.
 - The acts that were refused and then went right: a deletion push (the knip gate), a link
   into an archive, a hook changed without its family copy, a record naming branches that
   carry a login, a commit-message line read as a footer, an amend, a hook that lost its
@@ -182,7 +182,7 @@ one leaves the earlier one's instructions in place until someone looks for them.
    the push the bot's tool makes; or it refuses a command the owner types; or a third seat
    pushes plainly on a platform the policy does not cover. Instances: two seats, against 28
    correct pushes by seats that had already been told.
-3. **Change the other two live lines that name `origin/engraph`** (`cloud-environment.md`,
+3. **Change the other two live lines that name the stale branch** (`cloud-environment.md`,
    the plan `write-list-residue-and-notebook-close`), with the first proposal. Warrant: one
    search on 2026-11-28. Falsifier: either line describes history and reads as live only out
    of context.
@@ -254,7 +254,7 @@ same-context self-review that cannot count as independent assurance.
 - **Crosswalk claim, A to B.** "Nothing open" maps to "ready to start" only where the entry
   texts are current. The mapping is partial and lossy: A is necessary and not sufficient. It
   fails for any entry text older than the last reversal of a ruling it relies on. Here the
-  opener is of 2026-11-12, the reunification of 2026-11-18 and the push ruling of 2026-11-22.
+  opener is of 2026-11-12, the branch change of 2026-11-18 and the push ruling of 2026-11-22.
 - **Bridge claim, from two sessions to every agent shell.** From "two seats pushed under the
   owner's sign-in" to "a fresh seat's first plain push uses that sign-in". Mechanism: the
   keychain answers any `git push` from this machine. Validity: this machine's clone. It does

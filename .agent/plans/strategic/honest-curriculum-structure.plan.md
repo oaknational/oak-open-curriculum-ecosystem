@@ -27,8 +27,8 @@ vocabulary, and traceable to its source field. The bulk data's real
 structure — sequence order, lesson order, thread membership, prior
 knowledge requirement statements, placement rationale — is served
 richly; nothing is served that the data does not support, and any
-projection declares its derivation. No divergent Engraph vocabulary
-exists for Oak curriculum concepts.
+projection declares its derivation. Oak curriculum concepts carry
+one vocabulary.
 
 ## User groups and value
 

@@ -2,7 +2,7 @@
 id: practice-identity-visual-disambiguator
 node_type: delivery
 name: "Identity visual disambiguator: prefix-anchored display token beside the session-id prefix"
-overview: "Render a derived visual-disambiguator token on identity display surfaces so seats started in the same UUIDv7 time window stay human-distinguishable, without changing the session-search prefix, its cross-estate join-key role, the derived-uuid anchor, or any stored schema."
+overview: "Render a derived visual-disambiguator token on identity display surfaces so seats started in the same UUIDv7 time window stay human-distinguishable, without changing the session-search prefix, its join-key role, the derived-uuid anchor, or any stored schema."
 status: archived
 ratified_by: "Jim Cresswell"
 ratified_date: 2026-07-31
@@ -45,7 +45,7 @@ Revision 2 (2026-07-24): reworked after the PR's three-reviewer round.
 The derivation now anchors on the UUIDv5 `id` (total for every seed
 shape; head equals the existing prefix verbatim; entropy independent
 of vendor UUIDv7 `rand_b` behaviour), `naming_schema_version` is
-untouched, the prefix's PDR-125 cross-estate join-key role is
+untouched, the prefix's PDR-125 join-key role is
 preserved explicitly, and the renderer inventory and canonical
 operational docs are enumerated in scope.
 
@@ -61,8 +61,7 @@ stored-field mechanism of Revisions 1–2 and moots the earlier
 coordinated schema-version-bump ruling (no schemas change). Still
 standing from today's rulings: the honest-probabilistic goal wording,
 the §Warrant arithmetic and its scope paragraph, the PDR-125 join-key
-retention, and the PDR-125 display-clause amendment with its twin
-disposition.
+retention, and the PDR-125 display-clause amendment.
 
 Revision 4 (2026-08-01): **single-identity hold-out, review-driven** —
 the slice-2d pre-execution review refuted statusline adoption: the
@@ -123,9 +122,8 @@ Two agent seats whose session ids share the 6-character
 display field — on every renderer in the enumerated display inventory
 (closed by repo-wide sweep — see acceptance 3), while
 `session_id_prefix` keeps its value and BOTH its jobs — session-store
-search key AND the required cross-estate join key of the
-inter-Practice wire protocol (PDR-125,
-`inter-practice-wire.schema.json`) — and the UUIDv5 `id` keeps its job
+search key AND the required join key of the PDR-125 wire
+protocol (`inter-practice-wire.schema.json`) — and the UUIDv5 `id` keeps its job
 as the collision-proof anchor. Today that glance-distinction does not
 exist: on 2026-07-24 two Codex seats started 90 minutes apart (Pegasus
 wakes Redshift, then Lupin turns Xylem) both derived prefix `019f93`,
@@ -195,7 +193,7 @@ give.
    no stored value exists to validate, propagate, backfill, or
    promote.
 3. **No schema changes of any kind.** The JSON state schemas, the
-   canonical Zod schemas in `agent-id.ts`, the inter-Practice wire
+   canonical Zod schemas in `agent-id.ts`, the PDR-125 wire
    schema, and `naming_schema_version` are all byte-untouched; no
    `schema_version` moves anywhere. (The earlier
    coordinated-minor-bump ruling applied to the superseded
@@ -204,16 +202,14 @@ give.
    payloads carry exactly what they carry today.
 4. **Field-role doctrine (PDR-027 amendment)**: `id` — the identity
    anchor; `session_id_prefix` — session search key AND the
-   inter-Practice cross-estate join key (PDR-125's join-key clause
+   PDR-125 join key (PDR-125's join-key clause
    unchanged; the amendment cites it explicitly so no later sweep
    demotes the prefix); the visual disambiguator — a DERIVED display
    token, never data, never a join or lookup key. PDR-125's DISPLAY
    clause (clause 5: every rendered identity surface shows
    `<name> (<session_id_prefix>)`) is amended to the token render
    with bare-prefix fallback — owner-ruled via Director card,
-   2026-07-24, twin disposition `their-lane-owns-coordinate` (PDR-125
-   clause 6's enumerated vocabulary; the sibling estate's own lane
-   lands its twin, coordinated at the next exchange window).
+   2026-07-24.
 5. **Display surfaces — enumerated inventory, closed by sweep**:
    comms watch render, claims registry render, shared-comms-log
    render, `cli-comms-query` summaries, `comms-event-format`,
@@ -276,16 +272,13 @@ give.
    after the landing PRs, and the full existing validator suite
    passes untouched — `repo-safe`: the landing PR's diff (no schema
    file in it) + the existing gates, cited.
-5. Inter-Practice wire conformance is unchanged and the prefix
-   remains the join key; the PDR-125 display-clause amendment carries
-   its `their-lane-owns-coordinate` twin disposition in the amendment
-   text — `repo-safe`: existing PDR-125 wire conformance tests re-run
+5. PDR-125 wire conformance is unchanged and the prefix
+   remains the join key — `repo-safe`: existing PDR-125 wire conformance tests re-run
    and cited, plus the amendment diff showing the join-key clause
    untouched. Discharged in the doctrine-slice PR (2026-08-01): the
    amendment leaves the join-key sentence and
    `.agent/practice-core/protocol.json` untouched (`protocol_version`
-   1.0.0, `tier_floor` tier-1), the Status-block note carries the
-   twin disposition, and the wire-conformance suites
+   1.0.0, `tier_floor` tier-1), and the wire-conformance suites
    (`agent-tools/tests/protocol-wire/wire.unit.test.ts`,
    `agent-tools/tests/collaboration-state/session-id-prefix-across-host-identity-hooks.unit.test.ts`)
    are re-run and cited in that PR.
@@ -306,14 +299,14 @@ give.
 - Slice 2 — renderers: the enumerated inventory adopts the function +
   sweep closure + render tests with id-less fallback.
 - Slice 3 — doctrine and docs: the PDR-027 amendment, the PDR-125
-  display-clause amendment (twin: their-lane-owns-coordinate), the
+  display-clause amendment, the
   agent-identity.md and README examples, and the generated-example
   drift test; lands last so doctrine describes shipped behaviour.
 
 ## Out of scope
 
 - **Changing `session_id_prefix`** — value, derivation (raw first-6),
-  search-key job, and PDR-125 cross-estate join-key job all unchanged.
+  search-key job, and PDR-125 join-key job all unchanged.
 - **Persisting the token** — no schema anywhere gains the field; a
   stored copy of a pure derivation is denormalisation demanding
   consistency enforcement forever (the superseded Revisions 1–2
@@ -343,9 +336,7 @@ opening is the stop-and-reslice signal.
    identity blocks share one rendered view; single-identity views
    render the bare join key; keying sites never adopt (the token is
    never a join, lookup, or parse key). The statusline hold-out
-   (Revision 4) is the rule's worked single-identity example; the
-   twin disposition stays `their-lane-owns-coordinate` (clause 6
-   vocabulary).
+   (Revision 4) is the rule's worked single-identity example.
 2. **Heartbeat subject lines are disposed by the shape rule itself —
    no new category.** A heartbeat subject renders exactly ONE
    identity, so it is a single-identity view and keeps the bare join

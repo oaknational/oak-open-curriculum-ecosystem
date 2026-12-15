@@ -56,8 +56,7 @@ served surface (the schema-doc view
 estate's database research records it as an undeployed proposal with
 no migration, Hasura metadata, Drizzle relation, or test); and
 `cross_subject_links`, carried by that same deployed materialized view and
-likewise selected by no served query (the database read recorded on
-EngraphCode#32). These are the genuine
+likewise selected by no served query. These are the genuine
 prerequisite-direction and thread-order data whose absence forces the
 served surface to stay modest; exposure upstream is the honest route to
 richer structure — never local inference.

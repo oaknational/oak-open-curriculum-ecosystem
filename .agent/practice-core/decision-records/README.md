@@ -259,7 +259,6 @@ Practice-Core concept ↔ ADR map):
 | [PDR-122](PDR-122-agentic-judgment-pipelines.md) | Agentic Judgment Pipelines — Atomic Judgment, Deterministic Aggregation, Conserve-by-Default Routing | Accepted |
 | [PDR-123](PDR-123-agentic-design-panel-protocol.md) | Agentic Design Panels — Independent Generators, a Diverse-Lens Critic Ensemble, Orchestrator Synthesis | Accepted |
 | [PDR-124](PDR-124-definition-surface-context-economy.md) | Definition-Surface Context Economy — Session-Injected Surfaces Carry a Budget; Depth Lives at Invocation Time | Accepted |
-| [PDR-125](PDR-125-inter-practice-collaboration-protocol.md) | The Inter-Practice Collaboration Protocol | Accepted (amended 2026-07-08, 2026-07-13, 2026-08-01, 2026-09-23, 2026-09-24) |
 | [PDR-126](PDR-126-gates-land-strict-in-one-landing.md) | Gates Land Strict, in One Landing — Never at Warn Over an Allowlist | Accepted |
 | [PDR-127](PDR-127-team-branch-coordination-protocol.md) | The Team-Branch Coordination Protocol | Accepted |
 | [PDR-128](PDR-128-review-conversations-are-first-class.md) | Review Conversations Are First-Class — a PR Is the Structured Earning of Shared Truth | Accepted |
@@ -276,5 +275,4 @@ Practice-Core concept ↔ ADR map):
 | [PDR-139](PDR-139-provider-independent-capability-composition.md) | Provider-Independent Capability Composition | Proposed |
 | [PDR-140](PDR-140-review-response-pricing.md) | Review Feedback Is Information — the Response Is What Gets Priced | Accepted (amended 2026-09-07, 2026-09-26) |
 | [PDR-141](PDR-141-operator-profile-in-the-home-directory.md) | The Operator Profile Lives in the Home Directory — the Practice's First Surface Outside a Repository | Accepted (amended 2026-09-14, 2026-09-17, 2026-09-23) |
-| [PDR-142](PDR-142-the-best-of-each-practice.md) | The Best of Each Practice — How the Practice's Instances Are Aligned, Judged and Pruned | Accepted (amended 2026-09-23, 2026-09-25, 2026-10-04) |
 | [PDR-143](PDR-143-the-practice-as-a-standalone-entity.md) | The Practice as a Standalone Entity — What Is Extracted, What Is Installed, and How It Keeps Learning | Accepted (ratified 2026-10-04; amended 2026-10-02, 2026-10-04) |

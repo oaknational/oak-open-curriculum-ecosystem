@@ -1,7 +1,7 @@
 # Source authority and substantive dispositions
 
 **Observation date: 10 October 2026.** This is a bounded desk-research record for
-the Engraph programme. Facts, inherited direction and proposed mechanisms remain
+the OCE rearchitecting programme. Facts, inherited direction and proposed mechanisms remain
 separate. It is not a new exhaustive implementation, security or deployment audit.
 
 The owner's subsequent [corpus-first review decision](README.md#owner-decision-corpus-first-review-before-adoption)
@@ -17,10 +17,10 @@ the basis for the later plan assessment. Original source pins below remain intac
 | Commission and consolidation brief | `oce-architecture-and-rework-plan-consolidation-brief-2026-10-10.md`, body r0.6, saved version 5; full brief read. Owner commission expressly includes execution of desk research/design/documentary incorporation beyond its preparation label | Current scope and settled owner direction; no implementation/deployment authority |
 | Project instructions, summary, index, decisions | Current instructions body r4/saved v3; summary r34/v35; index v39; decisions r13/v12. Current records read; no intervening owner reversal found in the inspected project records | Source-authority distinctions, full framework, all mechanisms, zero-change ordinary configuration, Castr/integrity, no team measurement, open invariant set |
 | PR1000 comparison and restructuring source map | Report body r7/saved v6; source map body r1. Read as source locators and prior reasoning, with consequential claims followed to primary sources below | Prior synthesis, not primary implementation evidence or the limit of the commission |
-| Engraph OCE | Default branch `engraph`, baseline `efe69ff66182832dabe7f667ea0fa0ea021bc2ba`; current instructions, native skills and relevant plans/ADRs/configuration/code inspected | Implementation baseline and repository process; proposed docs do not imply code has changed |
-| Oak OCE | `main` at `2a77738377a45164e7d7c2459b8c2874591d7e18` | Upstream comparison, not Engraph source authority |
-| Oak PR1000 | Open/unmerged at observation, head `1af97fbc4af8c7c58cbcc57bc99f2bb36cbc2272`. Proposed Oak ADR231 read in full; PR metadata refreshed | One proposed input. Oak ADR231 five-repository topology is distinct from Engraph ADR231 organisation identity |
-| Castr | `EngraphCode/castr` main `851c7efee5f4ae058970e7a0cb0c7d7678d7da3d`; README, destination specification v0.4.1, current course and consequential implementation seams inspected | Current destination remains draft awaiting source-owner ratification. Existing exports are source facts, not proof of supported fidelity |
+| OCE | Baseline `efe69ff66182832dabe7f667ea0fa0ea021bc2ba`; current instructions, native skills and relevant plans/ADRs/configuration/code inspected | Implementation baseline and repository process; proposed docs do not imply code has changed |
+| OCE comparison baseline | `main` at `2a77738377a45164e7d7c2459b8c2874591d7e18` | Comparison only |
+| Oak PR1000 | Open/unmerged at observation, head `1af97fbc4af8c7c58cbcc57bc99f2bb36cbc2272`. Proposed Oak ADR231 read in full; PR metadata refreshed | One proposed input. Its proposed ADR231 five-repository topology is distinct from the accepted ADR231 organisation identity |
+| Castr | `main` at `851c7efee5f4ae058970e7a0cb0c7d7678d7da3d`; README, destination specification v0.4.1, current course and consequential implementation seams inspected | Current destination remains draft awaiting source-owner ratification. Existing exports are source facts, not proof of supported fidelity |
 | CF research | Architecture/assurance r14, governing policy r9/saved v10, first delivery r6/saved v5; definite architecture r2 remains unratified; implementer handoff r1 | Derived complete reconstruction contract in permanent CF document, with source-specific scope/standing and N01–N12 disposition retained |
 | The exploratory pedagogy project and other consumer requirements | Owner-authored source titles/editions and their scope are listed in the permanent integrity document | The exploratory pedagogy project's obligations are profile-specific. No restricted briefing prose or organisational commitments are incorporated; necessary public-safe distinctions are stated completely |
 
@@ -29,10 +29,10 @@ project's private provenance records. They are not implementation dependencies.
 The complete necessary contracts are incorporated here; this report does not ask
 an implementer to recover authority from private chat.
 
-Primary repository links are immutable: [Engraph baseline](https://github.com/EngraphCode/open-curriculum-ecosystem/tree/efe69ff66182832dabe7f667ea0fa0ea021bc2ba),
-[Oak baseline](https://github.com/oaknational/oak-open-curriculum-ecosystem/tree/2a77738377a45164e7d7c2459b8c2874591d7e18),
+Primary repository links are immutable: [baseline](https://github.com/oaknational/oak-open-curriculum-ecosystem/tree/efe69ff66182832dabe7f667ea0fa0ea021bc2ba),
+[comparison baseline](https://github.com/oaknational/oak-open-curriculum-ecosystem/tree/2a77738377a45164e7d7c2459b8c2874591d7e18),
 [Oak proposed ADR231](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/1af97fbc4af8c7c58cbcc57bc99f2bb36cbc2272/docs/architecture/architectural-decisions/231-five-repository-topology-product-search-plugins-skills.md),
-and [Castr specification](https://github.com/EngraphCode/castr/blob/851c7efee5f4ae058970e7a0cb0c7d7678d7da3d/docs/SPECIFICATION.md).
+and the Castr specification (`docs/SPECIFICATION.md` at `851c7efee5f4ae058970e7a0cb0c7d7678d7da3d`).
 
 ## Source facts with architectural consequences
 
@@ -45,8 +45,7 @@ and [Castr specification](https://github.com/EngraphCode/castr/blob/851c7efee5f4
   This shows no anonymously accessible package at those names in that observation,
   not absence of private or renamed releases. No install was attempted.
 - `.releaserc.mjs` has `npmPublish: false` in both publishing paths and stamps only
-  root/curriculum SDK. Release branch/workflow assumptions name `main`, while the
-  Engraph default is `engraph`. The workflow grants OIDC for Turbo; this does not
+  root/curriculum SDK. Release branch/workflow assumptions name `main`. The workflow grants OIDC for Turbo; this does not
   establish npm trusted publishing/provenance. The exact validated-head release
   race remains a future repair, not a completed capability.
 - `packages/core/env/src/root-package-version.ts` reads the monorepo root file at
@@ -77,7 +76,7 @@ the intended package registry and operational systems are configured.
 | --- | --- | --- |
 | `toolkit-re-architecture`, ratified historical strategy | Any-service ambition, retained toolkit/packs, public contracts, constructed import/manifest boundaries, useful carrier/liveness concerns | Superseded by `oce-rearchitecting-programme`. Extraction-first, blanket adopt-first for owner-directed CF, compulsory folder taxonomy and team/line-count success measures no longer control. Original stamped body retained as history |
 | `oak-open-curriculum-mcp-extraction`, ratified historical design step | Per-box analysis, mechanism/identity/instance distinction, thin in place, complete finish closure, real-store evidence, staged cutover and recovery | Superseded by `oce-reusable-core-contracts` and connected nodes. Publication blocks handover, not design. D0b quarter-history/rosters/line counts, dip threshold and team-monitoring AC8 removed from the current route. App-local custom checks/scripts/callbacks/domain mechanisms are not permitted residue |
-| `toolkit-publish-mechanism`, historical ratification 3 September | Validated release, one repository version initially, stamp/order/convergence, installed evidence, provenance, release-age floor and forward correction | Regrounded for Engraph branch/namespace/rights and full eligible closure; stale OIDC fact corrected. Real registry proof is owner-held. Scope change returns it to sketch with historical stamp conserved. Design/rehearsal can start before closure; live first publish cannot |
+| `toolkit-publish-mechanism`, historical ratification 3 September | Validated release, one repository version initially, stamp/order/convergence, installed evidence, provenance, release-age floor and forward correction | Regrounded for the publishing branch/namespace/rights and full eligible closure; stale OIDC fact corrected. Real registry proof is owner-held. Scope change returns it to sketch with historical stamp conserved. Design/rehearsal can start before closure; live first publish cannot |
 | `public-packages-release`, ratified strategy | Fully automatic releases, public-surface change policy, compatibility, possible later clock groups | Dated authority amendment keeps initial one-repository version, removes extraction-first and second-consumer conditions from this programme. Clock groups require a separate evidence-based decision, not automatic per-package versioning |
 | `reliable-atoms-programme`, ratified | Complete CF assurance and coherent useful capability construction | Dated amendment connects full OCE reconstruction and rejects second-consumer/all-CF gates. First-unit evidence obligations replace a blocking whole-estate catalogue. No team timing |
 | `graph-and-queue-foundations-delivery`, sketch | Geometry first; complete admission/storage/order, repairs, heap and substitution; later stable queue/graph branches | Exact native edits repair generic-core placement, proof-versus-test claims, duplicate-occurrence oracle and qualification evidence. New CF binding node owns stage 0a decision output; this node owns construction stages |
@@ -86,9 +85,9 @@ the intended package registry and operational systems are configured.
 | `workspace-reorganisation-programme`, already superseded | Migration census and useful historical source locations | Remains superseded; no revival of the approximately 66-workspace target, five-root taxonomy or standing whole-estate census |
 | Toolkit Atlas, historical design source | Mechanism/identity/instance distinctions, carrier and reuse reasoning | Preserve as historical rationale. Not authority for current CF origin, fixed taxonomy, release readiness or per-package clocks |
 | ADR108 SDK split, accepted | Generation/runtime separation and directional public boundaries | Per-output authority and consumed-form mapping carried into core/Castr/package nodes; no claim generated contracts have moved |
-| Engraph ADR227, accepted with dated amendment | Published-package boundary, retained mechanisms, one-repository version initially and thin-in-place approach | ADR233 supersedes external executable residue, extraction-first ordering, team measurement and unchosen search grouping. Historical accepted record preserved with explicit notice |
-| Engraph ADR230, accepted | Own-built algorithm/data-structure CF, complete meaningful compositions | Retained. Distinct from Oak ADR230 plugin distribution; no adopt-first override of this chosen class |
-| Engraph ADR231, accepted | Organisation identity as explicit bindings | Retained. Distinct from Oak proposed ADR231 topology; publication/profile decisions apply it |
+| ADR227, accepted with dated amendment | Published-package boundary, retained mechanisms, one-repository version initially and thin-in-place approach | ADR233 supersedes external executable residue, extraction-first ordering, team measurement and unchosen search grouping. Historical accepted record preserved with explicit notice |
+| ADR230, accepted | Own-built algorithm/data-structure CF, complete meaningful compositions | Retained. No adopt-first override of this chosen class |
+| ADR231, accepted | Organisation identity as explicit bindings | Retained. Distinct from the topology PR1000 proposes as ADR231; publication/profile decisions apply it |
 | Practice PDR143, accepted standalone distribution direction | Practice source custody with independently usable distribution | Retained. This programme does not mutate Practice doctrine or move its source out of OCE. Plugin/skill distribution is a separate publication surface, not a reason to remove mechanisms |
 
 ## PR1000: steering within the settled direction
@@ -103,8 +102,7 @@ mechanisms remain in OCE. So do Practice and experimental reusable material.
 Independent releases do not require independent source repositories. A shared
 search runtime is an optional operational arrangement, not a dependency implied
 by possible future consumers. A curriculum-content generator is not a universal
-repository or package synchroniser. Oak's organisational destinations, permissions
-and operational commitments are not assigned to Engraph by this analysis.
+repository or package synchroniser.
 
 ## Retained mechanism and receiving-interface map
 

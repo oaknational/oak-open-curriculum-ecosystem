@@ -111,10 +111,10 @@ existing consumer behaves identically at its surface.
    2026-08-17); primary rebuild; live verification (acceptance 2);
    legacy-blob verification read (acceptance 3, done 2026-09-06).
 
-## Follow-ups from the landing (PR #38, fork `engraph`)
+## Follow-ups from the landing (merge commit `05ee4f092`)
 
 Pointers, not specifications (each line: defect / file / falsifying scenario), dispositioned on
-PR #38's review replies and named on its lane-closed comms event of 2026-09-04; mirrored here
+the landing pull request's review replies and named on its lane-closed comms event of 2026-09-04; mirrored here
 at the consolidation fold of 2026-09-06 because that event is untracked. The next seat that
 touches the queue store, its migration, or the live-report scan picks these up first.
 
@@ -164,7 +164,7 @@ removal, not an owner item).
 - Born sketch 2026-08-17, executing immediately at the owner's
   "carry it out now" (ticket MCP-612 carries execution state, In
   Progress).
-- 2026-09-04: the work landed on the fork's `engraph` as PR #38, merge commit `05ee4f092`
+- 2026-09-04: the work landed as merge commit `05ee4f092`
   (head `f373cded1`), by the merge bot. Acceptance 2, with its three probes: the primary
   was rebuilt before the first touch (the migrating reader is the new store's code), under
   which the live registry migrated from 1.3.0 to 1.4.0 — a comms append at 19:46Z, before

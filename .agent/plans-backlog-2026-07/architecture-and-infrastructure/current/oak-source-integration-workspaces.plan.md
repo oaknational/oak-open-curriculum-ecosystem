@@ -232,8 +232,8 @@ submodules must retain a complete, useful root development and test path.
 
 Provider changes to database projections, API schemas, Castr capabilities,
 ontology sources, and downstream generated clients cannot currently be proved
-together from one historically reproducible source tuple. Sibling checkouts are
-mutable and manually coordinated; deployed Swagger cannot prove an unshipped
+together from one historically reproducible source tuple. Local checkouts of the
+source repositories are mutable and manually coordinated; deployed Swagger cannot prove an unshipped
 provider change; package publication is too slow for Castr/OCE capability
 co-development; copying source files would create a second authority.
 

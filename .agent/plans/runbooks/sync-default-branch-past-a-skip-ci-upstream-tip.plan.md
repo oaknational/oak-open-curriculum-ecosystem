@@ -58,9 +58,8 @@ and no seat re-derives the recipe at the wall.
    the default branch from the pushed branch. Verification: the pull request's author is
    the bot; every workflow runs on the empty head.
 4. `agent` — triage every reviewer thread under the normal review-round discipline; a
-   finding about carried code is cure-worthy on this fork but not on the sync (the two
-   forks are peers and the merge-back delivers the cure; `cross-fork-integration`
-   §Authority frame), so its disposition is a signed reply naming the local work list or
+   finding about carried code is cured in its own lane, after the sync, so its disposition
+   is a signed reply naming the local work list or
    follow-up lane that carries it — and the thread is resolved on that route, never on a
    canned line; a finding about the sync itself (the empty commit, the branch shape) is
    cured here. The ruleset requires resolution. Verification: zero
@@ -78,11 +77,11 @@ and no seat re-derives the recipe at the wall.
    branch.
 
 Amendment (2026-09-03): once one sync has landed, the default branch carries that sync's
-empty and merge commits, which the Oak fork does not carry until the merge-back, so the NEXT sync branch cut at the
+empty and merge commits, which upstream does not carry, so the NEXT sync branch cut at the
 upstream tip reads BEHIND under the up-to-date requirement and cannot merge. The cure runs
 AFTER step 3, because the host's update-branch acts on an open pull request: open the pull
 request, update its branch server-side as the bot (`gh pr update-branch --repo
-EngraphCode/open-curriculum-ecosystem` under the step-3 token — the flag, because a
+<this repository>` under the step-3 token — the flag, because a
 multi-remote checkout resolves the default repository to `upstream`: a merge of the default branch into the sync branch), fetch and fast-forward the
 local branch onto that server-side merge commit before any cure push (a push from the
 stale local head is refused as non-fast-forward; the sequence run on 2026-09-07),

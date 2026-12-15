@@ -156,7 +156,7 @@ here: an empty ledger).
    consume the normalised list. pr-watch: the non-empty body clause in `legFor` and the
    quiet-window anchor, with the evidence line. Tests per AC 1 to 5 and 7. Validation:
    the pre-commit gate (type-check, lint, tests, knip), the review-cost gate at the push.
-3. **PR B, the records.** Re-run `review-cost survey --since 2026-09-12` on engraph after
+3. **PR B, the records.** Re-run `review-cost survey --since 2026-09-12` after
    PR A lands; replace the six rows' numbers; add the re-derivation line; amend the
    pr-tally node's mechanism paragraph (issue comments are read for findings as well as
    dispositions) and `docs/engineering/merge-bot.md`'s leg sentence (a body is required);

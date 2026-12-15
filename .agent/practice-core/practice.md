@@ -292,8 +292,8 @@ generality:
   docs, READMEs, code and TSDoc. Specific to this repo's product and context; its
   adopter is the next contributor in this repo (PDR-019).
 - **Practice tier** — `.agent/practice-core/` (PDRs, the trinity, lineage).
-  General principles about how work is done. Portable: it _may_ be shared with
-  sibling repos across the ecosystem via [plasmid exchange](#plasmid-exchange),
+  General principles about how work is done. Portable: it travels with the Core
+  via [plasmid exchange](#plasmid-exchange),
   and is by construction more generally applicable than repo knowledge; its
   adopter is the next Practice-bearing repo that hydrates the Core (PDR-019).
 
@@ -303,7 +303,7 @@ repo tier — cross-linked, never flattened into one. This is why a portable
 governance decision is a PDR while its concrete repo realisation is a host
 decision record or a pattern instance (`related_pdr:`), and why one insight can
 legitimately span tiers (PDR-007, PDR-019). Mis-tiering cuts both ways: a general
-principle recorded only at the repo tier cannot propagate to sibling repos (the
+principle recorded only at the repo tier cannot travel with the Core (the
 Practice is starved); a repo-specific detail recorded at the Practice tier does
 not travel (the Practice is polluted). Screen a graduation's generality first,
 then choose the home.
@@ -488,17 +488,6 @@ See [index.md](index.md) for the full inventory. The trinity evolves
 through real work; the remaining files prove, orient, record, and
 trace. Each repo carries its own Practice instance — there is no
 hierarchy.
-
-**Exchange has two modes, one class, shared substrate** (named
-2026-07-06; the inter-Practice collaboration protocol PDR governs the
-second): **transformation** — dead material taken up at a pin, one
-direction, integrated later (the transplant machinery, the Practice
-Box, provenance chains) — and **conjugation** — two live agents on two
-living estates, material negotiated and receipted in-session, both
-directions in one window. Their lifecycles are complementary:
-transformation founds an estate; conjugation keeps peer estates
-repairing each other's drift for as long as both live. The Box and the
-provenance chain serve both modes.
 
 The trinity files carry YAML frontmatter with a `provenance` pointer
 and the four fitness thresholds described in §Fitness Functions above.

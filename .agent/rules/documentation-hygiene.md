@@ -40,7 +40,7 @@ text; a no-op kept "for completeness" is a misleading doc.
 When external concepts, patterns, vocabulary, or implementation
 techniques are **adopted or adapted** from outside the repository
 (blog posts, papers, vendor docs, OSS projects, conference talks,
-other Practice-bearing repos, etc.), attribution MUST be explicit and
+etc.), attribution MUST be explicit and
 include a direct link to the upstream source. The rule applies
 wherever the adoption is recorded — TSDoc, README sections, ADRs,
 PDRs, plan bodies, rule files, distilled entries — anywhere the
@@ -52,22 +52,6 @@ can re-derive whether the adaptation matches or diverges from the
 original. Adaptations (rather than direct adoptions) MUST also note
 *how* the local form differs from the upstream — silent divergence
 turns a citation into a misleading doc.
-
-**Private-upstream clause** (added 2026-07-21; the worked instances are
-the Resonance/castr imports of 2026-07-20): when the upstream is a
-private repository or estate with NO public URL, a working link cannot
-exist and is not required. The required citation is then: the upstream's
-name, its repo-relative source path, the exchange vehicle (e.g. the
-inter-practice protocol / an incoming-capture note), and the adaptation
-note — the maximum reproducibility a private upstream permits. Stating
-"no public upstream URL exists" explicitly is part of the citation, so a
-reader knows the link's absence is a property of the source, not an
-omission. Where the private upstream is the owner's own project, the
-citation uses the name the owner gives it for the repository: on
-2026-09-27 the owner ruled, relayed by the Director on OCE pull request
-250, that one such project's own name stays out of the repository for
-now and that it is called Student Support Experiments until the owner
-says otherwise (one instance).
 
 The motivation is twofold: (a) reproducibility — a future reader
 should be able to consult the upstream when a local restatement

@@ -10,11 +10,7 @@ definition of the Practice, by card answer to the Director seat Crucible binds S
 canonical"; the Amendment Log entry of that date carries the ratified text, the review it rests
 on and the owner's words on each placement)
 **Date**: 2026-10-02
-**Related**: [PDR-142](PDR-142-the-best-of-each-practice.md) (the exchange that defines excellent;
-its §Two axes names the scopes this record uses, and its §Boundaries reserves the package's shape
-for a record of its own, which is this one);
-[PDR-125](PDR-125-inter-practice-collaboration-protocol.md) (the peer exchange protocol, whose
-clauses §Consequences names, and whose posture this record changes from peer repair to a fold);
+**Related**:
 [PDR-005](PDR-005-wholesale-practice-transplantation.md) (the portability gradient: its
 fully-portable position maps to the Practice-wide scope below, portable-with-adaptation to the
 language binding, hybrid to what §2 decomposes, local to repo-local);

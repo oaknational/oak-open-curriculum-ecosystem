@@ -26,7 +26,7 @@ stays there: each alert is FIXED in the tree with a test that pins the cure (own
 restructure, or an analyser configuration change tracked in the tree — and no state lives in the
 hosting service that the tree cannot explain. Two owner-ruled exceptions. The first, dated 2026-09-08: the
 missing-rate-limiting findings on the MCP server's routes (CodeQL alerts), on the ground that the two sets of edge WAFs are regarded as sufficient
-for safety for now (owner word 2026-09-08, verbatim: "we are going to pause that for now, and leave comments in the code that recognise that additional in-process rate limiting would provide defence in depth, but that we regard the two sets of edge WAFs to be sufficient for safety for now. And in this ONE case we can dismiss the findings in Sonar, and preferably find a way to keep them dismissed instead of revisiting this same issue every few weeks."). Its mechanism, ruled 2026-09-17 (owner, verbatim: "a permanent exclusion is allowed, but ONLY for that one issue"), is the tracked `query-filters` exclusion of `js/missing-rate-limiting` in `.github/codeql/codeql-config.yml`, for that query only. The second, dated 2026-11-05 (owner, verbatim: "adopt the by-name ruling on engraph"), is S4036 at a site within the Sonar disposition policy's §S4036 class: a repository-required binary invoked by name, with `PATH` as the trust root, is marked `FALSE_POSITIVE` with the class's canonical rationale. A reader of
+for safety for now (owner word 2026-09-08, verbatim: "we are going to pause that for now, and leave comments in the code that recognise that additional in-process rate limiting would provide defence in depth, but that we regard the two sets of edge WAFs to be sufficient for safety for now. And in this ONE case we can dismiss the findings in Sonar, and preferably find a way to keep them dismissed instead of revisiting this same issue every few weeks."). Its mechanism, ruled 2026-09-17 (owner, verbatim: "a permanent exclusion is allowed, but ONLY for that one issue"), is the tracked `query-filters` exclusion of `js/missing-rate-limiting` in `.github/codeql/codeql-config.yml`, for that query only. The second, dated 2026-11-05 (the owner's by-name ruling), is S4036 at a site within the Sonar disposition policy's §S4036 class: a repository-required binary invoked by name, with `PATH` as the trust root, is marked `FALSE_POSITIVE` with the class's canonical rationale. A reader of
 the security tab, an auditor of the release, or an agent picking up a lane sees a surface
 whose every line is a fact about the code, not an unread signal.
 
@@ -93,8 +93,8 @@ accepts for that query and no other.
   of the resting branch or the model is wrong; if the rule's own configuration consults no
   barrier kind, the unit records that finding on this node rather than dismissing the alert
   in the hosting service.
-- **Executable searched on PATH.** Overtaken on 2026-11-05 by the owner's word "adopt the
-  by-name ruling on engraph": tooling invokes each binary by name with `PATH` as the trust
+- **Executable searched on PATH.** Overtaken on 2026-11-05 by the owner's by-name
+  ruling: tooling invokes each binary by name with `PATH` as the trust
   root, and a site within the class is resolved under the Sonar disposition policy's second
   exception (§S4036), not cured: ignored by the project criterion under `agent-tools/`
   (owner, 2026-11-11) and marked per site elsewhere. The absolute-path resolver route this bullet set out is

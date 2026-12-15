@@ -26,10 +26,7 @@ or tooling; each host instantiates it through its own architectural
 decision records);
 [PDR-018](PDR-018-planning-discipline.md)
 (planning discipline — plans are one artifact family this record's
-carrier split governs);
-[PDR-125](PDR-125-inter-practice-collaboration-protocol.md)
-(inter-practice collaboration protocol — the cross-instance consumer
-this record's stack-neutrality clause exists for).
+carrier split governs).
 
 ## Context
 

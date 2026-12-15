@@ -14,8 +14,7 @@ some things to a particular directory or project")
 **Related**: [PDR-050](PDR-050-state-memory-substrate-contracts.md)
 (substrate contracts), [PDR-067](PDR-067-surface-classification-for-fitness-response.md)
 (per-user memory is a buffer), [PDR-105](PDR-105-reference-direction-invariants.md)
-(reference direction), [PDR-125](PDR-125-inter-practice-collaboration-protocol.md)
-(cross-estate identity)
+(reference direction)
 
 ## Context
 
@@ -163,7 +162,7 @@ between machines, provided the estate stays machine-agnostic.
    `schema_version`, `kind`, `updated`, `ratified`, and the kind's key. Each
    host that adopts the Core binds its own enforcement validator to the
    contract — a strict mirror proved equivalent by a conformance smoke on
-   shared fixtures, as the inter-Practice wire contract is bound — and names
+   shared fixtures — and names
    the check command in its Practice index; the Core names no host tool
    (`practice-core-portability`). Within a family, evolution is
    additive-optional with a MINOR bump of the document and every validator

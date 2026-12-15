@@ -405,8 +405,7 @@ equality, and a version change replaces old with new — there is no
 cross-version read tolerance and no preserve-unknown-fields promise.
 Preserving OTHER LIVE WRITERS' rows on write-back is a concurrency
 contract and stands; archived files are preserved bytes outside
-current-schema validation. The inter-practice wire is the one surface
-with a compatibility contract, and PDR-125 owns it. Each schema's
+current-schema validation. Each schema's
 `$comment_compatibility` block documents the latest-only contract;
 field reductions land as version
 bumps. Field provenance is co-located with each field via

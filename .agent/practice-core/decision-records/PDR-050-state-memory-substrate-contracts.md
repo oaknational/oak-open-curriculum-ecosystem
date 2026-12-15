@@ -156,11 +156,7 @@ survives unchanged. Validation sets narrow with the runtime: live
 substrate surfaces validate at the latest version only; ARCHIVED files
 are preserved bytes outside current-schema validation scope.
 
-SCOPE BOUNDARY: this clause binds local substrates only. The
-inter-practice WIRE is governed by PDR-125 §Version-family
-compatibility, which requires backward and forward tolerance across
-minor versions on that boundary — the two contracts coexist because
-they bind different surfaces. Separately, the host repository's comms-event
+The host repository's comms-event
 heartbeat lifecycle decision pre-commits any stricter validation of the comms `event_type` VALUE space to its own
 ADR; this clause governs schema VERSIONS, not enum tolerance.
 (Ruled by the owner 2026-08-01, in-session, standing; enacted in
@@ -276,6 +272,4 @@ additive-extension discipline" that neither record ever stated; those
 citations are re-pointed to this clause in the same pass.
 Falsifiability: a live local-substrate flow that legitimately must
 read an older-version file defeats the latest-only narrowing — surface
-it against this clause rather than working around it; a wire-boundary
-break traced to this clause means the scope boundary failed and
-PDR-125 governs.
+it against this clause rather than working around it.

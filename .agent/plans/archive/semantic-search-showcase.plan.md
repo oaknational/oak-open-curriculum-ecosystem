@@ -263,8 +263,6 @@ The plan-readiness review (assumptions-expert, 2026-08-31) returned
 READY-WITH-NAMED-PREPARATION. The preparation, so the build seat's first hour is not
 archaeology:
 
-- **Base**: implementation starts from `engraph` after this plan's PR merges; the plan
-  governs nothing from a feature branch.
 - **Live-backend access**: the demo needs `ELASTICSEARCH_URL`, `ELASTICSEARCH_API_KEY`,
   `OAK_API_KEY` and `SEARCH_INDEX_TARGET` (Curriculum Hub env precedent); these are present
   in the cloud session environment. Live-index proofs are **operator evidence scripts** —

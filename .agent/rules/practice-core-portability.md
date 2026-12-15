@@ -112,7 +112,7 @@ Three gates in `docs-validators:check` enforce parts of this rule:
   The cure names the concept the ADR records in place of the number and
   keeps the sentence (PDR-079). Run it alone with
   `pnpm --filter ./agent-tools validate-core-adr-citations` (pnpm's
-  directory selector, the same in every estate whatever the package scope).
+  directory selector, the same whatever the package scope).
 - `validate-reference-direction` refuses a resolvable link from the
   Core to anything outside it.
 - `validate-no-host-names-in-core-headings` enforces the host-name clause
@@ -124,8 +124,8 @@ Three gates in `docs-validators:check` enforce parts of this rule:
   owner and repository; nothing is declared in the gate. The cure moves
   the host's adoption to the host's own decision record, pairs it in the
   bridge index (PDR-079) and heads the Core entry by its date and
-  subject alone. With a repository root as its one argument it reads a
-  sibling estate's tree by the same rule. Run it alone with
+  subject alone. With a repository root as its one argument it reads that
+  tree by the same rule. Run it alone with
   `pnpm --filter ./agent-tools validate-no-host-names-in-core-headings`.
 
 An automated reviewer does not know this rule: it reads a Core path or a

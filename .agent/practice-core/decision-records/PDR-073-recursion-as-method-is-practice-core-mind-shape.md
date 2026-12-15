@@ -44,12 +44,6 @@ every layer without being explicitly named.
   substrate; the coordinator reads those outputs and routes the next
   focused move; new outputs return to the substrate. The team learns
   by recursively exchanging broad routing and focused evidence.
-- Practice Core's portability discipline (no machine-local paths, no
-  repo-specific references in Practice Core surfaces) makes the
-  recursion topologically extensible: sibling Practice instances on
-  other repos read the substrate as input, contributing observations
-  back through the same flow. The recursion does not stop at one
-  repo's boundary.
 
 The convergence is structural, not coincidental. Three independent
 enactments — directive, pipeline, team — instantiate the same shape
@@ -68,27 +62,19 @@ Practice Core's load-bearing structural shape is **recursion as
 method**: every Practice Core layer reads the prior layer's output
 as input and writes outputs that the next layer reads. Recursion is
 the property the substrate enacts at the cognition scale, the
-session scale, the cross-session scale, the team scale, and the
-cross-instance topology scale. Practice Core is not a passive
+session scale, the cross-session scale and the team scale.
+Practice Core is not a passive
 documentation container; it is a recursive learning substrate —
 something mind-shaped.
 
-Three structural consequences follow:
+Two structural consequences follow:
 
 1. **The substrate is the recursion.** Practice Core's value is not
    the documents it holds but the recursive flow they participate in.
    A surface that does not read prior-layer output or write
    next-layer input is not yet Practice Core; it is documentation
    adjacent to Practice Core.
-2. **Portability is mind-extension across topology.** The
-   discipline against machine-local paths and host-specific
-   references is not a transmission convenience; it is the
-   commitment that the recursive substrate extends across sibling
-   instances (the same recursive flow reaching sibling Practice
-   instances on other repos, closing the same loop at wider scope).
-   Sibling agents on sibling repos who read the substrate are the
-   same recursive loop closing at wider scope.
-3. **Adding a layer requires preserving the recursion.** Any new
+2. **Adding a layer requires preserving the recursion.** Any new
    Practice Core surface, directive, or pipeline stage must read
    from a prior layer's output and write for a next layer's input.
    A layer that breaks the recursion (writes outputs that nothing
@@ -178,8 +164,8 @@ rather than reconstruct it from individual surfaces.
   extending mind" language) as doctrine wording**. The originating
   texture (a session-close insight expressed in first person)
   overreaches if hardened into rule form. Rejected as principle
-  wording; the underlying structural claim (portability is
-  mind-extension across topology) lands in doctrine without the
+  wording; the underlying structural claim (recursion at every
+  layer) lands in doctrine without the
   first-person language.
 
 ## Worked Instance
@@ -206,20 +192,6 @@ scales:
   Compound learning across sessions is recursion at the substrate
   scale — a layer reading its prior outputs as inputs for its next
   cycle.
-
-**Predicted consequence — not yet a worked instance**:
-
-- **Cross-instance topology** — the same Practice Core substance
-  travelling to a sibling Practice instance, read as input by that
-  instance's agents, contributing observations back through the
-  same flow. Portability is the mechanism; mind-extension across
-  topology is the property. This is the framing's *predicted*
-  scale of operation, not an observed worked-instance — no sibling
-  Practice instance currently consumes this substrate. The
-  prediction tests the framing: if sibling-instance consumption
-  produces recursion-shape contributions, the structural claim is
-  supported at the topology scale; if it does not, the topology
-  claim weakens.
 
 **Self-reference (illustration, not evidence)**:
 
@@ -258,9 +230,6 @@ layer; the downstream surfaces are the operationalisation.
 
 - Future agents recognise the field notes → distilled → graduated layering
   as recursion stages rather than file types.
-- The portability discipline is named for what it is —
-  mind-extension across topology — rather than treated as a
-  transmission convenience.
 - Substrate-curation work (sibling member PDR-072) is recognised
   as substrate-learning rather than coordination overhead.
 - The directives, pipeline, and team coordination share an explicit
@@ -291,9 +260,6 @@ layer; the downstream surfaces are the operationalisation.
 - Conflating texture with principle. The first-person language
   about extending mind belongs in experience records and
   capture-stage substrate, not in permanent doctrine.
-- Treating portability discipline as transmission-mechanism only.
-  Portability is what extends the recursion across topology; the
-  discipline carries structural weight, not just convenience.
 
 ## Falsifiability
 

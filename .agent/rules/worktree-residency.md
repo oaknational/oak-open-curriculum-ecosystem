@@ -49,10 +49,9 @@ again' doesn't suppress this prompt; only `bypassPermissions` mode
 skips it. Before v2.1.206, Claude could enter any existing worktree
 path without asking." New-worktree creation and paths under
 `.claude/worktrees/` do not prompt. **This estate's lanes live in
-`.claude/worktrees/<lane>`, nested in the checkout (owner ruling
-2026-09-30: "Just switch to use local .claude/worktrees in both
-estates, and make sure that path is ignored by git and all test/check
-tools in the root checkout").** `.gitignore` ignores the directory's
+`.claude/worktrees/<lane>`, nested in the checkout, a path ignored by git
+and by every test and check tool in the root checkout (owner ruling
+2026-09-30).** `.gitignore` ignores the directory's
 contents (only its placeholder `.gitignore` is tracked), the platform's
 own `.git/info/exclude` ignores it too, and every root check tool
 either reads the git index or carries the exclusion (`.claude/**` in
@@ -75,10 +74,7 @@ owner is at the keyboard.
    precedes the call and no owner presence is needed. Non-resident
    operation from the principal (`-C <worktree>` on every git command,
    absolute worktree paths on every edit) is no longer a lane shape
-   here; it remains the only shape for a worktree of a SIBLING
-   repository, since `EnterWorktree` enters worktrees of the session's
-   own repository alone (refused first-hand 2026-09-30 on a
-   worktree of a sibling repository).
+   here.
    Fresh-cut-from-the-base matters doubly under residency: the
    worktree becomes the session's working context, so a stale branch
    means stale doctrine. **Never let `EnterWorktree` fresh mode CREATE
@@ -118,8 +114,7 @@ owner is at the keyboard.
 3. **`Shell cwd was reset` is a residency-violation signal, never
    noise.** Bash cwd persists only inside the project directory and
    additional working directories; a `cd` into a worktree the session
-   does not reside in, or into a sibling-repository
-   worktree is reset to the project directory by design (documented
+   does not reside in is reset to the project directory by design (documented
    behaviour; reproduced first-hand 2026-07-31 on Claude Code 2.1.220).
    On seeing the line, stop and establish residency properly rather
    than routing around it with repeated `cd` or `-C` improvisation.

@@ -4,7 +4,7 @@
 # Each file tracks its own evolution history independently.
 # See practice-lineage.md §Provenance for the field specification.
 
-attribution: 'created by Jim Cresswell (https://www.jimcresswell.net/), evolved by many people and agents in many repos'
+attribution: 'created by Jim Cresswell, evolved by many people and agents in many repos'
 
 practice.md:
   - id: 9bc58220-1b8b-47c2-9696-0218abc2ad38
@@ -26,70 +26,18 @@ practice.md:
     repo: oak-open-curriculum-ecosystem
     date: 2026-02-26
     purpose: 'Production SDK ecosystem: curriculum SDK, MCP servers, semantic search, 13 specialist reviewers, full learning loop'
-  - id: dd2df794-5c6a-4605-9edb-c50bf02147da
-    repo: cloudinary-icon-ingest-poc
-    date: 2026-02-26
-    purpose: 'Short-lived POC: build-time SVG icon ingestion from Cloudinary, 3 reviewers, simplified gates'
   - id: 5bfac04a-683d-470e-8a44-a7f77ed6bfaa
     repo: oak-open-curriculum-ecosystem
     date: 2026-02-27
     purpose: 'Production SDK ecosystem: adopted Practice Core structure, trinity concept, and bootstrap from round-trip'
-  - id: fef87dd1-1ae7-47d5-857d-b544496378d0
-    repo: new-cv
-    date: 2026-03-06
-    purpose: 'Personal website and CV: editorial voice, accessibility, single-developer workflow with learning loop'
-  - id: acf7f080-4f4d-46d7-b2b7-4b255923c654
-    repo: new-cv
-    date: 2026-03-08
-    purpose: 'Personal website and CV: Codex reviewer-sub-agent alignment and Practice Core consolidation'
-  - id: add6e621-0588-4747-b9db-a7705a8a02ac
-    repo: new-cv
-    date: 2026-03-09
-    purpose: 'Personal website and CV: value-traceability planning and Practice Core structural tightening'
   - id: abc3022f-dc58-42cc-a24e-a2c30e3dd039
     repo: oak-open-curriculum-ecosystem
     date: 2026-03-09
-    purpose: 'Production SDK ecosystem: integrated new-cv round-trip — Codex model, value traceability, six-file package, practice-context adjunct, napkin threshold 800→500, 16 specialist reviewers'
-  - id: 58b36dbe-6d4b-4e70-a001-afbe55553614
-    repo: castr
-    date: 2026-03-09
-    purpose: 'IR-based schema transformation library: integrated portable Practice Core into a mature local doctrine via clean-break principles naming, canonical-first restructuring, knowledge-flow installation, and paused-workstream lifecycle'
-  - id: d98c9eeb-5861-44d0-8765-6df77b36dced
-    repo: pine-scripts
-    date: 2026-03-17
-    purpose: 'Trading strategy research: Pine Script and Python, intraday NVDA strategies with MTF context, quality-gated deployment support'
-  - id: 74001111-ddc9-44e6-8e61-51d8c690a0eb
-    repo: algo-experiments
-    date: 2026-03-19
-    purpose: 'Trading-research platform: process market inputs, validate algorithms in Python, and emit output adapters for hosted trading platforms'
-  - id: 9ddaafda-1544-4bc9-b13c-0d455164deff
-    repo: algo-experiments
-    date: 2026-03-23
-    purpose: 'Trading-research platform: promoted strict-completeness and exchange-pack learnings into the portable Practice Core'
-  - id: 2dd5ba67-6059-4819-9d9e-356033f064da
-    repo: algo-experiments
-    date: 2026-03-23
-    purpose: 'Trading-research platform: innovation write-back — code-pattern exchange mechanism, four learned principles, session priority, plan readiness, reference/research split, outgoing code-pattern and note pack'
-  - id: 91067cc7-7093-427b-935d-7044eb9fcdcd
-    repo: algo-experiments
-    date: 2026-03-23
-    purpose: 'Trading-research platform: structural reform — provenance extraction to single file, content-only fitness ceilings, Learned Principles tiering, growth governance'
-  - id: afed3809-4434-4170-b21b-2840653aa47b
-    repo: algo-experiments
-    date: 2026-03-23
-    purpose: 'Trading-research platform: added hook guardrails to Practice Core, extended triple fitness constraint to all fitness-carrying files'
-  - id: 50992515-1c99-4b67-a4a7-40ac885c1c01
-    repo: algo-experiments
-    date: 2026-03-23
-    purpose: 'Trading-research platform: fitness constraint reflow and rename — renamed frontmatter keys for clarity, reflowed prose to 100-char line length, recalibrated line count ceilings'
-  - id: 9ea37e88-2688-43e4-831f-6a6340fd6f34
-    repo: algo-experiments
-    date: 2026-03-23
-    purpose: 'Trading-research platform: prompts-to-skills migration — removed prompts as artefact category, updated workflow diagrams and artefact lists, added state-free session workflow principle and readme-as-index code pattern'
+    purpose: 'Production SDK ecosystem: adopted the Codex model, value traceability, six-file package, practice-context adjunct, napkin threshold 800→500, 16 specialist reviewers'
   - id: 77e3f67b-dfa1-46e1-8715-8c6ab185e5b0
     repo: oak-open-curriculum-ecosystem
     date: 2026-03-23
-    purpose: 'Production SDK ecosystem: integrated algo-experiments round-trip — provenance extraction, fitness key rename, strict-completeness tenet, learned principles tiering, code-pattern exchange, session priority ordering, 8 evolution rounds absorbed'
+    purpose: 'Production SDK ecosystem: adopted provenance extraction, fitness key rename, strict-completeness tenet, learned principles tiering, code-pattern exchange, session priority ordering'
   - id: 667eece2-76ad-4688-8b39-f5caf69fa603
     repo: oak-open-curriculum-ecosystem
     date: 2026-03-23
@@ -116,35 +64,6 @@ practice.md:
       incoming from agent-collaboration
 
 practice-lineage.md:
-  - id: 3f6c2c1e-9b7d-4c0a-8a1e-5d2b7e4f9a61
-    repo: jimcresswell.net
-    date: 2026-09-21
-    purpose: >-
-      Practice exchange, first inbound landing: PDR-141 and the
-      operator-profile schema taken from OCE at the head named in
-      the exchange register, with the host's enforcement validator bound to
-      the contract and the checkout-local profile tier retired.
-  - id: 7360db7b-0576-434d-a3ae-997ef1a1e786
-    repo: jimcresswell.net
-    date: 2026-09-14
-    purpose: >-
-      Transplant closure: the eight ratified closure items of the
-      practice-completion node landed over 2026-09-13 to 14 in thirty-three
-      pull requests; the record is compiled in the transplant reports index
-      (what, how, why, how-faster). The OCE head read for the pending
-      two-way exchange is recorded in that node's delivery events, not here.
-  - id: 8dad8236-9bd3-451a-b807-d32677b5472c
-    repo: jimcresswell.net
-    date: 2026-09-12
-    purpose: >-
-      Lineage transplant: the OCE Practice lineage (this provenance chain)
-      replaced the jimcresswell.net chain that grew cold-start on 2026-04-03
-      and ran to PDR-030. The previous chain and trinity are retained in git
-      history at main (d0159a4); the 2026-09-13 loss-scan dispositioned every
-      archived file and the archive was deleted. The
-      three-zone fitness model the local validators depend on is already
-      carried by this file's Fitness Functions section, so no local section
-      was merged. Owner ruling 2026-09-12.
   - id: dbface3d-e4a8-4a6d-bb1b-5028c2e3b830
     repo: oak-open-curriculum-ecosystem
     date: 2026-06-21
@@ -158,10 +77,6 @@ practice-lineage.md:
     repo: oak-open-curriculum-ecosystem
     date: 2026-02-26
     purpose: 'Production SDK ecosystem: curriculum SDK, MCP servers, semantic search, 13 specialist reviewers, full learning loop'
-  - id: 9ff97919-0498-4303-9fc7-ae856553f0ac
-    repo: cloudinary-icon-ingest-poc
-    date: 2026-02-26
-    purpose: 'Short-lived POC: build-time SVG icon ingestion from Cloudinary, 3 reviewers, simplified gates'
   - id: 26aa400e-b888-4231-b9da-64d500607e42
     repo: oak-open-curriculum-ecosystem
     date: 2026-02-27
@@ -170,58 +85,14 @@ practice-lineage.md:
     repo: oak-open-curriculum-ecosystem
     date: 2026-02-28
     purpose: 'Ecosystem-agnostic hydration: labelled ecosystem-specific content, added cold-start path, aligned consolidation with concurrent documentation principle'
-  - id: 7701751f-dd4b-4c45-84ee-197b7b8bac2b
-    repo: new-cv
-    date: 2026-03-06
-    purpose: 'Personal website and CV: editorial voice, accessibility, single-developer workflow with learning loop'
-  - id: 22ed86c6-d790-4acc-a3f5-083b7fbfa44b
-    repo: new-cv
-    date: 2026-03-09
-    purpose: 'Personal website and CV: value-traceability planning and Practice Core structural tightening'
   - id: c99ba058-42dc-466a-b59c-9204fabc817d
     repo: oak-open-curriculum-ecosystem
     date: 2026-03-09
-    purpose: 'Production SDK ecosystem: integrated new-cv round-trip — Codex model, value traceability, six-file package, practice-context adjunct, napkin threshold 800→500, 16 specialist reviewers'
-  - id: a44dc192-7652-4548-89e5-b34065b1cfe1
-    repo: castr
-    date: 2026-03-09
-    purpose: 'IR-based schema transformation library: integrated portable Practice Core into a mature local doctrine via clean-break principles naming, canonical-first restructuring, knowledge-flow installation, and paused-workstream lifecycle'
-  - id: 0f99318a-fab0-4e5d-9615-56dbcebae86d
-    repo: pine-scripts
-    date: 2026-03-17
-    purpose: 'Trading strategy research: Pine Script and Python, intraday NVDA strategies with MTF context, quality-gated deployment support'
-  - id: 054a5c5c-cfe5-4bf7-91cc-d5d7c386aec2
-    repo: algo-experiments
-    date: 2026-03-19
-    purpose: 'Trading-research platform: process market inputs, validate algorithms in Python, and emit output adapters for hosted trading platforms'
-  - id: 1fe68bf1-35d0-4f36-9c02-70f987c3a798
-    repo: algo-experiments
-    date: 2026-03-23
-    purpose: 'Trading-research platform: promoted strict-completeness and exchange-pack learnings into the portable Practice Core'
-  - id: 4265dd09-ce92-4083-8c8f-3d3d1aebf169
-    repo: algo-experiments
-    date: 2026-03-23
-    purpose: 'Trading-research platform: innovation write-back — code-pattern exchange mechanism, four learned principles, session priority, plan readiness, reference/research split, outgoing code-pattern and note pack'
-  - id: 749c6b10-9f1f-487b-a027-8af8f8e5e803
-    repo: algo-experiments
-    date: 2026-03-23
-    purpose: 'Trading-research platform: structural reform — provenance extraction to single file, content-only fitness ceilings, Learned Principles tiering, growth governance'
-  - id: 2aac65aa-0e31-4561-80a7-833e2022ed8b
-    repo: algo-experiments
-    date: 2026-03-23
-    purpose: 'Trading-research platform: extended triple fitness constraint to all fitness-carrying files'
-  - id: e11242a8-59d0-4498-8475-96d5c94967f8
-    repo: algo-experiments
-    date: 2026-03-23
-    purpose: 'Trading-research platform: fitness constraint reflow and rename — renamed frontmatter keys for clarity, reflowed prose to 100-char line length, recalibrated line count ceilings'
-  - id: df032f5d-3d27-4cd3-8218-69f2cb407ad6
-    repo: algo-experiments
-    date: 2026-03-23
-    purpose: 'Trading-research platform: prompts-to-skills migration — removed prompts as artefact category, updated integration flow and validation sections, added state-free session workflow principle'
+    purpose: 'Production SDK ecosystem: adopted the Codex model, value traceability, six-file package, practice-context adjunct, napkin threshold 800→500, 16 specialist reviewers'
   - id: 88ecabdd-12fb-417a-b724-a6d4de569fc7
     repo: oak-open-curriculum-ecosystem
     date: 2026-03-23
-    purpose: 'Production SDK ecosystem: integrated algo-experiments round-trip — provenance extraction, fitness key rename, strict-completeness tenet, learned principles tiering, code-pattern exchange, session priority ordering, 8 evolution rounds absorbed'
+    purpose: 'Production SDK ecosystem: adopted provenance extraction, fitness key rename, strict-completeness tenet, learned principles tiering, code-pattern exchange, session priority ordering'
   - id: f97439a9-dad9-48d3-834c-8c5a2f5aab94
     repo: oak-open-curriculum-ecosystem
     date: 2026-03-23
@@ -263,10 +134,6 @@ practice-bootstrap.md:
       Napkin bootstrap now captures Practice/tooling friction, insights,
       ideas, wishlist items, and implementation-vs-portable-Practice
       signals
-  - id: cb8ca9b8-248c-40f9-a0fb-791923f8a918
-    repo: cloudinary-icon-ingest-poc
-    date: 2026-02-26
-    purpose: 'Short-lived POC: build-time SVG icon ingestion from Cloudinary, 3 reviewers, simplified gates'
   - id: aa23d1c5-2799-4a4c-bf79-667833ea414f
     repo: oak-open-curriculum-ecosystem
     date: 2026-02-27
@@ -275,62 +142,14 @@ practice-bootstrap.md:
     repo: oak-open-curriculum-ecosystem
     date: 2026-02-28
     purpose: 'Ecosystem-agnostic hydration: added ecosystem survey preamble for agents hydrating into non-TypeScript repos'
-  - id: bf3f23b6-a235-4bee-a9e0-ab47b33613c5
-    repo: new-cv
-    date: 2026-03-06
-    purpose: 'Personal website and CV: editorial voice, accessibility, single-developer workflow with learning loop'
-  - id: b8ce8aa9-92de-4852-8ba5-237e4d1e1f70
-    repo: new-cv
-    date: 2026-03-08
-    purpose: 'Personal website and CV: Codex reviewer-sub-agent alignment and Practice Core consolidation'
-  - id: 6ada52a0-790c-4a2e-b160-68e0c5bf7060
-    repo: new-cv
-    date: 2026-03-09
-    purpose: 'Personal website and CV: value-traceability planning and Practice Core structural tightening'
   - id: 6aaf6504-5794-4dec-b3fe-eaa1dec7d949
     repo: oak-open-curriculum-ecosystem
     date: 2026-03-09
-    purpose: 'Production SDK ecosystem: integrated new-cv round-trip — Codex model, value traceability, six-file package, practice-context adjunct, napkin threshold 800→500, 16 specialist reviewers'
-  - id: 003327cb-df96-4255-a6a6-de817bb8f5e1
-    repo: castr
-    date: 2026-03-09
-    purpose: 'IR-based schema transformation library: integrated portable Practice Core into a mature local doctrine via clean-break principles naming, canonical-first restructuring, knowledge-flow installation, and paused-workstream lifecycle'
-  - id: 7d0b0880-b609-4c34-9aba-d0d1b9767aa4
-    repo: pine-scripts
-    date: 2026-03-17
-    purpose: 'Trading strategy research: Pine Script and Python, intraday NVDA strategies with MTF context, quality-gated deployment support'
-  - id: 47ddea2d-9cfa-42e1-a7b7-db6a685e14e3
-    repo: algo-experiments
-    date: 2026-03-19
-    purpose: 'Trading-research platform: process market inputs, validate algorithms in Python, and emit output adapters for hosted trading platforms'
-  - id: 194b1ea3-52c5-4676-b0e2-28e8b1368691
-    repo: algo-experiments
-    date: 2026-03-23
-    purpose: 'Trading-research platform: promoted strict-completeness and exchange-pack learnings into the portable Practice Core'
-  - id: ae745964-cba6-497b-8bbe-c86441ed1388
-    repo: algo-experiments
-    date: 2026-03-23
-    purpose: 'Trading-research platform: innovation write-back — code-pattern exchange mechanism, four learned principles, session priority, plan readiness, reference/research split, outgoing code-pattern and note pack'
-  - id: 1dfba0ee-4c7d-44ff-9750-44ede403568f
-    repo: algo-experiments
-    date: 2026-03-23
-    purpose: 'Trading-research platform: structural reform — provenance extraction to single file, content-only fitness ceilings, Learned Principles tiering, growth governance'
-  - id: 2b687a8f-41e2-4652-9eaa-ab731e6a7e36
-    repo: algo-experiments
-    date: 2026-03-23
-    purpose: 'Trading-research platform: added hooks row to artefact model, extended triple fitness constraint to all fitness-carrying files'
-  - id: 456cba61-3870-446a-88f1-fd38e15ef274
-    repo: algo-experiments
-    date: 2026-03-23
-    purpose: 'Trading-research platform: fitness constraint reflow and rename — renamed frontmatter keys for clarity, reflowed prose to 100-char line length, recalibrated line count ceilings'
-  - id: 3c2fc9a6-f35c-4403-9bd9-12d96dfaa88d
-    repo: algo-experiments
-    date: 2026-03-23
-    purpose: 'Trading-research platform: prompts-to-skills migration — removed prompts as artefact category, updated ecosystem survey and bootstrap checklist, added readme-as-index code pattern to exchange pack'
+    purpose: 'Production SDK ecosystem: adopted the Codex model, value traceability, six-file package, practice-context adjunct, napkin threshold 800→500, 16 specialist reviewers'
   - id: e4c812e0-144c-444e-8515-3f774afd4ad6
     repo: oak-open-curriculum-ecosystem
     date: 2026-03-23
-    purpose: 'Production SDK ecosystem: integrated algo-experiments round-trip — provenance extraction, fitness key rename, strict-completeness tenet, learned principles tiering, code-pattern exchange, session priority ordering, 8 evolution rounds absorbed'
+    purpose: 'Production SDK ecosystem: adopted provenance extraction, fitness key rename, strict-completeness tenet, learned principles tiering, code-pattern exchange, session priority ordering'
   - id: 71c17b10-91f4-4bf3-8bb9-d2fc31f73a84
     repo: oak-open-curriculum-ecosystem
     date: 2026-03-23

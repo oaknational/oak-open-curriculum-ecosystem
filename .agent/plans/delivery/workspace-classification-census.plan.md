@@ -227,8 +227,8 @@ open holding state.
   `.codex-plugin/plugin.json` (the Codex manifest format; the OpenAI portal builds from its own steps and never reads it), held by tests. The owner's card of
   2026-09-20 ("Cure here only what misleads operators") sent this cure to this line as ledger
   item A5 of the 1.185.0 integration. `plugins/oak-open-curriculum-chatgpt` gains its row
-  (oak-leaf, the sibling's licence set); `facts.json` and `matrix.md` are regenerated, which also
-  clears the 20 stale facts entries the check reported on `engraph` at `93c35f285`.
+  (oak-leaf, the licence set of the other plugin rows); `facts.json` and `matrix.md` are regenerated, which also
+  clears the 20 stale facts entries the check reported at `93c35f285`.
 - **2026-09-17 — the manifest arm finds Claude plugin manifests only (found at the 1.185.0
   sync).** Arm (ii-b) admits the parent directory of every tracked
   `.claude-plugin/plugin.json`, and `agent-tools/src/workspace-census/subjects.ts` encodes the

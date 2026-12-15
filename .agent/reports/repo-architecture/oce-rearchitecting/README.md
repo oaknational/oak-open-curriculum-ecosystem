@@ -7,7 +7,7 @@ and research-library access are not prerequisites.
 
 **Authority:** the owner's 10 October commission executes consolidation brief
 revision 0.6 in full and expressly extends its preparation-only label to complete
-desk research, design, review, correction and Engraph documentary incorporation.
+desk research, design, review, correction and documentary incorporation.
 It does not commission application implementation, publication, migration or
 deployment. No Oak repository mutation or PR communication is authorised. No
 team measurement or team study is part of the work. [ADR-233](../../../../docs/architecture/architectural-decisions/233-retained-framework-and-configurable-instances.md)
@@ -62,11 +62,11 @@ records the decision; it neither performs that work nor claims its completion.
    [instance guide](../../../../docs/development/oce-instance-development.md)
    for the intended receiving experience.
 
-Engraph owns these implementation specifications and plans. Source research retains
+This repository owns these implementation specifications and plans. Source research retains
 its own authorship and authority; changing its conclusion requires reopening the
 affected derived contract, not silently rewriting its source. Castr governs its
 own specification/ratification until an explicit integration transfers a named
-responsibility. Oak PR1000 is comparative evidence, not Engraph direction.
+responsibility. Oak PR1000 is comparative evidence.
 Generated output has no independent editing authority. No instructions here
 authorise editing restricted source briefs or publishing their contents.
 
@@ -90,7 +90,7 @@ the claim or operation that uses it; it is not a blanket gate.
 | [Castr replacement](../../../plans/delivery/oce-castr-generator-replacement.plan.md) | Source-approved integration and C-1 construction, then qualified artifacts consumed in OCE and replaced generator authority retired | Profile closure and source approval block integration/construction; actual C-1 readiness blocks consumer replacement. Publication is unnecessary for in-repo verification |
 | [Curriculum integrity slice](../../../plans/delivery/oce-curriculum-integrity-slice.plan.md) | Bounded acquisition→admission→store→API/SDK preservation, correction and failure proof | Curriculum contracts block it. Castr blocks only outputs relying on its new profile; compliant existing generation can serve a narrower slice |
 | [Complete package closure](../../../plans/delivery/oce-package-consumption-closure.plan.md) | Runtime/types/build/assets/tooling install and operate outside checkout; release owner receives eligible set | Configured slice blocks first-profile proof. Generator/data slices are required only if the chosen profile promises them |
-| [Publication](../../../plans/delivery/toolkit-publish-mechanism.plan.md) | Validated release, complete compatible set, provenance, partial-failure convergence and registry read-back | Full eligible closure blocks first publish, not publication design/rehearsal. Actual Engraph namespace/branch/licence/rights must be bound |
+| [Publication](../../../plans/delivery/toolkit-publish-mechanism.plan.md) | Validated release, complete compatible set, provenance, partial-failure convergence and registry read-back | Full eligible closure blocks first publish, not publication design/rehearsal. Actual publishing namespace/branch/licence/rights must be bound |
 | [App handover](../../../plans/delivery/oce-app-handover.plan.md) | Configuration-only instance demonstrably works from published artifacts with receiving authority | Complete published closure and supported profile block it. Operation-specific rights and responsibilities are verified separately |
 | [App cutover](../../../plans/delivery/oce-app-cutover.plan.md) | One authorised instance changes live authority with observed readiness and recovery | Handover plus that instance's deployment/data/auth readiness. If its promise includes search operations, that service's acceptance is also required |
 | [Search delivery design](../../../plans/delivery/oce-search-delivery-design.plan.md) | Complete separate operating contract and bounded implementation handoff | Architecture supplies namespace/corpus/change/recovery seams. Operational work remains separately commissioned; it does not gate unrelated CF or package design |
@@ -181,10 +181,10 @@ blocks the specified action, not the already authorised documentary commission.
 | D06 Castr source approval/model/readiness | Follow current source-owned RATIFY/MEASURE/MOVE/PLOT; decide evolve/rebuild from actual construct outcome evidence | Castr owner; `oce-castr-integration-profile` | Source integration/replacement dependent on that decision |
 | D07 Castr/OCE shared CF versus extractability | Isolated workspace group with explicit dependencies; resolve proposed condition that no Castr workspace may depend on an OCE package outside Castr before any shared CF import | Castr and OCE architecture owners; integration-profile node | Cross-boundary imports/move technique |
 | D08 Castr source/profile/target meaning | Explicit unknown-key, defaults, formats and transport discrimination; reconcile the exploratory pedagogy project's inherited OpenAPI target with actual supported writer edition | Domain/compiler/consumer owners; integration-profile node | Affected generated artifacts |
-| D09 Namespace, release branch, rights and first eligible set | One repository package version initially; bind actual Engraph authority. No inherited Oak publisher credentials or rights assumption | Release owner; `toolkit-publish-mechanism`, supported by package-closure node | Live publish and registry-backed handover |
+| D09 Namespace, release branch, rights and first eligible set | One repository package version initially; bind the actual publishing authority, credentials and rights | Release owner; `toolkit-publish-mechanism`, supported by package-closure node | Live publish and registry-backed handover |
 | D10 Compatibility, freshness, withdrawal and recovery policy | Explicit supported combinations and bounded propagation; separate configuration/code rollback from durable state recovery | Product, source and operating owners; curriculum/configured-slice/package nodes for owned contracts | The corresponding service/publication promise |
 | D11 Search tenancy and operations | Support independent resource namespaces; choose deliberate shared or isolated runtime from data/authority/operating requirements | Search capability owner and receiving operator; `oce-search-delivery-design` | Search operations, not search source custody or unrelated extraction |
-| D12 Host, domain, auth and receiving authority | Choose actual Engraph instance/repository/operator; verify rights and recovery before cutover | Instance owner/operator; `oce-app-handover` and `oce-app-cutover` | External creation/operation, never this document incorporation |
+| D12 Host, domain, auth and receiving authority | Choose the actual instance/repository/operator; verify rights and recovery before cutover | Instance owner/operator; `oce-app-handover` and `oce-app-cutover` | External creation/operation, never this document incorporation |
 | D13 Exploratory pedagogy project actual-context/protected-data qualification | Qualify exact host/lifecycle and purpose/delegation/minimum information separately. Public curriculum path can stop at controlled API/SDK boundary | The exploratory pedagogy project's integration and educational authorities; integrity contract plus a later implementation node owned by that project | Claims beyond controlled boundary and protected-record use |
 | D14 Framework composition/elevation shape | One complete reference profile; retain source authorities and declare new obligations on elevation. No universal workflow engine presumed | Innovation architecture owner; `oce-framework-lifecycle-contracts` and existing architecture-definition node | New shared lifecycle facility, not unrelated basic contracts |
 

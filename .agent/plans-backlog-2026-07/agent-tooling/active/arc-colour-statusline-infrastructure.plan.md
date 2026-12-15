@@ -1,18 +1,18 @@
 ---
-name: "ARC-colour statusline infrastructure — bring the feather badges + usage relocation into oak"
-overview: "Adopt castr's ARC channel-grammar-derived truecolor feather badges into oak agent-tools, with the usage gauges on the model row (owner direction 2026-07-20), as one coherent estate whose grammar obligations bind from adoption forward (the owning system is replaced completely) — no compatibility layers, no legacy surfaces."
+name: "ARC-colour statusline infrastructure — the feather badges + usage relocation in oak"
+overview: "Build ARC channel-grammar-derived truecolor feather badges into oak agent-tools, with the usage gauges on the model row (owner direction 2026-07-20), as one coherent estate whose grammar obligations bind from adoption forward (the owning system is replaced completely) — no compatibility layers, no legacy surfaces."
 lineage:
   serves_thread: agentic-engineering-enhancements
   serves_stream: agent-experience-substrate
   strategic_choice: "agent-experience is first-class (PDR-111): the statusline is the agent's always-on glance surface; multi-channel identity-coloured liveness is a substrate capability, not decoration."
-  derives_from: "Owner direction 2026-07-20: bring the feather icon enhancements and the moved usage-quota data from the Resonance→castr statusline lane into oak; the ARC feather system is a serious statusline-infrastructure upgrade. No backwards compatibility (principles.md §Core Rules). Upstream provenance: castr is a private sibling repo of the owner's (no public URL exists; the durable citation is the repo name + this owner direction; source paths cited per-item in the plan body are castr-repo-relative)."
+  derives_from: "Owner direction 2026-07-20: the feather icon enhancements and the usage-quota placement in oak's statusline; the ARC feather system is a serious statusline-infrastructure upgrade. No backwards compatibility (principles.md §Core Rules)."
 todos:
   - id: ws-a-cycle-1
     content: "WS-A (usage relocation) cycle 1: test asserts ctx: + s/w gauges render on the repo-title (location) row, not the identity/model rows; add locationRowsWithUsage() to oak statusline-render.ts and re-point the two row-assembly sites. Allowed surface: agent-tools/src/claude/statusline-render.ts + agent-tools/tests/claude/statusline-render.unit.test.ts (the TDD pair travels together). One commit, tree green. Proof: pnpm --filter @oaknational/agent-tools test -- tests/claude/statusline-render.unit.test.ts"
     status: completed # PR #427 MERGED 2026-07-20 (merge SHA: fa0ceb4f4)
     # depends_on: []  # fully independent of Deliverable B (no ARC dependency)
   - id: ws-a-cycle-2
-    content: "WS-A cycle 2 (owner direction 2026-07-20, supersedes cycle 1's donor-parity placement): the ctx: + s/w usage gauges move to the MODEL row, joined after the model name; the repo-title/location row returns to plain. TDD pair agent-tools/src/claude/statusline-render.ts + agent-tools/tests/claude/statusline-render.unit.test.ts; delete locationRowsWithUsage() if it loses its last consumer. Ships as its own small PR off post-amendment main (fully independent of Deliverable B). One commit, tree green. Proof: pnpm --filter @oaknational/agent-tools test -- tests/claude/statusline-render.unit.test.ts"
+    content: "WS-A cycle 2 (owner direction 2026-07-20, supersedes cycle 1's placement): the ctx: + s/w usage gauges move to the MODEL row, joined after the model name; the repo-title/location row returns to plain. TDD pair agent-tools/src/claude/statusline-render.ts + agent-tools/tests/claude/statusline-render.unit.test.ts; delete locationRowsWithUsage() if it loses its last consumer. Ships as its own small PR off post-amendment main (fully independent of Deliverable B). One commit, tree green. Proof: pnpm --filter @oaknational/agent-tools test -- tests/claude/statusline-render.unit.test.ts"
     status: pending
     # depends_on: []  # fully independent of Deliverable B (no ARC dependency)
   - id: ws-b1-adr
@@ -20,7 +20,7 @@ todos:
     status: completed # PR #428 MERGED 2026-07-20 (merge SHA: 3e2041e27); Decision items 3-4 amended to the adoption-forward ruling in this plan's amendment PR
     # depends_on: []
   - id: ws-b2-c1-parse-strictness
-    content: "WS-B2 cycle 1: src/arc/arc-channel-grammar.ts created with parseArcChannel + evaluateArcChannelStrictness (zod schema authority for channel shape). HAND-MERGE: KEEP the donor's adoption-date semantics in evaluateArcChannelStrictness — grammar obligations bind from adoption forward (owner ruling 2026-07-20; principles.md §No-legacy-surfaces second arm: the owning system is replaced completely, channel history stays append-only); oak's ARC_SCHEMA_ADOPTION_DATE binds by INVARIANT, not by pinned mechanics: strict obligations attach only to channels resolving on-or-after the constant, and at every proof moment the constant is exactly the first calendar day after the estate's public availability (its merge to main — earlier is misclassification, later grandfathers gap channels); the provisional value, truing moment, and guard mechanics that enforce this are designed and TDD-proven at the ws-b10 landing. The donor tests covering the adoption-date branch port with it. Corpus MEMBERSHIP invariant: every markdown file under the rapid-comms root outside the closed non-channel infrastructure set (README.md, the dotfile .starless-notice-body.md) is a member the gatherer renders and the validator sees; the two verified undated legacy channels (wolf-rides-vigil-and-cricket-lifts-echo.md, wildfire-herds-sulphur-and-kiln-tracks-basalt.md) stay members and must not red the gate, AND a post-adoption channel cannot evade the strict tier by omitting a date prefix. The DISTINGUISHING INPUT (verified against the pinned donor, which emits undated-filename unconditionally) is GENERAL, never a filename exception list (ADR-214 item 3: adoption scoping is the grammar's own semantics, not an exemption mechanism): a channel's RESOLUTION DATE is its filename date prefix when present, else an injected recorded-creation date (the validator supplies it from git first-commit; tests inject it; the pure grammar never does IO) — and the undated-filename violation, like every grammar obligation, fires only for channels resolving on-or-after adoption. The two legacy undated channels resolve pre-adoption by their git history; any new post-adoption undated channel still fails. The donor test asserting unconditional undated-filename is AMENDED to the adoption-scoped behaviour, plus a test asserting the pre-adoption resolution of injected legacy creation dates — both land before ws-b7 wires the blocking gate. Tests at src/arc/arc-channel-grammar.unit.test.ts (co-located per testing-strategy §Development Workflow). Red→Green→Refactor, one landing. Observable proof: the co-located grammar unit suite describes parse+strictness behaviour, including both undated cases, and passes (command shape fixed at this cycle's landing)."
+    content: "WS-B2 cycle 1: src/arc/arc-channel-grammar.ts created with parseArcChannel + evaluateArcChannelStrictness (zod schema authority for channel shape). evaluateArcChannelStrictness carries adoption-date semantics — grammar obligations bind from adoption forward (owner ruling 2026-07-20; principles.md §No-legacy-surfaces second arm: the owning system is replaced completely, channel history stays append-only); oak's ARC_SCHEMA_ADOPTION_DATE binds by INVARIANT, not by pinned mechanics: strict obligations attach only to channels resolving on-or-after the constant, and at every proof moment the constant is exactly the first calendar day after the estate's public availability (its merge to main — earlier is misclassification, later grandfathers gap channels); the provisional value, truing moment, and guard mechanics that enforce this are designed and TDD-proven at the ws-b10 landing. Tests cover the adoption-date branch. Corpus MEMBERSHIP invariant: every markdown file under the rapid-comms root outside the closed non-channel infrastructure set (README.md, the dotfile .starless-notice-body.md) is a member the gatherer renders and the validator sees; the two verified undated legacy channels (wolf-rides-vigil-and-cricket-lifts-echo.md, wildfire-herds-sulphur-and-kiln-tracks-basalt.md) stay members and must not red the gate, AND a post-adoption channel cannot evade the strict tier by omitting a date prefix. The DISTINGUISHING INPUT is GENERAL, never a filename exception list (ADR-214 item 3: adoption scoping is the grammar's own semantics, not an exemption mechanism): a channel's RESOLUTION DATE is its filename date prefix when present, else an injected recorded-creation date (the validator supplies it from git first-commit; tests inject it; the pure grammar never does IO) — and the undated-filename violation, like every grammar obligation, fires only for channels resolving on-or-after adoption. The two legacy undated channels resolve pre-adoption by their git history; any new post-adoption undated channel still fails. A test asserts the adoption-scoped undated-filename behaviour, plus a test asserting the pre-adoption resolution of injected legacy creation dates — both land before ws-b7 wires the blocking gate. Tests at src/arc/arc-channel-grammar.unit.test.ts (co-located per testing-strategy §Development Workflow). Red→Green→Refactor, one landing. Observable proof: the co-located grammar unit suite describes parse+strictness behaviour, including both undated cases, and passes (command shape fixed at this cycle's landing)."
     status: pending
     depends_on: [ws-b1-adr]
   - id: ws-b2-c2-colour-roster
@@ -48,11 +48,11 @@ todos:
     status: pending
     depends_on: [ws-b4-c1-arcchannels-shape]
   - id: ws-b4-c3-observing-directed
-    content: "WS-B4 cycle 3: bring observing-directed teamShape + the director honesty-gate (part of the coherent session-shape). The gate reads a role field from claim records — verify oak's claim shape carries it and hand-merge, never assume field-name parity with castr. Tests assert: a non-member beside a fresh director-role claim resolves observing-directed; a stale or role-less director degrades to observing. Observable proof: the session-shape unit suite asserts both observing-directed resolutions (fresh director-role claim; stale/role-less degradation) and passes."
+    content: "WS-B4 cycle 3: add observing-directed teamShape + the director honesty-gate (part of the coherent session-shape). The gate reads a role field from claim records — verify oak's claim shape carries it first-hand. Tests assert: a non-member beside a fresh director-role claim resolves observing-directed; a stale or role-less director degrades to observing. Observable proof: the session-shape unit suite asserts both observing-directed resolutions (fresh director-role claim; stale/role-less degradation) and passes."
     status: pending
     depends_on: [ws-b4-c1-arcchannels-shape]
   - id: ws-b5-c1-feather-badges
-    content: "WS-B5 cycle 1: featherBadge() per-channel rendering in statusline-indicators.ts (colour ink on U+258C membership bar, U+21C5 cross-host marker, U+25CF invalid dot, overflow badge) REPLACING the single ARC_WING. HAND-MERGE: keep oak's 3-arg formatIdentity(identity, identityPrefix, ownRole). Tests assert the emoji-never-inside-SGR invariant with explicit ANSI-boundary assertions (no emoji code point between an SGR open and its RESET). RELOCATE the touched legacy tests/claude/statusline-render-session-shape.test.ts (arcActive fixtures) to co-located src/claude/statusline-render-session-shape.unit.test.ts in the SAME landing; pure render assertions stay unit-scale. Observable proof: the relocated co-located indicator and render-session-shape unit suites describe the per-channel badges, ANSI boundaries, and preserved identity prefix, and pass."
+    content: "WS-B5 cycle 1: featherBadge() per-channel rendering in statusline-indicators.ts (colour ink on U+258C membership bar, U+21C5 cross-host marker, U+25CF invalid dot, overflow badge) REPLACING the single ARC_WING. Keep oak's 3-arg formatIdentity(identity, identityPrefix, ownRole). Tests assert the emoji-never-inside-SGR invariant with explicit ANSI-boundary assertions (no emoji code point between an SGR open and its RESET). RELOCATE the touched legacy tests/claude/statusline-render-session-shape.test.ts (arcActive fixtures) to co-located src/claude/statusline-render-session-shape.unit.test.ts in the SAME landing; pure render assertions stay unit-scale. Observable proof: the relocated co-located indicator and render-session-shape unit suites describe the per-channel badges, ANSI boundaries, and preserved identity prefix, and pass."
     status: pending
     depends_on: [ws-b3-c1-palette, ws-b3-c2-truecolor-ansi, ws-b4-c2-gatherer, ws-b4-c3-observing-directed]
   - id: ws-b5-c2-composed-integration
@@ -60,15 +60,15 @@ todos:
     status: pending
     depends_on: [ws-b5-c1-feather-badges]
   - id: ws-b6-c1-writer
-    content: "WS-B6 cycle 1: src/arc/arc-next-colour.ts — the pure colour-assignment functions (deriveWornColours + nextFreeColourIndex, per the pinned donor) (+ unit test). Observable proof: the co-located unit suite describes deriveWornColours + nextFreeColourIndex and passes."
+    content: "WS-B6 cycle 1: src/arc/arc-next-colour.ts — the pure colour-assignment functions (deriveWornColours + nextFreeColourIndex) (+ unit test). Observable proof: the co-located unit suite describes deriveWornColours + nextFreeColourIndex and passes."
     status: pending
     depends_on: [ws-b2-c2-colour-roster]
   - id: ws-b6-c2-cli-wiring
-    content: "WS-B6 cycle 2: src/arc/arc-next-colour-cli.ts — an assignment REPORTER matching the pinned donor's true shape (no mutation: prints today's channels with worn colours and the next free palette index; the channel OPENER records the line) + agent-tools package.json script via `pnpm exec tsx` on source (dominant validator/CLI precedent, no dist chmod) + 'src/arc/arc-next-colour-cli.ts' added to root knip.config.ts workspaces['agent-tools'].entry. Observable proof: pnpm knip green (entry wired) AND the reporter, run at this cycle's landing, prints the expected next free palette index for a prepared corpus state (the donor CLI scans a fixed live directory with no corpus input — how the state is prepared is fixed at the landing)."
+    content: "WS-B6 cycle 2: src/arc/arc-next-colour-cli.ts — an assignment REPORTER (no mutation: prints today's channels with worn colours and the next free palette index; the channel OPENER records the line) + agent-tools package.json script via `pnpm exec tsx` on source (dominant validator/CLI precedent, no dist chmod) + 'src/arc/arc-next-colour-cli.ts' added to root knip.config.ts workspaces['agent-tools'].entry. Observable proof: pnpm knip green (entry wired) AND the reporter, run at this cycle's landing, prints the expected next free palette index for a prepared corpus state (the donor CLI scans a fixed live directory with no corpus input — how the state is prepared is fixed at the landing)."
     status: pending
     depends_on: [ws-b6-c1-writer]
   - id: ws-b7-c1-validator-core
-    content: "WS-B7 cycle 1: src/validators/arc-channels/validate-arc-channels.ts core targeting the canonical rapid-comms surface. HAND-MERGE: every git invocation (ls-files, show) goes through resolveTrustedGit() (agent-tools/src/core/trusted-git.ts), never bare `git` — the donor executes git by name and must not be copied verbatim. Fixture channels are injected in-memory values (strings/objects), never disk reads, keeping the integration classification true. Tests assert all three verdicts: malformed fixture fails loud, conformant fixture passes, ABSENT canonical surface fails loud (never a silent skip). Observable proof: the co-located validator integration suite asserts all three verdicts (malformed fails loud, conformant passes, absent surface fails loud) and passes."
+    content: "WS-B7 cycle 1: src/validators/arc-channels/validate-arc-channels.ts core targeting the canonical rapid-comms surface. Every git invocation (ls-files, show) goes through resolveTrustedGit() (agent-tools/src/core/trusted-git.ts), never bare `git`. Fixture channels are injected in-memory values (strings/objects), never disk reads, keeping the integration classification true. Tests assert all three verdicts: malformed fixture fails loud, conformant fixture passes, ABSENT canonical surface fails loud (never a silent skip). Observable proof: the co-located validator integration suite asserts all three verdicts (malformed fails loud, conformant passes, absent surface fails loud) and passes."
     status: pending
     depends_on: [ws-b2-c2-colour-roster]
   - id: ws-b7-c2-validator-wiring
@@ -76,7 +76,7 @@ todos:
     status: pending
     depends_on: [ws-b7-c1-validator-core]
   - id: ws-b9-convention-doc
-    content: "WS-B9: EXTEND the existing canonical .agent/reference/arc-rapid-communication.md (tracked on main, live doctrine — never a fresh file or duplicate home) with the channel-open colour-index convention (binding from the grammar's adoption date forward; history stays append-only, never retro-edited), and wire the channel-open ceremony (comms/start-right surfaces) to invoke the ws-b6 assignment reporter (the opener records the reported index — donor-parity, no mutation). In the same touch, REPAIR the sections the code changes falsify: §Conventions item 1's resolveArcActive filename-substring wing-detection paragraphs (this plan IS the tracked structural cure) and the §Known limitations reconciliation with the strict tier + Channel-colour: line. Acceptance requires BOTH named ceremony surfaces wired (the comms channel-open path AND the start-right ArcAngel-open step both invoke the ws-b6 assignment reporter) — either one unchanged fails the criterion. Proof: rg -n 'arc-next-colour' on both ceremony surfaces + pnpm markdownlint-check:root"
+    content: "WS-B9: EXTEND the existing canonical .agent/reference/arc-rapid-communication.md (tracked on main, live doctrine — never a fresh file or duplicate home) with the channel-open colour-index convention (binding from the grammar's adoption date forward; history stays append-only, never retro-edited), and wire the channel-open ceremony (comms/start-right surfaces) to invoke the ws-b6 assignment reporter (the opener records the reported index — no mutation). In the same touch, REPAIR the sections the code changes falsify: §Conventions item 1's resolveArcActive filename-substring wing-detection paragraphs (this plan IS the tracked structural cure) and the §Known limitations reconciliation with the strict tier + Channel-colour: line. Acceptance requires BOTH named ceremony surfaces wired (the comms channel-open path AND the start-right ArcAngel-open step both invoke the ws-b6 assignment reporter) — either one unchanged fails the criterion. Proof: rg -n 'arc-next-colour' on both ceremony surfaces + pnpm markdownlint-check:root"
     status: pending
     depends_on: [ws-b6-c2-cli-wiring, ws-b7-c2-validator-wiring]
   - id: ws-b10-integrate-review
@@ -92,7 +92,7 @@ isProject: false
 > into the anchored estate at
 > `.agent/plans/delivery/arc-colour-statusline.plan.md` (current schema, dated
 > staleness true-up, owner re-ask 2026-08-03 recorded). The decisions,
-> readiness-review record, expanded acceptance mechanics, and castr source map
+> readiness-review record and expanded acceptance mechanics
 > below remain the preserved authoritative detail this file has always
 > carried; execution state now advances at the anchored node.
 
@@ -103,9 +103,8 @@ participates in, an **identity-coloured feather badge** (truecolor, drawn from t
 channel's recorded colour index), with cross-host and invalid/overflow states — and
 the context + rate-limit usage gauges sit on the **model row** (owner direction
 2026-07-20, superseding the repo-title placement cycle 1 shipped). This is the
-"serious statusline-infrastructure upgrade" of owner direction 2026-07-20: the
-multi-channel coloured liveness that castr brought from Resonance, made native to
-oak.
+"serious statusline-infrastructure upgrade" of owner direction 2026-07-20:
+multi-channel coloured liveness, native to oak.
 
 ## Mechanism
 
@@ -115,7 +114,7 @@ headers; the statusline's per-tick gatherer reads them (bounded) and the rendere
 maps each to a truecolor badge. That is why the feature is inseparable from the
 channel **grammar** (`src/arc/arc-channel-grammar.ts`) and its **validator** — the
 grammar defines what a colour/roster *is*, and the validator keeps the corpus honest
-so the colours mean something. Bring the whole estate or the colours are inert.
+so the colours mean something. Build the whole estate or the colours are inert.
 
 ## Means
 
@@ -123,8 +122,8 @@ Two deliverables. **A** is independent and ships first; **B** is one coherent es
 sequenced as self-correcting deliverables (PDR-093).
 
 - **Deliverable A — usage relocation (`ws-a-cycle-1` + `ws-a-cycle-2`).** Oak already has the `s`/`w`
-  rate-limit gauges and the `ctx` context gauge (`statusline-usage.ts` is
-  byte-identical to castr; `formatRateLimits` already emits `rateLimitGauge('s',…)`).
+  rate-limit gauges and the `ctx` context gauge (in `statusline-usage.ts`;
+  `formatRateLimits` already emits `rateLimitGauge('s',…)`).
   The only missing piece is **placement**: `ctx:` + `s`/`w` render on the MODEL row,
   joined after the model name, with the location rows plain (owner direction
   2026-07-20; oak keeps its logo-by-style layout and `oak-logo.ts`). Zero new
@@ -161,7 +160,7 @@ first surfaced, because `principles.md` forbids them:
   only with the validator consuming them (ws-b10 gate).
 - **No parallel versions / compatibility merge.** *"When renaming, rename
   EVERYWHERE — one concept = one name."* Divergent files converge to **one** canonical
-  design (oak's `identityPrefix` + castr's feathers), never two shapes bridged.
+  design (oak's `identityPrefix` + the feathers), never two shapes bridged.
 - **Single-home the shared constants.** `ARC_PALETTE_SIZE` and
   `ARC_ACTIVE_WINDOW_SECONDS` live only in the grammar; oak's local hard-coded
   `ARC_ACTIVE_WINDOW_SECONDS=1800` is **deleted** and imported (consolidate-at-second-consumer).
@@ -171,8 +170,8 @@ first surfaced, because `principles.md` forbids them:
 - **Blocking:** `ws-b1` ADR precedes code (records the canonical-surface +
   adoption-forward decision the rest depends on). `ws-b2` grammar blocks
   `ws-b3/b4/b6/b7`.
-- **Beneficial:** `statusline-registry-read.ts` (castr's extracted solo-floor registry
-  reader) — minimum shippable without it: keep oak's inline registry reader; the feather
+- **Beneficial:** an extracted solo-floor registry reader (`statusline-registry-read.ts`)
+  — minimum shippable without it: keep oak's inline registry reader; the feather
   path does not require the extraction.
 - **Satisfied:** `zod ^4.4.3` is already in `agent-tools/package.json` (the grammar's
   only external dependency). No new install.
@@ -183,13 +182,12 @@ first surfaced, because `principles.md` forbids them:
 - No retro-editing of channel history, no exclusion list, and no fallback reader for
   pre-adoption shapes (adoption-forward obligations are the grammar's own semantics,
   not an exemption mechanism).
-- No `subagent-statusline*` or `engraph-logo` bring — castr-adjacent, not part of the
-  two named features; oak keeps `oak-logo.ts`.
-- No adoption of castr's pre-resolved-`logoRows` render architecture (castr itself flags
-  it as oak's separate WS4.1 target); the usage relocation applies to oak's existing
-  `statusline-render.ts`.
-- No de-branding debt left behind: every brought file uses oak naming (no
-  engraph/Fable/Engraph residue).
+- Subagent statuslines and logo changes are outside the two named features; oak keeps
+  `oak-logo.ts`.
+- The render architecture stays oak's: the usage relocation applies to oak's existing
+  `statusline-render.ts` (a pre-resolved-`logoRows` architecture is oak's separate WS4.1
+  target).
+- Every new file uses oak naming.
 
 ## Sequencing is self-correcting (PDR-093)
 
@@ -262,7 +260,7 @@ same commands as their landing gates.
   actual merge calendar date + 1 day) is the §Lifecycle-triggers Phase-8 harvest
   obligation, not a B10 criterion (command shapes fixed at the landing).
 
-## oak gate/boundary constraints the port must satisfy (from the seam map, verified first-hand)
+## oak gate/boundary constraints the build must satisfy (from the seam map, verified first-hand)
 
 - Root `pnpm check` runs `knip` and `depcruise` as **blocking** top-level gates. The knip
   config is the ROOT `knip.config.ts`, `workspaces['agent-tools']`: its `entry` includes
@@ -279,7 +277,7 @@ same commands as their landing gates.
 - `source-is-typescript-esm-only`: intra-package imports use explicit `.js` specifiers on `.ts`
   sources (`../arc/arc-channel-grammar.js`).
 - `reference-direction` validator (PDR-105, blocking, debt burned to zero): the convention doc
-  goes under `.agent/reference/` (a **non-policed** root, mirroring castr) and must not cite a
+  goes under `.agent/reference/` (a **non-policed** root) and must not cite a
   more-ephemeral surface.
 - agent-tools CLI invocation: the dominant precedent for validators and workspace CLIs is a
   `package.json` script running `pnpm exec tsx` on source — no dist chmod involved. The new
@@ -289,19 +287,19 @@ same commands as their landing gates.
 ## Risks and mitigations
 
 - **Unbounded-host-load posture change** — the colour path converts the per-tick gatherer from
-  2 cheap reads to up to 8 reads of ≤256KB on a constantly-ticking surface. Mitigation: bring the
-  caps (`ARC_CONTENT_READ_CAP`/`BYTE_CAP`) and membership-first ranking **verbatim**; the
+  2 cheap reads to up to 8 reads of ≤256KB on a constantly-ticking surface. Mitigation: the
+  caps (`ARC_CONTENT_READ_CAP`/`BYTE_CAP`) and membership-first ranking; the
   `no-unbounded-host-load` rule means they are load-bearing, not loosenable.
-- **identityPrefix regression** — naive wholesale copy of castr's `indicators.ts`/`segments.ts`
-  drops oak's 3-arg prefix-rendering `formatIdentity` (the PDR-125 clause-5 cross-estate join key display).
-  Mitigation: hand-merge (`ws-b4`/`ws-b5` acceptance explicitly re-asserts the prefix).
+- **identityPrefix regression** — a rewrite of `indicators.ts`/`segments.ts` could drop oak's
+  3-arg prefix-rendering `formatIdentity`. Mitigation: `ws-b4`/`ws-b5` acceptance explicitly
+  re-asserts the prefix.
 - **Live pre-adoption channels at the adoption landing** — a channel opened before the
   `ws-b2` adoption date that is still inside the 30-minute active window when `ws-b5`
   lands renders `ws-b5`'s distinct invalid-state indicator until it ages out (never a
   colourless fallback — the indicator is its own defined rendering). Mitigation: this
   is the designed behaviour, not a defect (the invalid state IS the honest signal);
   the landing needs no corpus coordination because history is never edited.
-- **teamShape scope creep** — castr's session-shape also adds `observing-directed` + a director
+- **teamShape scope creep** — the session-shape also adds `observing-directed` + a director
   honesty-gate. Decision: **in scope** (part of the coherent session-shape design; excluding it
   would fork the shape — a hedge). Re-asserted in `ws-b4`.
 
@@ -317,7 +315,7 @@ same commands as their landing gates.
 
 ## Plan-body first-principles check
 
-- **Shape clause:** the "bring the whole estate or nothing" shape is forced by principles (no dead
+- **Shape clause:** the "build the whole estate or nothing" shape is forced by principles (no dead
   code, no hedge), not chosen for convenience — recorded in §Why-no-backwards-compatibility.
 - **Landing-path clause:** each WS lands as TDD cycle commits; the validator's blocking
   gate wiring (`ws-b7-c2`) lands only with the real validator green over the real corpus
@@ -359,13 +357,3 @@ proceed on merge.
 
 On completion, run `oak-consolidate-docs`: graduate the ARC-colour grammar decision into the ADR,
 conserve the adoption-forward migration shape, and update the agentic-engineering thread record.
-
-## Source maps (authoritative context, do not re-derive)
-
-The castr→oak port surface, oak state, and seam/risk analysis were mapped first-hand
-2026-07-20 (workflow `wf_0a56f8f8-ed5`). The port source is PINNED to
-[`EngraphCode/castr`](https://github.com/EngraphCode/castr) **`origin/main` @ `SHA: 63a7e675`**
-([castr PR #22](https://github.com/EngraphCode/castr/pull/22) + [castr PR #29](https://github.com/EngraphCode/castr/pull/29), merged 2026-07-20); any local castr working
-tree is NOT authoritative (observed sitting on a stale docs branch with divergent copies).
-The feather source files are under `castr/agent-tools/src/{claude,arc,validators/arc-channels}`.
-Oak destination is `agent-tools/src/claude/statusline-*.ts` (no `src/arc/` today).

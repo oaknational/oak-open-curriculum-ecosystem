@@ -43,7 +43,7 @@ source report and permanent specifications.
 | Heap sorted-multiset oracle obscured repeated object occurrences | Independent occurrence/history oracle preserves multiplicity and permits any least equivalent occurrence without adding FIFO semantics |
 | Sample tests, grep or file-presence checks treated as complete assurance | Distinct proof/production correspondence, automatic no-I/O/boundary closure and consumed-form evidence remain mandatory |
 | Castr exploration predates current destination | Current v0.4.1 draft and source-owned course control; C-1 replacement excludes MCP generation and retains openapi-fetch |
-| Publication plan assumes absent OIDC and inherited branch/rights | Corrected current OIDC scope, Engraph default branch and explicit registry authority; registry proof classified owner-held |
+| Publication plan assumes absent OIDC and inherited branch/rights | Corrected current OIDC scope, default branch and explicit registry authority; registry proof classified owner-held |
 | Architecture initially reversed dependency wording | Corrected I08 to forbid general→domain back edges while allowing domain reliance on general mechanisms |
 | One execution authority could be read as banning blue/green | Clarified explicit routing/state authority and assessed coexistence |
 
@@ -64,7 +64,7 @@ was a narrow recheck of each material correction, not repeated open-ended review
 | Skills/guidance promotion and version custody were only mentioned | Framework lifecycle node now binds canonical Practice, technology bindings, policy packs and instance content, plus promotion evidence, provenance and retirement |
 | Castr readiness was assumed before its construction had a home | Replacement node now owns source-approved integration, model/finite C-1 construction and qualification before consumer replacement; source-owned decisions remain source-owned |
 | Castr no-outside-dependency wording reversed the boundary | Explicitly no Castr workspace depends on an OCE package outside Castr under the proposed source boundary; ordinary external libraries are a separate question |
-| Broken guide link and stale active publication assumptions | Guide route corrected; publication body now uses actual authorised Engraph scope/rights/eligible set and current handover node, preserving original historical stamp |
+| Broken guide link and stale active publication assumptions | Guide route corrected; publication body now uses actual authorised scope/rights/eligible set and current handover node, preserving original historical stamp |
 | Wider B01–B16 duties and current educational direction were implicit | Added substantive build-area crosswalk, permanent four-record specification and native domain/RDF receivers. Adopted mastery/Bayesian direction is preserved without extending public MCP into learner-data collection |
 | Runtime cutover could omit repository retirement | Cutover now covers old reference/config custody, workspace/root/CI/deploy/navigation reconciliation and affected-consumer export retirement |
 
@@ -88,7 +88,7 @@ application, generator, tool or CI configuration.
 
 - **Target and intended reliance:** this dated architecture/plan set, reviewed as
   a bounded basis for future contract binding and implementation pickup, not for
-  immediate publication or live operation. Native methods are pinned to Engraph
+  immediate publication or live operation. Native methods are pinned to
   `efe69ff66182832dabe7f667ea0fa0ea021bc2ba`; no skill changes were made.
 - **Frames:** full innovation framework; complete CF construction; integrity and
   domain authority; independent configured instance; publication/operation and

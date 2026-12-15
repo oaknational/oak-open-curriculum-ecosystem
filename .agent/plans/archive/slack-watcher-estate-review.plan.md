@@ -19,10 +19,7 @@ last_updated: 2026-08-24
 
 Commissioned by the owner 2026-08-24 ("a review of the skills, guidance
 and mechanisms behind the The Watcher of Slack and agents communicating
-with or via The Watcher"), for a fresh session, in parallel with the
-proof-programme loop review running in castr. Independent scopes: a
-finding that belongs to the other estate routes there as a pointer,
-never absorbed.
+with or via The Watcher"), for a fresh session.
 
 ## Goal
 
@@ -33,7 +30,7 @@ without drift, double-delivery, or silent loss.
 
 ## Mechanism
 
-The Watcher is an unattended organ, like the castr loop — so the review
+The Watcher is an unattended organ, so the review
 tests reflexes, not paperwork: liveness (what proves the Watcher is
 alive; silence-is-never-liveness), lifecycle (start, heartbeat, hand-off,
 death), routing coherence (when a message goes s2s, to a channel file,
@@ -64,13 +61,7 @@ class of unattended organs.
    (`.agent/skills/slack-watcher/SKILL-CANONICAL.md`,
    `.agent/skills/talk-to-slack-watcher/SKILL-CANONICAL.md`) and
    wrappers (`.claude/skills/oak-slack-watcher/`,
-   `.claude/skills/oak-talk-to-slack-watcher/`), plus castr's twins at
-   <https://github.com/EngraphCode/castr/blob/main/.agent/skills/slack-watcher/SKILL-CANONICAL.md>
-   and
-   <https://github.com/EngraphCode/castr/blob/main/.agent/skills/talk-to-slack-watcher/SKILL-CANONICAL.md>
-   (wrappers under
-   <https://github.com/EngraphCode/castr/tree/main/.claude/skills>) —
-   the
+   `.claude/skills/oak-talk-to-slack-watcher/`), the
    `comms-all-channels-watcher` and `liveness-heartbeat-cron` and
    `silence-is-never-liveness` rules (all their projections),
    `oak-comms-channels`,
@@ -122,7 +113,7 @@ class of unattended organs.
 ## Out of scope
 
 Executing any proposal; amending the Watcher skills or rules in this
-lane; the castr loop review's territory (route pointers); building new
+lane; building new
 Watcher features. Bot review findings against this review's own PR
 follow the bounds-not-cures disposition where the reference surface is
 unbounded.
@@ -142,6 +133,5 @@ The owner adopted all six proposals the same day ("agreed to all",
 in-session); P1–P5 were executed under that word (the out-of-scope
 guard held until adoption discharged it), and P6 — the owner's
 account-side deletion — was completed by the owner during the same
-arc (2026-08-24). Cross-estate pointers L1-F2/F4 were delivered as
-castr PR #53 (merged 2026-08-25, `e62891ee`). Nothing remains open;
+arc (2026-08-24). Nothing remains open;
 archived complete.

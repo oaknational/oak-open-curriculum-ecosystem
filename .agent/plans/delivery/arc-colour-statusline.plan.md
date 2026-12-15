@@ -2,7 +2,7 @@
 id: arc-colour-statusline
 node_type: delivery
 name: "ARC-colour statusline — per-channel identity-coloured feather badges"
-overview: "Replace the statusline's single binary ArcAngel wing with per-channel truecolor feather badges derived from parsed channel content (colour index, roster, cross-host and invalid states), plus the usage-gauge model-row placement — the castr-pinned estate brought into oak as one coherent delivery: grammar, palette, session shape, renderer, colour-assignment reporter, corpus validator, and channel-open convention."
+overview: "Replace the statusline's single binary ArcAngel wing with per-channel truecolor feather badges derived from parsed channel content (colour index, roster, cross-host and invalid states), plus the usage-gauge model-row placement — one coherent delivery: grammar, palette, session shape, renderer, colour-assignment reporter, corpus validator, and channel-open convention."
 status: ratified
 ratified_by: 'Jim Cresswell'
 ratified_date: 2026-08-03
@@ -44,8 +44,8 @@ policy's S4036 section), as ws-b7-c1 below states.
 
 ## Direction (owner words)
 
-- 2026-07-20: bring the feather icon enhancements and the moved usage-quota
-  data from the castr statusline lane into oak; "the ARC feather system is a
+- 2026-07-20: the feather icon enhancements and the usage-quota placement in
+  oak's statusline; "the ARC feather system is a
   serious statusline-infrastructure upgrade." No backwards compatibility.
   Grammar obligations bind from adoption forward ("we don't fix the old
   channel docs, we just update the system").
@@ -70,8 +70,8 @@ indicators, render, ANSI, new palette); the new `agent-tools/src/arc/` estate
 the channel-open colour convention in the canonical ARC reference doc plus
 the ceremony wiring; ADR-214 finalisation.
 
-**Out of scope (recorded)**: castr's `subagent-statusline*` / logo
-architecture (oak keeps `oak-logo.ts`); any retro-editing of channel history,
+**Out of scope (recorded)**: subagent statuslines and logo architecture
+(oak keeps `oak-logo.ts`); any retro-editing of channel history,
 exclusion lists, or pre-adoption fallback readers (adoption-forward is the
 grammar's own semantics); colour-less feather fallbacks (excluded hedge);
 the solo-floor registry-reader extraction (beneficial, not required).
@@ -87,10 +87,7 @@ the solo-floor registry-reader extraction (beneficial, not required).
   corpus (value-proxy, never self-authored).
 - Vendor literals verified: the only external dependency is `zod ^4.4.3`,
   already present in `agent-tools/package.json` (re-verified first-hand
-  2026-08-03). The port source is PINNED to `EngraphCode/castr` `origin/main`
-  @ `63a7e675` (castr PRs #22 + #29, merged 2026-07-20; a private repo — the
-  executing seat re-verifies pin reachability at story open, and any local
-  castr working tree is NOT authoritative).
+  2026-08-03).
 - Record-consumer clause: the grammar is consumed by palette/session-shape/
   renderer/reporter/validator; the validator is gate-wired; the convention
   doc is invoked by two ceremony surfaces. No write-only artefacts.
@@ -207,7 +204,7 @@ Deliverable A shares no surface with B and is parallel-safe.
   (verified 2026-07-20: no legacy test exists to relocate). Depends: b4-c1.
 - **ws-b4-c3-observing-directed** — `observing-directed` teamShape + director
   honesty-gate; the gate reads a role field from claim records — verify oak's
-  claim shape first-hand and hand-merge, never assume castr field parity.
+  claim shape first-hand.
   Tests: fresh director-role claim → observing-directed; stale/role-less →
   observing. Depends: b4-c1.
 - **ws-b5-c1-feather-badges** — `featherBadge()` per-channel rendering
@@ -277,16 +274,11 @@ under the non-policed `.agent/reference/` root; CLI invocation follows the
 
 ## Risks and mitigations (carried)
 
-- **Per-tick load**: bounded caps + membership-first ranking brought
-  verbatim; load-bearing under `no-unbounded-host-load`, never loosenable.
-- **identityPrefix regression**: hand-merge, never wholesale copy; ws-b4/b5
+- **Per-tick load**: bounded caps + membership-first ranking; load-bearing under `no-unbounded-host-load`, never loosenable.
+- **identityPrefix regression**: ws-b4/b5
   acceptance re-asserts the 3-arg `formatIdentity` prefix.
 - **Live pre-adoption channels at landing**: render the defined invalid state
   until they age out — designed behaviour, not a defect.
-- **Private-source pin**: castr is a private sibling repo; pin reachability
-  re-verified at story open; if unreachable, the executing seat stops and
-  surfaces (the plan's specifications are sufficient to hand-implement, but
-  the pin is the fidelity authority).
 
 ## Relationships
 
@@ -295,7 +287,7 @@ under the non-policed `.agent/reference/` root; CLI invocation follows the
 - **Superseded backlog node**:
   `.agent/plans-backlog-2026-07/agent-tooling/active/arc-colour-statusline-infrastructure.plan.md`
   — carries the full readiness-review record, the expanded acceptance
-  mechanics, and the castr source map; gains a dated pointer to this node.
+  mechanics; gains a dated pointer to this node.
   Body-carried edge (cross-corpus id-space).
 - **Canonical ARC reference doc**: ws-b9 extends and repairs it; until then
   its wing-detection sections describe the pre-plan behaviour accurately.

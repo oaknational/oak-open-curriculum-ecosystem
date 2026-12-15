@@ -2,22 +2,22 @@
 
 **Reviewed:** 6 September 2026, by Jackal wakes Nocturne (Claude Code, `claude-fable-5-1`,
 session prefix 3484b6), agent-authored on behalf of the owner under the estate's bot identity.
-**Target:** [PR 66](https://github.com/EngraphCode/open-curriculum-ecosystem/pull/66),
-`docs/public-service-ai-tuition-2026-09-06`, head SHA:2db74f5bb, base `engraph` at
+**Target:** PR 66,
+`docs/public-service-ai-tuition-2026-09-06`, head SHA:2db74f5bb, base at
 SHA:6019dd44f; the 17 imported files are unchanged from SHA:5f04e4d0f; the diff since then is the
 author-lineage review and its index row. **Disposition: qualified.** All three of the owner's
 facts were ruled on 2026-09-07 (the runner: apply the standing policy; the nine repositories: all
 public; the "settled" directions: proposals, not ratified — PR 66 comment 5571197335, ~13:2xZ);
 one class of defect is curable only at the author's source. The substance of the collection is
 reviewed in the "Second pass" section below and on the PR. The review posted on the PR is
-[review 5126608127](https://github.com/EngraphCode/open-curriculum-ecosystem/pull/66#pullrequestreview-5126608127)
+review 5126608127
 (COMMENT state, 21:03Z) with its second comment,
-[review 5126692305](https://github.com/EngraphCode/open-curriculum-ecosystem/pull/66#pullrequestreview-5126692305)
+review 5126692305
 (21:39Z: the R1–R7 mapping and the retraction of finding 2). The owner marked the PR ready for
 review at 21:10Z; the intake declaration and the merge remain the owner's.
 
 **Independence.** A different vendor and model lineage from the author session and from the
-[published review](https://github.com/EngraphCode/open-curriculum-ecosystem/blob/2db74f5bbc9b3b3c1afe2bf95a7c556cad6295fa/.agent/reports/public-service-ai-tuition/pr-66-review-2026-09-06.md) that entered the PR at 20:00Z; correlated with both
+[published review](https://github.com/oaknational/oak-open-curriculum-ecosystem/blob/2db74f5bbc9b3b3c1afe2bf95a7c556cad6295fa/.agent/reports/public-service-ai-tuition/pr-66-review-2026-09-06.md) that entered the PR at 20:00Z; correlated with both
 through the same corpus and the same repository; no Oak National surface was read. The three
 exploration subagents and the audit legs this seat dispatched share its model family and are
 declared correlated, never independent. Every count below names the command that produced it.
@@ -33,7 +33,7 @@ declared correlated, never independent. Every count below names the command that
   links, internal paths, named people); (3) do the collection's claims of settled authority carry
   identifiable, dated, appropriate word; (4) do the published review's findings survive
   re-derivation; (5) do the collection's engineering defect statements hold at the pinned revision
-  and at one pinned `engraph` tip.
+  and at one pinned tip.
 - **Evidence standard and authority boundary**: first-hand commands over the PR branch and the
   working tree at the pinned tip SHA:341477368 (fetched 20:46Z); the published review's own
   re-execution of the probe runner is accepted on its stated hash evidence and not repeated; the
@@ -53,39 +53,19 @@ declared correlated, never independent. Every count below names the command that
 The PR body's "403 internal file/anchor links resolve" is true (reproduced: 403, of which 78 are
 pure anchors) and internal-only. A census of every `http(s)` URL in the 14 markdown files finds
 2,885 occurrences and 2,184 distinct URLs; 421 distinct GitHub `blob`/`tree` permalinks (325
-pinned to a 40-hex revision, 96 branch-named); 162 into `EngraphCode/open-curriculum-ecosystem`
-(public, verified by `gh repo view --json visibility`); and 157 into nine `oaknational`
+pinned to a 40-hex revision, 96 branch-named); and 157 into nine `oaknational`
 repositories — oak-open-curriculum-ecosystem 87, oak-components 27, oak-ai-lesson-assistant 17,
 Oak-Web-Application 10, oak-resource-adapter 6, oak-curriculum-ontology 4, oak-dspy-mcq-eval 3,
 oak-components-sandbox 2, oak-ai-autoeval-tools 1 — 26 of them unpinned (`main`, `research`).
 ADR-226 clause 2 keeps permalinks into public repositories live and requires permalinks into
 private ones to be reduced to plain-text citations resolved by an index in the private source.
-This line reads no Oak surface without the owner's word, so at the first review visibility was
-unverified by construction (the fork's own record reads `isFork: true, parent: null`, which
-GitHub returns both for an unlisted and for an inaccessible parent). Resolved 2026-09-07: the
+At the first review visibility was unverified. Resolved 2026-09-07: the
 owner permitted nine read-only `gh repo view` calls, the Director ran them once as the bot and
 posted the table on PR 66 (comment 5570600664, 12:25Z): all nine repositories are PUBLIC
 (oak-dspy-mcq-eval archived, its links live but frozen). Under clause 2 every one of the 157
 permalinks may stay live; no reduction to citations is required. Correctness: true. Alignment:
 disposition-as-intended on visibility; the 26 unpinned links (`main`, `research`) remain a
 pinning nit for the author's source.
-
-### F2 — Thirty-one references use the fork's former repository name (withdrawn as a defect)
-
-`github.com/EngraphCode/oak-open-curriculum-ecosystem` appears in 30 unpinned `blob/main/` URLs
-in chapter 08 (from line 3230) and once bare in chapter 12 (line 521). The first posted review
-(5126608127) called these links dead by construction. That was wrong: `gh api
-repos/EngraphCode/oak-open-curriculum-ecosystem` returns `full_name:
-EngraphCode/open-curriculum-ecosystem`, so the fork was renamed and GitHub redirects the former
-name; every one of the links resolves. The same former name occurs about sixty times on `engraph`
-at the tip (`git grep -n 'EngraphCode/oak-open-curriculum-ecosystem' 34147736855493b8f9a528870e0541e3ae948c40`: two thread
-records, the v0/Claude Code practice report, four innovation-kit reports and their provenance
-files, and `.agent/rules/pr-target-is-engraph.md:10`), so this is rename residue across the
-estate, not a collection defect. Correctness: withdrawn as a defect; true as an observation.
-Alignment: a nit at the author's source (prefer the current name; a redirect lasts only until the
-former name is reused) and an estate-side sweep for the owner to price, outside this PR. Cause
-of the error: liveness was inferred from a name mismatch and never probed. Retracted in the second
-review comment (5126692305, 21:39Z) and captured as failure-mode event `ced01103`.
 
 ### F3 — The historical runner is non-conforming tracked executable content
 
@@ -180,14 +160,14 @@ and both reviews.
 | Workbook integrity | `unzip -t` clean | `unzip -tq research-landscape.xlsx` |
 | Eight sheets, four tables | 8, 4 | `unzip -l \| grep -c 'xl/worksheets/sheet'`; `ls xl/tables` |
 | 1,180 formula cells, no cached errors | 1,180 `<x:f>` elements; 0 cells with `t="e"`; 6,840 cells | `grep -o '<x:f[ >/]' xl/worksheets/sheet*.xml \| wc -l`; `grep -o 't="e"' … \| wc -l` |
-| Both pinned revisions exist on this fork | SHA:31e76a72 (the #55 merge), SHA:f1a14284 (the #57 merge) | `git log -1 --format='%ci %s' <sha>` |
+| Both pinned revisions exist in this repository | SHA:31e76a72 (the #55 merge), SHA:f1a14284 (the #57 merge) | `git log -1 --format='%ci %s' <sha>` |
 | Workspace arithmetic 08:23/33 vs Appendix A | reconciles (A1 folds core with SDKs; A3 folds design with apps and demos) | `sed -n` on lines 23, 33, 471, 490, 503 |
 | P1–P11 figures match the results JSON | P10 = 25,026,134 bytes, 36,283 nodes, 67,923 edges, 243 self-loops; JSON pin equals the #55 merge | `jq .probes.P10` on the results blob |
 | Implementation drift, pin to PR head | accepted from the published review (5,099 identical blob ids); not repeated | — |
 
 ## Engineering defect statements at the pin and at the tip
 
-Checked at the `engraph` tip SHA:341477368 by single searches over the lane worktree; "holds"
+Checked at the tip SHA:341477368 by single searches over the lane worktree; "holds"
 means the code state the statement describes is present at the tip.
 
 | Statement (chapter 08 line) | At the tip | Evidence |
@@ -258,9 +238,7 @@ Profile by frame (support type, then the seat's confidence and what would move i
 - **F1 import fidelity**: empirical, reproduced (blob equality, 403 links, workbook counts,
   scanner runs with controls). High; moved only by a new PR head.
 - **F2 claim accuracy**: sampled, not exhaustive. Seven published findings re-derived (five
-  accept, two partial, none refuted) and seven defect statements checked at the tip. The seat's
-  own posted findings carry one withdrawal in eight (the former-name links), which is the measured
-  error rate of this review and the reason every liveness claim now needs a probe.
+  accept, two partial, none refuted) and seven defect statements checked at the tip.
 - **F3 authority**: interpretive at the first pass; ruled 2026-09-07 ~13:2xZ — the "settled"
   assertions are proposals, not ratified (PR 66 comment 5571197335), and the architecture's
   status follows (R1: the source's recommended design). Closed.
@@ -280,7 +258,6 @@ Conflict ledger (each row names the resolution and the surface it lives on):
 | Published R2 (catalogue row silent on the estimate) vs the row's text | partial: the row carries the estimate and the crossing-zero caveat; only the bounds and the posterior are missing (mapping) |
 | Published R4's cure (a pointer in Appendix G) vs ADR-226 clause 2 | the pointer's home is the OCE-side record (F8); the appendix stays byte-faithful |
 | Codex P2 (revise README:71 and link the review) vs clause 2 | cure-at-named-home: the index row and the OCE-side record carry the qualification; README:71 stays |
-| This review's first F2 ("dead by construction") vs the GitHub API | withdrawn: a renamed repository with live redirects (F2; failure-mode event `ced01103`) |
 | The boundary card's "no on composition" vs the owner's publication instruction | answered at the authority level; the composition is owner-directed |
 | The two scale-type cards' re-check-owner ask vs the frozen witness | the cure lives outside the bytes (an OCE-side record with an owner and a trigger), or it is not proposed |
 | The seat's F3 (executable content meets gates) vs eleven existing `.sh` and `.py` files under the surface | precedent is not approval; the class ruling is the owner's (packet item 1) |
@@ -308,17 +285,12 @@ collection's substance under the returned rulings.
    `AUTHORITY.md`.
 4. **Whether chapter 13's programme receives a plan node, and under which parent** (the second
    gate on the lane node). Factors: the collection refuses a parent by placement; no pedagogy or
-   tuition node exists in this tree; the Engraph product direction lives in its own repository.
-5. **Outside this PR: the former repository name across the estate's records** (F2). Factors:
-   about sixty occurrences at the tip in two thread records, the v0/Claude Code practice report,
-   four innovation-kit reports and one rule; redirects hold only until the former name is reused;
-   a sweep is a records-only PR.
+   tuition node exists in this tree.
 
 ## World-return contract
 
 - **Observation after the hold decision**: the index row's boundary text and any OCE-side
-  authority file in place; the former-name references cured at source or accepted as
-  redirect-dependent; the runner disposition applied.
+  authority file in place; the runner disposition applied.
 - **Indicators and thresholds**: a fresh reader recovers the collection's authority status from
   the research index alone; every external URL in the census is probed live, never inferred, at
   the next revision.
@@ -341,16 +313,11 @@ collection's substance under the returned rulings.
   URLs from `git show 2db74f5bbc9b3b3c1afe2bf95a7c556cad6295fa:<file> | grep -oE 'https?://[^[:space:]<>)"]+'` over the 14 markdown
   files, trailing punctuation stripped, grouped by host and by `org/repo`; permalinks are paths
   matching `/(blob|tree)/`; pinned ones match `/(blob|tree)/[0-9a-f]{40}/`.
-- **Former repository name (F2)**: `grep -n 'EngraphCode/oak-open-curriculum-ecosystem'` over the
-  same blobs (31); liveness by `gh api repos/EngraphCode/oak-open-curriculum-ecosystem --jq
-  .full_name` (returns the current name: a redirect); the estate-side count by
-  `git grep -n 'EngraphCode/oak-open-curriculum-ecosystem' 34147736855493b8f9a528870e0541e3ae948c40`
-  (the `engraph` tip the first pass pinned, SHA:341477368).
 - **Link census (F9, atomicity)**: `git grep -o -E '\]\(([0-9]{2}-[a-z-]+\.md|README\.md|assets/[^)#]+)'
   2db74f5bbc9b3b3c1afe2bf95a7c556cad6295fa -- .agent/research/public-service-ai-tuition | sort | uniq -c`
   (every chapter links into 01 or 13; 13 links 01, 02, 03, 04, 07, 08, 09, 11, 12; the README
   links all fourteen and the three assets).
-- **Gate measurement**: in a worktree from the `engraph` tip holding a subset of the collection
+- **Gate measurement**: in a worktree from the tip SHA:341477368 holding a subset of the collection
   staged, `pnpm --filter @oaknational/agent-tools validate-markdown-links` reports every link
   from a tracked source to an untracked target as broken (93 for the eight-file subset; 2 for a
   six-file subset that still carried the research index on disk; 0 for the link-free members).
@@ -393,13 +360,13 @@ collection's substance under the returned rulings.
 `claude-fable-5-1`, session prefix f8f302), a fresh seat opened at the owner's word on the brief
 the first seat left (`.agent/state/collaboration/handoffs/3484b6-jackal-wakes-nocturne-pr66-substance-review-brief-2026-09-07.md`).
 **Object:** the fourteen markdown files and three assets at PR head SHA:82bf00121, read from the
-branch by `git show`; every claim about this repository tested at ONE pinned `engraph` tip,
+branch by `git show`; every claim about this repository tested at ONE pinned tip,
 SHA:6e9d67216 (the post-#58 tip), by `git grep`, `git diff` and `git show` against that ref.
 **Governing frame:** the owner's ruling of 13:2xZ (PR 66 comment 5571197335): the collection's
 "settled" directions are proposals; every direction is tested against ratified structure.
-**Posted:** [review 5132463698](https://github.com/EngraphCode/open-curriculum-ecosystem/pull/66#pullrequestreview-5132463698)
+**Posted:** review 5132463698
 (13:23Z, findings S1–S6) and
-[review 5132534231](https://github.com/EngraphCode/open-curriculum-ecosystem/pull/66#pullrequestreview-5132534231)
+review 5132534231
 (13:31Z, S7–S10). The reviews are the deliverable; this section is the record.
 
 ### Scope covered and verdicts
@@ -445,8 +412,6 @@ SHA:6e9d67216 (the post-#58 tip), by `git grep`, `git diff` and `git show` again
 - **S4 — perishable: the EEF renderers exist at the tip** (#58, SHA:6e9d67216); 13:155, 08:126,
   J1 true at SHA:f1a14284. Cure-at-named-home (`AUTHORITY.md` pointer, done).
 - **S5 — chapter 07 honest**; disposition-as-intended.
-- **S6 — 08:168's fork-standing reading** versus `docs/strategy/README.md:40–45` and ADR-227 at
-  the tip. Cure-at-source; pointer in `AUTHORITY.md` (done).
 - **S7 — appendices C–J.** P0.1–P0.9 stand at the tip (graph packages unchanged from
   SHA:1173c1adf; P0.1 `jsonld-compatible/index.ts:98`, P0.2 `term/index.ts:7`, P0.7
   `canonicalize.ts:9,71`); ADR-221's "no triplestore service" holds; Appendix G's counts hold;
@@ -469,7 +434,7 @@ SHA:6e9d67216 (the post-#58 tip), by `git grep`, `git diff` and `git show` again
 ### Epistemic profile per chapter class
 
 - **Engineering claims about OCE (08, 07's assumed absences, 13 §4–5):** empirical, first-hand at
-  one pinned tip; high; moved only by a new `engraph` tip. Coverage: every statement the brief
+  one pinned tip; high; moved only by a new tip. Coverage: every statement the brief
   listed plus Appendix A sampled (three consumer claims); the full per-row Appendix A ledger
   remains the separately priced follow-up the first pass named.
 - **Authority (README, 01, 03, 04, 07, 09, 12, 13 settled rows):** ruled by the owner; closed.
@@ -489,7 +454,7 @@ add to it and the final figure is on the thread record's RESUME 4 block.
 
 ### Reproduction (second pass)
 
-- **Tip pin:** `origin/engraph` resolved to `6e9d67216bb8bb34c6558aca8977c37c8fa4d3c6` after
+- **Tip pin:** the tip resolved to `6e9d67216bb8bb34c6558aca8977c37c8fa4d3c6` after
   `git fetch origin` at 13:1xZ; every command below names that immutable object, never the
   moving ref.
 - **Runner-path drift:** `git diff --stat 31e76a7237ee7aecb8adfca96e73b2d83b25be39 6e9d67216bb8bb34c6558aca8977c37c8fa4d3c6 -- <the ten loaded paths and

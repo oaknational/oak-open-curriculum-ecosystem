@@ -28,7 +28,7 @@ this public repository.
    `main`, without a permanently diverging OCE integration branch?
 
 **Evidence standard and authority boundary:** findings come from the public
-`EngraphCode/castr` repository at the commit above, its manifests, source,
+Castr repository at the commit above, its manifests, source,
 tests, workflows, and recent pull-request history; this monorepo's current
 OpenAPI/codegen pipeline and Castr requirements estate; and live GitHub and npm
 registry checks on 2026-07-15. The inspected source proves repository state,
@@ -72,8 +72,8 @@ This gives the two repositories different stable surfaces:
 | `integrations/castr/package.json` | OCE entry point | named scripts and refusal semantics remain stable |
 | `integrations/castr/upstream/` | locally editable Castr source | pinned by gitlink; internals may change |
 | generated Castr/OCE contract | hand-off to OCE codegen and tests | deterministic, validated, provenance-bearing |
-| `@engraph/castr` package | ordinary public-root compiler after cutover | compiler/IR/parsers/writers only; not the rapid authoring loop |
-| proposed `@engraph/castr-fetch` companion | generic typed-fetch building blocks after cutover | separate Castr-owned transport companion; exact npm name and authority must pass preflight |
+| core Castr package | ordinary public-root compiler after cutover | compiler/IR/parsers/writers only; not the rapid authoring loop |
+| proposed Castr fetch companion | generic typed-fetch building blocks after cutover | separate Castr-owned transport companion; exact npm name and authority must pass preflight |
 | OCE SDK client layer | Oak-specific runtime policy | retains auth, retry, rate-limit, and response-augmentation policy without `openapi-fetch` |
 
 The parent `package.json` is a stable interface to a changeable child, but its
@@ -86,25 +86,24 @@ an explicit generated file or bundle and never import from `upstream/src` or
 
 ### Repository and distribution state
 
-- `EngraphCode/castr` is public, is not a fork, and uses `main` as its default
-  branch.
+- The Castr repository is public and uses `main` as its default branch.
 - At the inspected commit it is a Node 24, pnpm 11.8, Turborepo repository with
   `lib` and `agent-tools` workspaces. That currently matches this monorepo's
   Node and pnpm declarations, but the integration must not rely on permanent
   version equality.
-- `lib/package.json` declares the public package `@engraph/castr` at `1.18.3`,
+- `lib/package.json` declares the public core Castr package at `1.18.3`,
   an exported API, and a `castr` CLI. It also has strict packaging checks.
 - Castr currently declares `openapi-fetch` as an optional peer dependency, but
   accepted Castr ADR-043 explicitly keeps typed clients, retry, middleware, and
-  runtime transport out of core `@engraph/castr`. Replacing OCE's
-  `openapi-fetch` usage therefore requires a separate generic Castr companion
-  (proposed package name `@engraph/castr-fetch`) or an explicit architecture
+  runtime transport out of core Castr. Replacing OCE's
+  `openapi-fetch` usage therefore requires a separate generic Castr fetch companion
+  or an explicit architecture
   re-decision. Oak-specific auth, retry, rate-limit, and response-augmentation
   policy remains in OCE. Moving `openapi-fetch` behind core Castr would not
   satisfy the boundary or the replacement goal. The cutover proof must inspect
   packed manifests and remove every `openapi-fetch` dependency, peer dependency,
   and optional-peer metadata entry from both core and companion packages.
-- A live npm registry query returned `404 Not Found` for `@engraph/castr`, and
+- A live npm registry query returned `404 Not Found` for the core Castr package name, and
   GitHub exposed no releases. The manifest and README are publication intent,
   not present distribution.
 - Castr's recent history is active and upstream-oriented: small feature branches
@@ -135,10 +134,10 @@ import scan found these direct third-party OpenAPI capability dependencies:
 
 | Declaration and consumer | Current role | Target owner before deletion |
 |---|---|---|
-| `packages/core/openapi-zod-client-adapter/package.json`: adapter workspace plus `openapi-zod-client`; consumed by `packages/sdks/oak-sdk-codegen`; registered in `pnpm-workspace.yaml` and `knip.config.ts` | Zod generation, endpoint extraction, Zod v3-to-v4 conversion | core `@engraph/castr` Zod v4 writer and metadata output |
-| `openapi3-ts` in the adapter's peer/dev declarations and `packages/sdks/oak-sdk-codegen/package.json`, with broad codegen/test imports | OpenAPI 3.1 document, schema, path, operation, and response types | core `@engraph/castr` validated document/IR types at OCE seams |
-| `openapi-typescript` in `packages/sdks/oak-sdk-codegen/package.json` and its type-generation code | generated path/client TypeScript types | core `@engraph/castr` TypeScript writer output |
-| `openapi-fetch` in `packages/sdks/oak-sdk-codegen/package.json` and generated client templates | generated client shape and types | generic `@engraph/castr-fetch` companion building blocks |
+| `packages/core/openapi-zod-client-adapter/package.json`: adapter workspace plus `openapi-zod-client`; consumed by `packages/sdks/oak-sdk-codegen`; registered in `pnpm-workspace.yaml` and `knip.config.ts` | Zod generation, endpoint extraction, Zod v3-to-v4 conversion | core Castr Zod v4 writer and metadata output |
+| `openapi3-ts` in the adapter's peer/dev declarations and `packages/sdks/oak-sdk-codegen/package.json`, with broad codegen/test imports | OpenAPI 3.1 document, schema, path, operation, and response types | core Castr validated document/IR types at OCE seams |
+| `openapi-typescript` in `packages/sdks/oak-sdk-codegen/package.json` and its type-generation code | generated path/client TypeScript types | core Castr TypeScript writer output |
+| `openapi-fetch` in `packages/sdks/oak-sdk-codegen/package.json` and generated client templates | generated client shape and types | generic Castr fetch companion building blocks |
 | `openapi-fetch` in `packages/sdks/oak-curriculum-sdk/package.json`, base client, middleware, tests, and public client aliases | runtime fetch client and middleware protocol | generic companion hook/transport seam; Oak auth, retry, rate-limit, serialisation, augmentation, and public API policy stay OCE-owned |
 | `@asteasolutions/zod-to-openapi` in `apps/oak-search-cli/package.json`, with no source import found and a Knip ignore | apparently stale reverse-generation declaration | delete as stale; if live use is later proved, route a separately reviewed code-first companion per Castr ADR-043 |
 
@@ -146,7 +145,7 @@ The success condition is not that no package name containing `openapi` remains
 anywhere in the lockfile. Castr may itself use parser/type libraries, and
 unrelated tools such as GitHub SDKs have OpenAPI-derived transitive packages.
 The meaningful condition is that OCE manifests use the Castr compiler family as
-the direct generic OpenAPI implementation boundary: core `@engraph/castr` plus
+the direct generic OpenAPI implementation boundary: core Castr plus
 only the named transport companion justified by Castr ADR-043. Oak policy stays
 in OCE without third-party OpenAPI implementation imports. Every other
 OpenAPI-named occurrence is Castr-transitive or explicitly classified as
@@ -175,7 +174,7 @@ therefore an uninitialised Castr submodule with no root lifecycle traversal.
 ### Gap
 
 OCE cannot yet validate missing Castr functionality in the place where it will
-be used without either copying work between sibling checkouts or waiting for a
+be used without either copying work between separate checkouts or waiting for a
 package publication cycle. The former is non-reproducible; the latter makes the
 design feedback loop needlessly slow while the contract is still forming.
 
@@ -205,7 +204,7 @@ package installation alone joins only release distribution to consumption.
 |---|---:|---:|---:|---|
 | Published package only | low while capability is forming | strong | strong after release | required steady-state distribution, not primary authoring path |
 | Root `link:`/workspace dependency on Castr | high | weak | weak; leaks nested graph and paths | reject |
-| Sibling checkout discovered by host-local path | high | weakly reproducible | weak; machine-local | reject |
+| Separate checkout discovered by host-local path | high | weakly reproducible | weak; machine-local | reject |
 | Copy Castr source into OCE | high | strong | breaks source authority | reject |
 | Optional submodule plus command/artefact wrapper | high | strong when isolated | strong | selected by the linked plan |
 
@@ -283,7 +282,7 @@ with an exit condition. The final cutover must:
 1. prove source-built and released-package Castr produce byte-identical OCE
    contract files for the same commit and inputs; compare mode-specific
    provenance separately;
-2. move compiler capabilities into core `@engraph/castr`, generic typed-fetch
+2. move compiler capabilities into core Castr, generic typed-fetch
    building blocks into the approved companion, retain Oak runtime policy in
    OCE, and prove reverse-generation declarations unused or route them through a
    separately reviewed companion;
@@ -339,7 +338,6 @@ retirement.
 - [Oak integrations report family](./README.md)
 - [Oak source integration implementation plan](../../plans-backlog-2026-07/architecture-and-infrastructure/current/oak-source-integration-workspaces.plan.md)
 - [OCE requirements for Castr](../../plans-backlog-2026-07/sector-engagement/castr/README.md)
-- [Castr repository](https://github.com/EngraphCode/castr)
-- [Castr ADR-043: core compiler and companion workspaces](https://github.com/EngraphCode/castr/blob/4be99dae5d8b0c24e4f22436b856b592637dc9d1/docs/architectural_decision_records/ADR-043-core-vs-companion-workspaces.md)
+- Castr ADR-043, core compiler and companion workspaces, at `4be99dae5d8b0c24e4f22436b856b592637dc9d1`
 - [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/)
 - [npm provenance](https://docs.npmjs.com/generating-provenance-statements/)

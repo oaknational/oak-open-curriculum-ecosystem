@@ -32,7 +32,7 @@ the owner as one packet with the factors attached.
   (the runner's cure; the external-repository visibility) and the settled-direction question
   carrying their factors rather than a recommendation.
 - **The collection's author session**: the defects that can only be fixed at source (references
-  by the fork's former repository name, a flat "settled" the collection's own chapter 12 grades
+  by a former repository name, a flat "settled" the collection's own chapter 12 grades
   as relayed, the seven content corrections the author-lineage review names, a planning chapter
   that never routes to the inclusion and rights chapters) returned with file and line, never
   edited in the byte-faithful files.
@@ -54,7 +54,7 @@ runner's syntax, the workbook's zip integrity and formula census, the scanner re
 mode with token- and path-scoping controls, the tooling-coverage probes), a protected four-leg
 frame gate adjudicated before any further spend, one audit leg per finding of the published
 review, seat-inline checks of the engineering defect statements at the pinned revision and at one
-pinned engraph tip, a correlated audit leg over the draft, and the seat's synthesis under the
+further pinned tip, a correlated audit leg over the draft, and the seat's synthesis under the
 Parallax contract (charter, frame set, conflict ledger, epistemic profile, world-return). Findings
 route by type: cure-at-source to the author, decision-with-factors to the owner, already-homed to
 the OCE record that owns it, disposition-as-intended with the control that proved it.
@@ -102,7 +102,7 @@ the OCE record that owns it, disposition-as-intended with the control that prove
 
 - Historical, completed 2026-09-07 12:39Z: the lane's records first travelled as PR 68 (this
   node, the thread record and its continuity row, the report, one pointing row in
-  `.agent/reports/README.md`), routed to an `engraph` landing slot after #58. The owner
+  `.agent/reports/README.md`), routed to a landing slot after #58. The owner
   retargeted #68 onto PR 66's branch (08:15Z) and overturned the shape ("I never wanted the review
   in a separate PR"); #68 merged into PR 66's branch and is closed. No lane PR remains; nothing
   here lands anywhere but PR 66, whose landing is the owner's.
@@ -144,7 +144,7 @@ on PR 68 (2026-09-07 08:24Z, five threads):
 | Thread | Disposition |
 | --- | --- |
 | P1, node line 22: apply the executable policy instead of asking for a ruling | absorbed: the gate is removed; the owner's ruling of 2026-09-07 applies the policy; the cure rides this lane's follow-on after PR 66 lands |
-| P2, node line 107: split unrelated files out of the five-file story | not a defect of this bundle: the owner retargeted PR 68 onto PR 66's branch (08:15Z), so the compare shows `engraph`'s history since PR 66's base beside this lane's five paths; those files are `engraph`'s, and merging PR 68 into PR 66's branch carries them as PR 66's own sync with `engraph` |
+| P2, node line 107: split unrelated files out of the five-file story | not a defect of this bundle: the owner retargeted PR 68 onto PR 66's branch (08:15Z), so the compare shows the base branch's history since PR 66's base beside this lane's five paths; merging PR 68 into PR 66's branch carries them as PR 66's own sync with its base |
 | P2, report line 331: make the scanner command executable | absorbed: immutable refs and concrete config paths |
 | P2, thread record line 156: the "deleted" fixture | absorbed: the tense is corrected; the fixture exists and is untriggered; the next step is re-trued |
 | P2, `commit-queue-local-ephemera.plan.md` line 187: reconcile the rulings ledger | routed away: not this lane's file; it entered the compare only through the pre-fold base; the consolidation seat's lane owns that plan and the ledger |
@@ -174,8 +174,7 @@ on PR 68 (2026-09-07 08:24Z, five threads):
   surface are precedent, not approval, and the same ruling settles them.
 - **2026-09-06, after the compaction boundary: one retraction and one shape fact.** The first
   posted review's finding 2 ("31 dead links to a repository that does not exist") is withdrawn:
-  the name is the fork's former one, GitHub redirects it, and the same name occurs about sixty
-  times on `engraph`; the error was a liveness verdict inferred from a name mismatch and never
+  the name is a former repository name that GitHub redirects; the error was a liveness verdict inferred from a name mismatch and never
   probed (retracted on the PR in the second comment; failure-mode event `ced01103`). The shape
   fact: the fourteen markdown files are one link-closed component under the repository's
   markdown-links validator, so no subset of the prose can be committed or reviewed apart; the
@@ -185,7 +184,7 @@ on PR 68 (2026-09-07 08:24Z, five threads):
   epistemic profile and conflict ledger are filled; status provisional pending the owner packet.
 - **2026-09-07, the owner's morning rulings (answered ~12:24Z; relayed by the Director, stream
   event 4c19ff3c and directed event e067247a).** "Director lands #58, Jackal finishes #68": PR 68
-  syncs once onto the post-fold `engraph`, answers its five Codex threads on its own record and
+  syncs once onto the post-fold base, answers its five Codex threads on its own record and
   lands after #58. The runner: "Apply the standing policy" — the first gate on this node is
   cleared and removed; the cure (reduce to data or rewrite in TypeScript) is this lane's follow-on
   after PR 66 lands. Visibility: nine read-only reads permitted and run once by the Director; all

@@ -88,7 +88,7 @@ override support.
 
 ## Source of Truth: Oak-Web-Application Brand Assets
 
-Extracted from the Oak-Web-Application repository (sibling repo):
+Extracted from the Oak-Web-Application repository:
 
 ### Logo
 

@@ -35,7 +35,7 @@ an automatic consequence of folder movement. A second consumer is not a gate on
 needed release capability or retention of potentially reusable mechanisms.
 The historical source discussion below is retained; it cannot reinstate the
 superseded order, app-local execution residue or team measurement. The publication
-delivery node now explicitly rebinds namespace/branch/rights for Engraph.
+delivery node has the release owner bind the namespace, branch and rights.
 
 ## Outcome
 

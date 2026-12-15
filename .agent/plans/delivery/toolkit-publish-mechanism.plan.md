@@ -22,25 +22,19 @@ last_updated: 2026-10-10
 
 # Publish the toolkit from this repository at one version
 
-## Engraph scope amendment — 10 October 2026
+## Scope
 
-The original 3 September ratification by Jim Cresswell, PR #959 item 13,
-is preserved as historical authority for the publication mechanism. Binding
-that mechanism to Engraph's current namespace, branch, rights and complete
-eligible closure is a scope change, so this node returns to sketch pending
-re-ratification. The 10 October commission designs this work; it does not publish.
 [ADR-233](../../../docs/architecture/architectural-decisions/233-retained-framework-and-configurable-instances.md)
-and `oce-package-consumption-closure` supply the current responsibility boundary.
-Design and local-registry rehearsal can proceed before closure; **first live
-publish requires the proved complete eligible closure**. Engraph's observed
-default branch is `engraph`; inherited `main`/Oak scope assumptions must be
-rebound by the Engraph release owner. No configured publisher rights are inferred.
-One version per repository remains the initial policy. Source/manifest existence
-does not establish registry availability.
+and `oce-package-consumption-closure` supply the responsibility boundary. The 10 October
+commission designs this work; it does not publish. Design and local-registry rehearsal can
+proceed before closure; **first live publish requires the proved complete eligible closure**.
+The release owner binds the namespace, branch and publisher rights; no configured publisher
+rights are inferred. One version per repository is the initial policy. Source/manifest
+existence does not establish registry availability.
 
 ## Goal
 
-After Engraph release binding and required publication authority, a releasable merge to the default branch publishes every workspace whose
+After the release owner's binding and the required publication authority, a releasable merge to the default branch publishes every workspace whose
 manifest is publishable to the explicitly authorised package scope at the repository's
 release version, in one automatic step of the existing release workflow, from
 a tip whose CI run succeeded, and every published package installs and
@@ -49,7 +43,7 @@ imports under a real pnpm store layout. The inspected release configuration disa
 banked order, deliverable against the single-version estate (the owner's
 ruling for now, recorded in ADR-227: one release version per repository),
 and the mechanism `oce-app-handover` depends on. ADR-227 supplies historical
-publication direction; ADR-233 and the Engraph binding control this work. Verify
+publication direction; ADR-233 and the release owner's binding control this work. Verify
 code, content and identity-asset licences/redistribution for the exact eligible set;
 the historical MIT/OGL distinction does not establish rights for every new asset.
 Use the explicitly authorised scope and repository release version.
@@ -108,7 +102,7 @@ Use the explicitly authorised scope and repository release version.
 - **AC1 — automatic publish.** A releasable merge publishes every publishable
   workspace at the release version with no human step, every published
   package carries a registry provenance attestation, and a clean-store
-  install of the whole set resolves. Proof: `owner-held` — the Engraph release owner verifies the exact registry release, per-package provenance and clean-store resolution in the release acceptance record; workflow/rehearsal checks remain `repo-safe` evidence of their own scope.
+  install of the whole set resolves. Proof: `owner-held` — the release owner verifies the exact registry release, per-package provenance and clean-store resolution in the release acceptance record; workflow/rehearsal checks remain `repo-safe` evidence of their own scope.
 - **AC2 — the validated tip.** A run where the default branch advanced during
   CI exits without releasing; the next run releases; a run that cannot find
   a CI result for the tip fails. Proof: `repo-safe` — the three workflow

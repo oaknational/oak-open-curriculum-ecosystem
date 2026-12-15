@@ -131,8 +131,7 @@ discipline binds to this PDR's tuple format).
   amendment. Warrant, recorded here: the token appends twelve bits of the
   canonical `id`, taking pairwise collision inside a shared-prefix window to
   1 in 4096, and it is display-only, so even a collision cannot corrupt
-  state. WHERE renderers adopt it is governed by the inter-Practice display
-  clause (PDR-125 clause 5): renderer output adopts where one rendered view
+  state. Renderer output adopts it where one rendered view
   holds two or more identity blocks; single-identity views render the bare
   join key. The discriminator is confusability, not literal block count: a
   diagnostic naming one identity in contrast to another is a
@@ -149,8 +148,8 @@ discipline binds to this PDR's tuple format).
   failure this obligation prevents is a silent MIS-BIND, not a loud error:
   an identity-table parser accepts a pasted token as a plausible prefix
   string and writes it into `session_id_prefix`, after which downstream
-  prefix-equality consumers — the cross-estate identity-row join first
-  among them, and any prefix-keyed lookup — silently never match. No
+  prefix-equality consumers — any prefix-keyed join or lookup — silently
+  never match. No
   parser or detector change accompanies this amendment: the
   token is non-injective over a schema-unbounded prefix, so no decoder or
   detector over a stored value can be correct; the stated obligation plus

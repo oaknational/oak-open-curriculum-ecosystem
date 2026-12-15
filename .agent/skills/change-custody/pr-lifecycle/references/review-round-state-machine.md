@@ -314,7 +314,7 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    worth declaring names its exception in advance (a
    statement a rule falsifies, cured with a sweep) or is owner-gated from
    the start: a "no further cure push" declared before reading what the
-   next round could hold broke one round later, and on a sibling PR a
+   next round could hold broke one round later, and on another PR a
    binding with an unnamed exception clause broke at round six while the
    absolute one held (2026-09-05). On a SKETCH-class PR a post-budget
    finding is pickup-shaped by construction — it describes work not yet
@@ -337,9 +337,8 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    singletons is the known residual risk, so the assessment must name the
    generator-absence evidence, not just assert it. **Reflexive loops may
    never go quiet — then the exit is a JUDGEMENT, capped on ROI and risk,
-   never on round counts** (imported 2026-07-20 from a sibling estate's
-   owner ruling; local worked instances the same day: nine rounds, eight
-   real findings, risk mass falling each round). When each cure creates
+   never on round counts** (worked instances 2026-07-20: nine rounds,
+   eight real findings, risk mass falling each round). When each cure creates
    the surface the next round probes (gate-shaped code especially),
    validity is not the exit variable: triage each new finding on marginal
    expected value vs full cost (including permanent maintenance friction)

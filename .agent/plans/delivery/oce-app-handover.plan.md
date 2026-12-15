@@ -43,7 +43,7 @@ Receiving instance owners get a usable supported product surface and recovery in
 
 ## Mechanism
 
-Use the published closure and scaffold/configuration facilities. Include package/lock/config manifests, permitted authored instance content, host and credential references, policy selections and declared operational profile. Rehearse supported changes and upgrade/recovery using reusable OCE facilities. Bind actual repository/registry/provider ownership at pickup rather than infer Oak rights for Engraph.
+Use the published closure and scaffold/configuration facilities. Include package/lock/config manifests, permitted authored instance content, host and credential references, policy selections and declared operational profile. Rehearse supported changes and upgrade/recovery using reusable OCE facilities. Bind actual repository/registry/provider ownership at pickup from the receiving owner's record.
 
 ## Acceptance criteria
 

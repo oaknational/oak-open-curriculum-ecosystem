@@ -9,9 +9,7 @@
 > times a year — **re-pin the fixtures at validation time**, keeping
 > the original/decorated provenance pairing this pack already models;
 > (2) the adoption is gated on Castr readiness, and that clock is
-> **owner-schedulable** (Castr is the owner's repository and a
-> Practice repo — focus can move to it, or it could move into this
-> monorepo, at the owner's call). Sequencing prose elsewhere
+> **owner-schedulable**. Sequencing prose elsewhere
 > (ADR-108's step ordering) is to be amended by the delivery plan
 > `oak-open-curriculum-mcp-extraction` (2026-09-02; the ADR-108
 > amendment is one of that plan's slices, and ADR-108 stands as

@@ -1227,32 +1227,6 @@ Validation:
   `rg` verification passed.
 - `pnpm practice:fitness --strict-hard`: exit 0; `SOFT (21 soft)`.
 
-### Legacy Active-Shard Insight-Item Drain — 2026-05-24
-
-Continued by Sylvan Sprouting Petal / `codex` / `GPT-5` / `019e59` under claim
-`b23c74f2-58bc-4859-9a1a-d9d268d5377f`.
-
-Changes:
-
-1. Verified the insight-report Item 12 "Cross-repo sibling list" candidate
-   against the named check: `.agent/practice-core/practice-lineage.md` does not
-   carry a sibling-repository map.
-2. Verified the durable host-doc home exists at
-   `docs/engineering/sibling-repos.md`, with curated Oak sibling repositories,
-   roles, maintenance ownership, and review triggers.
-3. Replaced the active-shard body with a processed pointer and preserved the
-   original text plus disposition in the 2026-05-24 archive.
-
-Disposition: processed-body drain. The candidate should not amend
-Practice-Core because the sibling map is host-specific; the host engineering
-doc is the durable home.
-
-Validation:
-
-- Focused `prettier --check`, `markdownlint`, `git diff --check`, and targeted
-  `rg` verification passed.
-- `pnpm practice:fitness --strict-hard`: exit 0; `SOFT (21 soft)`.
-
 ### Legacy Active-Shard Frictions-Register Drain — 2026-05-24
 
 Continued by Sylvan Sprouting Petal / `codex` / `GPT-5` / `019e59` under claim
@@ -1387,8 +1361,7 @@ Changes:
 1. Re-grounded after Shaded's active napkin/distilled claim; stayed off those
    claimed files and worked only in the legacy active shard plus this ledger.
 2. Verified five already-processed stubs still had archive bodies and durable
-   homes:
-   `docs/engineering/sibling-repos.md`,
+   homes, among them:
    `.agent/memory/active/patterns/peer-commit-absorption-third-direction.md`,
    `.agent/plans/agent-tooling/frictions-register.md` `F-18`,
    `.agent/plans/README.md` plus

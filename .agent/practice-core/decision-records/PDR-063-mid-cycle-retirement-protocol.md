@@ -317,8 +317,7 @@ shape discriminator is whether state is IN-FLIGHT:
 - **In-flight state exists** (open cycle, live claim, uncommitted
   decisions): the five steps above carry the succession, and the
   predecessor's handoff record and claim transfer to the successor by
-  claim ADOPTION (worked instances at the peer estate: the 2026-07-07
-  standby→successor adoption; the 2026-07-08 in-flight succession).
+  claim ADOPTION.
 - **The lane is AT REST** (work landed, claim closed, no open
   decisions): the hand is TRACKED-SURFACES-ONLY — there is NO claim
   to adopt and NO handoff record; the successor opens their OWN claim

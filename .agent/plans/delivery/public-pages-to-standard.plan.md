@@ -91,8 +91,7 @@ The README outline:
 
 ## Todos
 
-Each is one pull request with the default budget of two review rounds. Done before this node:
-the fork's programme notice and fork wording left the entry pages.
+Each is one pull request with the default budget of two review rounds.
 
 1. **Move, do not rewrite.** Done: `docs/engineering/setup.md` holds the README's prerequisites,
    Windows (via WSL) path and key commands; `docs/architecture/README.md` holds the workspace
@@ -102,8 +101,8 @@ the fork's programme notice and fork wording left the entry pages.
    with todo 2 after the owner's read, and the `#engineering-practice` link in `.agent/HUMANS.md`
    and the "seven files" count move then.
 2. **The README's opening and outline**, after the owner's answers and read. Done: the README
-   is a repository README of 153 lines on the outline above, landed as fork pull request 428
-   (`e9abb2a83`, 2026-11-16) and carried to Oak by the reunification merge. It names no
+   is a repository README of 153 lines on the outline above, landed as `e9abb2a83`
+   (2026-11-16). It names no
    individual contributors and does not describe Oak, at the owner's rulings of 2026-11-15.
 3. **The other public pages**, after the owner's read: the table below.
 4. **The check.** `agent-tools/src/validators/reference-direction/` polices the public pages,
@@ -152,13 +151,10 @@ The owner answered all seven on 2026-11-15.
    entirely by agents" sentence goes.
 7. What comes next: the front page says nothing. ADR-227 stays linked from the architecture page.
 
-The same day the owner ruled that no decision record names Engraph as a party; package names and
-repository links that contain the word stay.
-
 ## Out of scope
 
 - A rendered documentation website: a later decision.
 - Any page that restates what Oak publishes: Oak's site is the home.
 - A rewrite of the strategy pages, the decision records, the Practice Core or working material.
 - A check for a link to a heading in another file: estate-wide, its own lane.
-- Word lists for fork or status wording: the fork stops producing fork wording at the merge.
+- Word lists for status wording.
