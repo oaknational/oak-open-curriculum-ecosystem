@@ -33,6 +33,10 @@ as local workarounds.
   — `GET /keywords` has no bounding/ranking parameters and sorts alphabetically
   despite a description promising frequency order; request optional
   `limit`/`offset` + `orderBy` + an exposed frequency field.
+- [`oak-open-api/pupil-lesson-outcome-description.md`](oak-open-api/pupil-lesson-outcome-description.md)
+  — the lesson summary's `pupilLessonOutcome` carries the description of the
+  misconception `response` field ("Suggested teacher response to a common
+  misconception"); describe it as the outcome a pupil is expected to reach.
 
 ### `oak-skills` — the Oak Agent Skills library (`oak-skills`)
 
