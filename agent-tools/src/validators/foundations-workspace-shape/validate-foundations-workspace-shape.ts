@@ -42,7 +42,7 @@ const TOOL = 'validate-foundations-workspace-shape';
 
 /**
  * What the packages of the foundations may list for development: the closed
- * list. A tool joins it by its own pull request, with its reason.
+ * list. A tool joins it with its reason, in the pull request that first needs it.
  */
 const TOOLS: FoundationsTools = {
   every: [

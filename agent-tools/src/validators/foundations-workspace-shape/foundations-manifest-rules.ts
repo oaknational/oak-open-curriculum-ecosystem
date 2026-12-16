@@ -186,7 +186,7 @@ function notATool(name: string): Breach {
     what: `lists ${name}, which is not among the tools of the foundations.`,
     cure:
       'A package of the foundations is developed with one closed list of tools. Remove the ' +
-      'dependency; a tool joins the list by its own pull request, with its reason.',
+      'dependency; a tool joins the list with its reason, in the pull request that first needs it.',
   };
 }
 

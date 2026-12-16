@@ -47,7 +47,7 @@ Three answers are closed, because each is a way around the layers:
 - a public face that offers a name its capability's contract does not state;
 - an exemption in a rule. The rules have no list of exceptions.
 
-The validator refuses a wrong direction. That an element sits in the layer its contract gives is for the review of its pull request.
+The validator refuses a wrong direction. Two things are for the review of a pull request: that an element sits in the layer its contract gives, and that a public face offers only the names its capability's contract states.
 
 ## The top layer
 
@@ -73,7 +73,7 @@ The foundations rest on nothing but the language. This is what each manifest may
 - **`test-support` needs something from a layer.** It depends on no layer. The test that uses the helper hands it the values it needs.
 - **Something needs `proofs`.** A proof is run by its own task and imported by nothing.
 
-**The tools are one closed list**, the constant `TOOLS` of [`validate-foundations-workspace-shape.ts`](../../agent-tools/src/validators/foundations-workspace-shape/validate-foundations-workspace-shape.ts): what lints, compiles, builds, tests and mutates a package. A tool joins it by its own pull request, with its reason.
+**The tools are one closed list**, the constant `TOOLS` of [`validate-foundations-workspace-shape.ts`](../../agent-tools/src/validators/foundations-workspace-shape/validate-foundations-workspace-shape.ts): what lints, compiles, builds, tests and mutates a package. A tool joins it with its reason, in the pull request that first needs it.
 
 **No tool rests on a foundation.** Some of the tools are packages of this repository. If one of them came to depend on a foundation, itself or through a package it lists, the foundation could not be built before its tool, nor the tool before the foundation. So the validator follows what those packages list, and refuses a tool that reaches a package of the foundations. The message gives the chain of names that leads there. Remove the dependency from the tool.
 
