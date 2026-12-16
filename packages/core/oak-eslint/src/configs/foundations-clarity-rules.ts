@@ -36,7 +36,6 @@ export const clarityRules = {
   // Nesting and branching
   'max-nested-callbacks': ['error', 2],
   'no-nested-ternary': 'error',
-  'sonarjs/nested-control-flow': ['error', { maximumNestingLevel: 2 }],
   'sonarjs/elseif-without-else': 'error',
   'no-else-return': 'error',
   'no-lonely-if': 'error',

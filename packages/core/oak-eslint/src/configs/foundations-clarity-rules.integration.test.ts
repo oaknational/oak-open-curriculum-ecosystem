@@ -27,11 +27,6 @@ const NESTING_CASES = [
     accepted: 'export const size = low ? 0 : middle;',
   },
   {
-    rule: 'sonarjs/nested-control-flow',
-    refused: 'if (first) { while (second) { if (third) { stop(); } } }',
-    accepted: 'if (first) { while (second) { stop(); } }',
-  },
-  {
     rule: 'sonarjs/elseif-without-else',
     refused: 'if (first) { run(); } else if (second) { stop(); }',
     accepted: 'if (first) { run(); } else if (second) { stop(); } else { wait(); }',

@@ -5,6 +5,8 @@ import { createMessage, type RuleWithReappraisingMessages } from '../reappraisin
 /** The members that make a property by other means than writing it. */
 const DEFINERS = ['defineProperty', 'defineProperties', '__defineGetter__', '__defineSetter__'];
 
+const CREATE = 'Object.create with a second argument, or not called where it is named,';
+
 function isObject(node: TSESTree.Node): boolean {
   return node.type === 'MemberExpression'
     ? ASTUtils.getPropertyName(node) === 'Object'
@@ -12,12 +14,28 @@ function isObject(node: TSESTree.Node): boolean {
 }
 
 /** A second argument of `Object.create` describes properties; a spread may hold one. */
-function describesProperties(node: TSESTree.CallExpression): boolean {
+function describesNothing(node: TSESTree.CallExpression): boolean {
+  return node.arguments.length < 2 && node.arguments.every((one) => one.type !== 'SpreadElement');
+}
+
+/** `Object.create`, but where it is called at once with a prototype alone. */
+function isCreateThatMayDescribe(node: TSESTree.MemberExpression): boolean {
+  const { parent } = node;
   return (
-    node.callee.type === 'MemberExpression' &&
-    ASTUtils.getPropertyName(node.callee) === 'create' &&
-    isObject(node.callee.object) &&
-    (node.arguments.length > 1 || node.arguments.some((one) => one.type === 'SpreadElement'))
+    ASTUtils.getPropertyName(node) === 'create' &&
+    isObject(node.object) &&
+    !(parent.type === 'CallExpression' && parent.callee === node && describesNothing(parent))
+  );
+}
+
+/** `create` taken out of `Object` by its name. */
+function takesCreate(node: TSESTree.Property): boolean {
+  const holder = node.parent.parent;
+  return (
+    ASTUtils.getPropertyName(node) === 'create' &&
+    holder?.type === 'VariableDeclarator' &&
+    holder.init !== null &&
+    isObject(holder.init)
   );
 }
 
@@ -58,11 +76,16 @@ export const foundationsNoAccessorRule: RuleWithReappraisingMessages<'accessorRe
       ':matches(AccessorProperty, TSAbstractAccessorProperty)'(node: TSESTree.Node) {
         refuse(node, 'an accessor field');
       },
-      MemberExpression: refuseDefiner,
-      'ObjectPattern > Property': refuseDefiner,
-      CallExpression(node) {
-        if (describesProperties(node)) {
-          refuse(node, 'Object.create with a second argument');
+      MemberExpression(node) {
+        refuseDefiner(node);
+        if (isCreateThatMayDescribe(node)) {
+          refuse(node, CREATE);
+        }
+      },
+      'ObjectPattern > Property'(node: TSESTree.Property) {
+        refuseDefiner(node);
+        if (takesCreate(node)) {
+          refuse(node, CREATE);
         }
       },
       "Identifier[name='Proxy']"(node: TSESTree.Identifier) {

@@ -38,6 +38,12 @@ describe('foundations-no-accessor', () => {
     'export const made = Object.create(...given);',
     "export const made = Object['create'](base, descriptors);",
     'export const made = globalThis.Object.create(base, descriptors);',
+    'const { create } = Object; run(create);',
+    'const make = Object.create; run(make);',
+    'export const made = Object.create.call(Object, base, descriptors);',
+    'run(Object.create);',
+    'const { create: make } = globalThis.Object; run(make);',
+    "const { ['create']: make } = Object; run(make);",
     'export const made = new Proxy(target, handler);',
     'export const made = globalThis.Proxy.revocable(target, handler);',
     'export function make(maker: typeof Proxy) { run(maker); }',
@@ -54,6 +60,9 @@ describe('foundations-no-accessor', () => {
     'export const made = Object.freeze({ ok: true });',
     'export const answer = { get: 1, set: 2 };',
     'const { ok } = answer; run(ok);',
+    'const { create } = factory; run(create);',
+    'const { freeze } = Object; run(freeze);',
+    'for (const { create } of makers) { run(create); }',
   ])('passes: %s', (code) => {
     expect(reports(code)).toStrictEqual([]);
   });

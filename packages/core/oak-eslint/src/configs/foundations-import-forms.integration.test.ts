@@ -121,6 +121,19 @@ describe.each(['parts', 'test-support'])(
       'run(Math.random());',
       'export const chance = Math.random;',
       'const { random } = Math; run(random);',
+      'run(process.env);',
+      'run(globalThis.process);',
+      'run(performance.now());',
+      'run(crypto.randomUUID());',
+      'run(globalThis);',
+      'run(global);',
+      'run(size.toLocaleString());',
+      'run(day.toLocaleDateString());',
+      'run(day.toLocaleTimeString());',
+      'run(word.toLocaleUpperCase());',
+      'run(word.toLocaleLowerCase());',
+      'run(word.localeCompare(other));',
+      'const { localeCompare } = word; run(localeCompare);',
     ])('a read is refused: %s', (code) => {
       expect(refusals(foundationsBlocks(folder), 'a/index.ts', code)).toStrictEqual([
         NOTHING_LEAVES,
@@ -153,6 +166,9 @@ describe('a read that is lawful', () => {
   it.each([
     ['parts', 'a/index.ts', 'export type Moment = Date;'],
     ['parts', 'a/index.ts', 'run(Math.trunc(size));'],
+    ['parts', 'a/index.ts', 'run(word.toUpperCase());'],
+    ['parts', 'a/index.ts', 'export function run(process: number): number { return process; }'],
+    ['top', 'heap/a/index.ts', 'run(host.performance);'],
     ['proofs', 'timing/run.ts', 'run(Date.now());'],
     ['parts', 'vitest.config.ts', 'run(Date.now());'],
   ])('in %s, %s may hold: %s', (folder, file, code) => {
