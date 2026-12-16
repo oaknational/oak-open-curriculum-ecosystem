@@ -19,7 +19,7 @@ depends_on:
     kind: blocking
   - plan: reliable-atoms-workspace-shape
     kind: beneficial
-last_updated: 2026-12-11
+last_updated: 2026-12-16
 ---
 
 # Capability Foundations first delivery
