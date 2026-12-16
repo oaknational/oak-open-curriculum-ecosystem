@@ -84,8 +84,10 @@ updating all consumers silently breaks their boundary rules.
 `createFoundationsWorkspaceConfig({ dir })` is the whole configuration of a workspace of the
 Capability Foundations: `strict` with smaller limits on size and complexity, rules of clarity, and inline configuration
 turned off. The limits and the rules are in
-[`foundations-rules.ts`](src/configs/foundations-rules.ts) and
-[`foundations-clarity-rules.ts`](src/configs/foundations-clarity-rules.ts).
+[`foundations-size-rules.ts`](src/configs/foundations-size-rules.ts) and
+[`foundations-clarity-rules.ts`](src/configs/foundations-clarity-rules.ts). A processor,
+[`foundations-link.ts`](src/processors/foundations-link.ts), ends each report with the section of the foundations'
+README that says how it is mended.
 
 ### Restricted Type Patterns
 

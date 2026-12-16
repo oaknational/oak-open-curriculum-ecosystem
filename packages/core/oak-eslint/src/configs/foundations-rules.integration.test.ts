@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { foundationsRuleBlocks } from './foundations-rules.js';
-import { lintFixture } from './test-helpers/lint-fixture.js';
+import { lintFixture, linter, TYPED_RULES_OVERRIDE } from './test-helpers/lint-fixture.js';
 
 /**
  * What a workspace of the Capability Foundations is held to: the limits on size
@@ -91,10 +91,22 @@ describe.each(['', '  // a comment'])('a line holding "%s" counts as a line', (f
     );
   });
 
+  it('of a function, and one at its limit is accepted', () => {
+    expect(rulesBroken(functionOfLines(25, filler), SOURCE_FILE)).not.toContain(
+      'max-lines-per-function',
+    );
+  });
+
   it('of a file', () => {
     const file = [...repeated(filler, 100), 'run();'].join('\n');
 
     expect(rulesBroken(file, SOURCE_FILE)).toContain('max-lines');
+  });
+
+  it('of a file, and one at its limit is accepted', () => {
+    const file = [...repeated(filler, 99), 'run();'].join('\n');
+
+    expect(rulesBroken(file, SOURCE_FILE)).not.toContain('max-lines');
   });
 });
 
@@ -104,6 +116,7 @@ describe.each(['', '  // a comment'])('a line holding "%s" counts as a line', (f
  */
 const LINT_OFF = ['eslint', 'disable'].join('-');
 const LINT_SET = ['eslint', 'max-lines: "off"'].join(' ');
+const APPROVED = 'JC:';
 const COMPILER_QUIET = ['@ts', 'expect', 'error'].join('-');
 
 describe('a comment loosens nothing', () => {
@@ -113,6 +126,7 @@ describe('a comment loosens nothing', () => {
     `/* ${LINT_SET} */`,
     `/* ${LINT_OFF} */`,
     `/* ${LINT_OFF} max-lines -- a reason given at length */`,
+    `/* ${LINT_OFF} max-lines -- ${APPROVED} a reason given at length */`,
   ])('a file over its limit is refused under %s', (comment) => {
     expect(rulesBroken(`${comment}\n${tooLong}`, SOURCE_FILE)).toContain('max-lines');
   });
@@ -146,5 +160,26 @@ describe('a test file keeps the refusals of the shared test rules', () => {
 
   it('a read of the environment is refused', () => {
     expect(rulesBroken('run(process.env);', TEST_FILE)).toContain('no-restricted-syntax');
+  });
+});
+
+describe('a report of the configuration', () => {
+  it('ends with the section that says how it is mended', () => {
+    const [over] = LIMITS;
+    const report = lintFixture(CONFIG, over.over, SOURCE_FILE).messages.find(
+      (message) => message.ruleId === over.rule,
+    );
+
+    expect(report?.message).toMatch(/ How: packages\/foundations\/README\.md#[a-z-]+$/u);
+  });
+
+  it('keeps the fix of its rule', () => {
+    const fixed = linter.verifyAndFix(
+      'export function zero(): number { let size = 0; return -size; }',
+      [...CONFIG, TYPED_RULES_OVERRIDE],
+      { filename: SOURCE_FILE },
+    );
+
+    expect(fixed.output).toContain('const size = 0;');
   });
 });

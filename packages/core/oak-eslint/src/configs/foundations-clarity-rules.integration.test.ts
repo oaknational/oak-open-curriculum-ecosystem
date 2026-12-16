@@ -199,3 +199,12 @@ describe('unicorn/filename-case', () => {
     );
   });
 });
+
+describe('a form the rules of clarity leave open', () => {
+  it.each([
+    'export function ok(value: number): Ok { return { ok: true, value }; }',
+    'export class Full extends Error { readonly name = 1; } export class Empty extends Error { readonly name = 0; }',
+  ])('accepts: %s', (code) => {
+    expect(rulesBroken(code, SOURCE_FILE)).toStrictEqual([]);
+  });
+});
