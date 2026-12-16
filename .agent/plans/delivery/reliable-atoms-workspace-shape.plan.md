@@ -165,7 +165,7 @@ Constraints the estate does not yet carry, added for the class (all at
   `@typescript-eslint/prefer-readonly`.
 - Clarity of names and values: `@typescript-eslint/naming-convention`
   (camelCase values, PascalCase types, UPPER_CASE module constants; PascalCase also for a
-  constant and for a parameter); `unicorn/filename-case` kebab-case;
+  parameter); `unicorn/filename-case` kebab-case;
   `id-length` minimum 2; `@typescript-eslint/no-magic-numbers` (ignoring
   −1, 0 and 1, enums, readonly class properties and type indexes);
   `@typescript-eslint/no-shadow`; `no-param-reassign`.
