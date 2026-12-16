@@ -146,8 +146,7 @@ Existing budgets, stricter for the class (estate strict tier → class):
 | `sonarjs/cognitive-complexity`          | 15     | 6     |
 | `sonarjs/no-nested-functions` threshold | 4      | 2     |
 
-Constraints the estate does not yet carry, added for the class (all at
-`error`):
+The class's other constraints (all at `error`):
 
 - Size and nesting: `@typescript-eslint/max-params` 3; `max-nested-callbacks`
   2; `no-nested-ternary`;
