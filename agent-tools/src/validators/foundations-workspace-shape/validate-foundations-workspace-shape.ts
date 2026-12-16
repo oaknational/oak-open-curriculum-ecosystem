@@ -2,12 +2,12 @@
 
 /**
  * The validator of the foundations: the packages of `packages/foundations` are
- * built in layers, and this holds the order of the layers and what may enter
- * and leave them, over what git tracks.
+ * built in layers, and this holds the order of the layers, what may enter and
+ * leave them, and the folders inside each package, over what git tracks.
  *
  * It reads the list of layers, the foundations' README, every `package.json` of
- * the repository, the overrides of the workspace file, and the source of the
- * tools whose refusals link to the README. It reads no import: a package reaches
+ * the repository, the overrides of the workspace file, the lint configuration of
+ * each package, and the source of the tools whose refusals link to the README. It reads no import: a package reaches
  * another through its manifest.
  *
  * It runs in the root `repo-validators:check`, which `pnpm check` runs at the
@@ -37,7 +37,9 @@ import {
   type FoundationsTexts,
 } from './foundations-gate.js';
 import { FOUNDATIONS_FOLDER } from './foundations-layers.js';
+import { CONFIGURATION_FILE } from './foundations-one-configuration.js';
 import { WORKSPACE_PATH } from './foundations-overrides.js';
+import { type FolderLimits } from './foundations-shape-rules.js';
 import { type FoundationsTools } from './foundations-tools.js';
 
 const TOOL = 'validate-foundations-workspace-shape';
@@ -64,6 +66,9 @@ const TOOLS: FoundationsTools = {
   testSupport: ['@oaknational/type-helpers'],
 };
 
+/** The most a folder of the foundations holds. A folder that needs more is divided, and these stay. */
+const LIMITS: FolderLimits = { typescriptFiles: 5, files: 7, folders: 7 };
+
 /** The folders of the tools whose refusals link to the README. */
 const SOURCE_FOLDERS = [
   'agent-tools/src/validators/foundations-workspace-shape/',
@@ -75,6 +80,17 @@ const SINGLE_TEXTS = new Set([LAYERS_PATH, README_PATH, WORKSPACE_PATH]);
 
 function isManifest(path: string): boolean {
   return path === 'package.json' || path.endsWith('/package.json');
+}
+
+/** Whether a path is the lint configuration at a package's root. */
+function isConfiguration(path: string): boolean {
+  const [folder, file] = path.slice(FOUNDATIONS_FOLDER.length + 1).split('/');
+  return file === CONFIGURATION_FILE && path === `${FOUNDATIONS_FOLDER}/${folder}/${file}`;
+}
+
+/** Whether a path is one whose text the gate judges. */
+function isRead(path: string): boolean {
+  return SINGLE_TEXTS.has(path) || isManifest(path) || isConfiguration(path) || isSource(path);
 }
 
 function isSource(path: string): boolean {
@@ -90,9 +106,7 @@ function readTexts(
   repoRoot: string,
   entries: readonly TrackedEntry[],
 ): Result<FoundationsTexts, string> {
-  const wanted = entries
-    .map(({ path }) => path)
-    .filter((path) => SINGLE_TEXTS.has(path) || isManifest(path) || isSource(path));
+  const wanted = entries.map(({ path }) => path).filter(isRead);
   const read = readScanFiles(repoRoot, wanted);
   if (!read.ok) {
     return err(describeUnreadable(read.error));
@@ -110,6 +124,7 @@ function readTexts(
     layers: textOf.get(LAYERS_PATH),
     readme: textOf.get(README_PATH),
     manifests: read.value.filter(({ path }) => isManifest(path)),
+    configurations: read.value.filter(({ path }) => isConfiguration(path)),
     sources: read.value.filter(({ path }) => isSource(path)),
     workspace,
     entries,
@@ -130,7 +145,7 @@ if (!texts.ok) {
   process.exit(2);
 }
 
-const findings = checkFoundations(texts.value, TOOLS);
+const findings = checkFoundations(texts.value, { tools: TOOLS, limits: LIMITS });
 if (findings.length > 0) {
   writeErrorLine(`✖ ${TOOL}: ${String(findings.length)} refused:`);
   for (const finding of findings) {

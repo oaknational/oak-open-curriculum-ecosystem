@@ -4,7 +4,7 @@ The Capability Foundations are our own algorithms and data structures, and the p
 
 This folder holds them in layers. A layer is built only from more general layers, and the lowest rests on nothing but the language. The order keeps each proof worth having: what is proved of a part stays proved in everything built from it, because nothing beneath can come to depend on what is above.
 
-A validator holds the layers. It runs in `pnpm check` and in CI, as `pnpm --filter @oaknational/agent-tools validate-foundations-workspace-shape`. When it refuses something, it prints the name of a rule and a link to the section below that says how the thing is mended. These are its three rules of the layers:
+A validator holds the layers, and the folders inside them. It runs in `pnpm check` and in CI, as `pnpm --filter @oaknational/agent-tools validate-foundations-workspace-shape`. When it refuses something, it prints the name of a rule and a link to the section below that says how the thing is mended. Its rules of packages and folders are in the sections that follow. These are its three rules of the layers:
 
 | Rule                                   | What it refuses                                                                                                                                                           | What it protects                                                                                                    |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
@@ -26,6 +26,8 @@ A validator holds the layers. It runs in `pnpm check` and in CI, as `pnpm --filt
 Each layer is one package, in the folder of its name. The package is named `@oaknational/foundations-` and then the layer's name. The last layer in the list is the top layer, and its package is `@oaknational/foundations` alone. A layer has its package from its first element, so a name in the list can stand for a package that is not here yet.
 
 Two packages are no layer. `@oaknational/foundations-test-support`, in `test-support`, holds what only tests import. `@oaknational/foundations-proofs`, in `proofs`, holds what proves the others. Each arrives with the first thing it holds.
+
+Every folder of `packages/foundations` is a package: a layer's, `test-support` or `proofs`. Its manifest gives its name, which is its folder's as above, and its class, `"workspaceClass": "capability-foundations"`. [ADR-041](../../docs/architecture/architectural-decisions/041-workspace-structure-option-a.md) places the class's workspaces under `packages/foundations`; the validator holds that placement and the declaration to each other, so a package here that does not state the class is refused, and so is a manifest anywhere else that states it.
 
 A package has one manifest, at its root. The validator refuses a `package.json` anywhere else under this folder (`foundations-packages-are-the-list`), because no rule of the layers would judge it. Remove it: what its folder holds is an element of the package around it, or belongs in a package of its own that the list names.
 
@@ -76,6 +78,86 @@ The foundations rest on nothing but the language. This is what each manifest may
 **The tools are one closed list**, the constant `TOOLS` of [`validate-foundations-workspace-shape.ts`](../../agent-tools/src/validators/foundations-workspace-shape/validate-foundations-workspace-shape.ts): what lints, compiles, builds, tests and mutates a package. A tool joins it with its reason, in the pull request that first needs it.
 
 **No tool rests on a foundation.** Some of the tools are packages of this repository. If one of them came to depend on a foundation, itself or through a package it lists, the foundation could not be built before its tool, nor the tool before the foundation. So the validator follows what those packages list, and refuses a tool that reaches a package of the foundations. The message gives the chain of names that leads there. Remove the dependency from the tool.
+
+## A folder at its limit
+
+A folder holds at most five TypeScript files, seven files of any kind, and seven folders. The limits bind every folder here, `packages/foundations` and the root of each package among them, and they count what git tracks. A test is a TypeScript file, and so is a declaration file.
+
+A folder at its limit that needs one thing more holds more than one idea. Divide along conceptual boundaries. Each boundary is a folder, and each folder has one strictly defined interface. So find where the ideas part, name each for what it is, and give each its folder. Files moved into a folder to bring a count down leave the ideas where they were.
+
+**An element is divided into parts.** Here an element that arranged values and also moved one of them along a path has become two parts, and its own interface:
+
+```text
+an-element/
+  index.ts               offers the names it offered before
+  index.unit.test.ts
+  arrangement/
+    index.ts
+    index.unit.test.ts
+  path/
+    index.ts
+    index.unit.test.ts
+```
+
+Nothing that imports the element changes, because its `index.ts` goes on offering the same names. A part holds files and no folder: a part that needs parts of its own has an interface worth declaring, so it is an element.
+
+**A layer is divided into folders of elements.** A layer holds seven elements at its root. The eighth brings the first division: every element moves into a folder named for the idea it shares with the others there.
+
+```text
+a-layer/
+  answers/
+    a-result/
+    an-error/
+  places/
+    a-tree/
+```
+
+The package's `exports` then names each element under its division, `./answers/a-result`, and every import of the layer's elements changes with it, in the same pull request.
+
+## One interface a folder
+
+An element is a folder that offers one thing. It sits at the root of its package, or one folder down where the package is divided, and it may be divided into parts, each a folder of its own. Every element and every part has exactly one interface file, `index.ts`, and beside it at least one test file, whose name ends `.test.ts`.
+
+The interface declares what the folder offers, or offers by name what the folder's other files and its parts declare. Whatever is outside the folder imports the interface and no other file of it, so what is inside can change freely.
+
+A test enters through the interface too: it imports `./index.js`, and no other file of its folder. Code that a test cannot reach that way is code no caller can reach. The validator sees that the test file is there. What the test imports is for the review of a pull request.
+
+A package is entered through its `exports`, which names each of its elements by the path of its folder, and nothing else:
+
+```json
+{
+  "./an-element": {
+    "types": "./dist/an-element/index.d.ts",
+    "import": "./dist/an-element/index.js"
+  }
+}
+```
+
+There is no `.` entry: an importer names the element it composes. An element joins `exports` when it arrives, and leaves it when it goes.
+
+A package's root holds folders and the files that configure its tools. Its only TypeScript files are named for a tool, `<tool>.config.ts`; a source file there belongs in an element.
+
+`proofs` holds what proves the others and offers nothing, so this section does not bind it.
+
+## Where an element sits
+
+In the top layer, a public face sits in the folder of the capability it is the face of, and never at the package's root. Its specifier is then `@oaknational/foundations/<capability>/<face>` from its birth, and no later face changes it.
+
+In every other package that holds elements, they all sit at the root, or they all sit in divisions. A package with some of each has two ways to look for an element. When a layer is first divided, every element moves ("A folder at its limit", above).
+
+## One configuration for every package
+
+Every package here is linted by one configuration, with nothing ignored but what a build makes. Its `eslint.config.ts` is this text, to the byte:
+
+```ts
+import { createFoundationsWorkspaceConfig } from '@oaknational/eslint-plugin-standards';
+
+export default createFoundationsWorkspaceConfig({ dir: import.meta.dirname });
+```
+
+Its `lint` script is `eslint --max-warnings 0 .`. A package holds no other ESLint configuration, in any folder, because ESLint takes a file's configuration from the folder nearest to it. And nothing is tracked in the folders the configuration ignores at a package's root, `dist`, `coverage`, `reports`, `.turbo`, `.stryker-tmp` and `node_modules`, because no rule would read it.
+
+When the lint refuses something, mend the code. A rule that is wrong for every package here is changed once, in the shared configuration.
 
 ## What the checker reads
 
