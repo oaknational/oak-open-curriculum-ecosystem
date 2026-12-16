@@ -19,22 +19,28 @@ interface Given {
   readonly folder?: string;
   readonly text?: string;
   readonly manifest?: string;
+  /** Further paths tracked in the package. */
   readonly others?: readonly string[];
+  /** Further paths, from the repository's root. */
+  readonly elsewhere?: readonly string[];
 }
 
 const MANIFEST = JSON.stringify({ scripts: { lint: 'eslint --max-warnings 0 .' } });
 
 function check(given: Given) {
-  const { folder = 'lower', text, manifest = MANIFEST, others = [] } = { text: TEXT, ...given };
+  const { folder = 'lower', text, manifest = MANIFEST } = { text: TEXT, ...given };
+  const { others = [], elsewhere = [] } = given;
   const at = `packages/foundations/${folder}`;
   const manifests = [{ path: `${at}/package.json`, content: manifest }];
   const configurations =
     text === undefined ? [] : [{ path: `${at}/eslint.config.ts`, content: text }];
   const paths = [...manifests, ...configurations].map(({ path }) => path);
-  const entries = [...paths, ...others.map((path) => `${at}/${path}`)].map((path) => ({
-    path,
-    mode: '100644',
-  }));
+  const entries = [...paths, ...others.map((path) => `${at}/${path}`), ...elsewhere].map(
+    (path) => ({
+      path,
+      mode: '100644',
+    }),
+  );
   return checkOneConfiguration(LAYERS, entries, manifests, configurations);
 }
 
@@ -113,9 +119,8 @@ describe('checkOneConfiguration', () => {
     expect(check({ manifest: '[]' })).toStrictEqual([]);
   });
 
-  it('says nothing of a folder the list does not name, nor of a package elsewhere', () => {
+  it('says nothing of a folder the list does not name, nor of a configuration elsewhere', () => {
     expect(check({ folder: 'other', text: undefined, manifest: '{}' })).toStrictEqual([]);
-    const entries = [{ path: 'packages/core/a/eslint.config.mjs', mode: '100644' }];
-    expect(checkOneConfiguration(LAYERS, entries, [], [])).toStrictEqual([]);
+    expect(check({ elsewhere: ['packages/core/a/eslint.config.mjs'] })).toStrictEqual([]);
   });
 });
