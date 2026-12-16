@@ -55,6 +55,19 @@ const TEST_REFUSALS = {
   'no-restricted-properties': testRules['no-restricted-properties'],
 } as const;
 
+/**
+ * Below the top layer, the constructs of one list. Four rules of the shared
+ * configuration ask for another construct where the list has a lawful one (`??`,
+ * `?.`, `for…of` and `.at(`), and their fix would write it, so they are off there.
+ */
+const STRICT_SUBSET = {
+  '@oaknational/foundations-strict-subset': 'error',
+  '@typescript-eslint/prefer-for-of': 'off',
+  '@typescript-eslint/prefer-nullish-coalescing': 'off',
+  '@typescript-eslint/prefer-optional-chain': 'off',
+  'unicorn/prefer-at': 'off',
+} as const satisfies Linter.RulesRecord;
+
 export interface FoundationsRuleBlocksInput {
   readonly folder: FoundationsFolder;
   /** The names of Node's own modules, without their prefix. */
@@ -123,8 +136,7 @@ export function foundationsRuleBlocks(
         // No source imports the two packages that are no layer, so a tool is theirs to use.
         'import-x/no-extraneous-dependencies': listedPackages(kind !== 'layer'),
         ...hostReads,
-        '@oaknational/foundations-strict-subset':
-          kind === 'layer' && !input.folder.isTop ? 'error' : 'off',
+        ...(kind === 'layer' && !input.folder.isTop ? STRICT_SUBSET : {}),
       },
     },
   ];

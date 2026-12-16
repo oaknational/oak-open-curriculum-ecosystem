@@ -137,6 +137,10 @@ describe('a row', () => {
     inF('row.push(a); row.pop(); return row.length;'),
     inF('return row[a];'),
     'export function f(row: readonly string[]): number { return row.length; }',
+    inF('return row[row.length - 1];'),
+    inF(
+      'const made = [a, b]; let sum = 0; for (let at = 0; at < made.length; at += 1) { if (made[at] === a) { sum += 1; } } return sum;',
+    ),
   ])('passes: %s', passes);
 
   it.each([
@@ -158,6 +162,7 @@ describe('a read of a named property', () => {
     'type Kept = { readonly ok: true; readonly size: number } | { readonly ok: false }; export function f(kept: Kept): number { return kept.ok ? kept.size : 0; }',
     'interface Holder { readonly answer: Answer } export function f(it: Holder): boolean { return it.answer.ok; }',
     'export function f(answer: Answer | undefined): boolean { return answer !== undefined && answer.ok; }',
+    'export function f(size: number | undefined): number { return size === undefined ? 0 : size; }',
     'interface Row { readonly length: number } export function lengthOf(row: Row): number { return row.length; }',
   ])('passes: %s', passes);
 

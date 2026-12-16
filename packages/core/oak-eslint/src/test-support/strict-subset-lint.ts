@@ -25,16 +25,28 @@ const IMPORTS =
 /** What a report on the text's first line is, where the list does not name a construct. */
 export const NOT_ON_THE_LIST = { line: 2, section: 'no-exception-inside' };
 
-/** What the strict subset reports in a text, whose first line is the file's second. */
+/** Rules of the shared configuration that ask for a construct the list does not name. */
+const ASKS_FOR_ANOTHER: ReadonlySet<string | null> = new Set([
+  '@typescript-eslint/prefer-for-of',
+  '@typescript-eslint/prefer-nullish-coalescing',
+  '@typescript-eslint/prefer-optional-chain',
+  'unicorn/prefer-at',
+]);
+
+/**
+ * What the strict subset reports in a text, whose first line is the file's second.
+ * It throws where another rule asks for a construct off the list, since no text
+ * could then satisfy both.
+ */
 export function strictSubsetReports(code: string): ReturnType<typeof reportsOf> {
   const messages = typedLint({
     config: foundationsBlocks('steps'),
     files: { [elementAt('parts', 'kinds')]: NEIGHBOUR, [FILE]: `${IMPORTS}\n${code}` },
     lint: FILE,
   });
-  const unread = messages.find((message) => message.fatal);
-  if (unread) {
-    throw new Error(unread.message);
+  const other = messages.find(({ fatal, ruleId }) => fatal ?? ASKS_FOR_ANOTHER.has(ruleId));
+  if (other) {
+    throw new Error(other.message);
   }
   return reportsOf('foundations-strict-subset', messages);
 }
