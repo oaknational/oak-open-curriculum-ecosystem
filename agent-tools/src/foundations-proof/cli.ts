@@ -6,7 +6,8 @@
  * on demand from the repository root. It reports, and no gate runs it.
  *
  * The element is given by the path of its built file, so this tool imports no
- * part of the foundations.
+ * part of the foundations. It copies and runs that file, so it takes none from
+ * outside their folder.
  */
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
@@ -14,6 +15,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
+import { assertPathWithinBase } from '@oaknational/safe-path';
 import { typeSafeKeys } from '@oaknational/type-helpers';
 import { z } from 'zod';
 
@@ -25,6 +27,9 @@ import type { Subject } from './programs.js';
 
 const USAGE =
   'Usage: foundations-proof timing|whole-domain --element <built file> [--processes 30]';
+
+/** The one folder an element is taken from, whose files this tool copies and runs. */
+const FOUNDATIONS_FOLDER = 'packages/foundations';
 
 /** Each way Node is run: with recompilation held to the main thread, and as it comes. */
 const NODE_MODES = [
@@ -108,13 +113,18 @@ function main(): void {
     process.exitCode = 2;
     return;
   }
+  const repositoryRoot = process.cwd();
+  const element = assertPathWithinBase(
+    path.resolve(repositoryRoot, values.element),
+    path.join(repositoryRoot, FOUNDATIONS_FOLDER),
+  );
   const processes = z.coerce.number().int().positive().parse(values.processes);
   const root = mkdtempSync(path.join(tmpdir(), 'foundations-proof-'));
   writeLine(JSON.stringify({ node: process.version, platform: process.platform, root }));
   if (command === 'timing') {
-    runTiming(values.element, root, processes);
+    runTiming(element, root, processes);
   } else {
-    runWholeDomain(values.element, root);
+    runWholeDomain(element, root);
   }
 }
 
