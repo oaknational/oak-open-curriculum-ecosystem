@@ -44,6 +44,7 @@
     "skills-adapter-generate": "cd .. && tsx agent-tools/src/bin/skills-adapter-generate.ts --prefix=oak-",
     "repo-check": "cd .. && pnpm exec tsx agent-tools/src/repo-check/repo-check.ts",
     "gate-slot": "cd .. && pnpm exec tsx agent-tools/src/gate-slot/gate-slot.ts",
+    "foundations-proof": "cd .. && pnpm exec tsx agent-tools/src/foundations-proof/cli.ts",
     "pre-tool-use-dispatch": "cd .. && pnpm exec tsx agent-tools/src/hook-policy/pre-tool-use-dispatch.ts",
     "check-encoding": "cd .. && node agent-tools/dist/src/encoding/check-encoding.js",
     "check-commit-message": "cd .. && pnpm exec tsx agent-tools/src/commit-advisories/check-commit-message.ts",
