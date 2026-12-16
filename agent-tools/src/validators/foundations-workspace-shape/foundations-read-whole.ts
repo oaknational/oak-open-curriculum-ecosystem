@@ -9,8 +9,8 @@
  * @packageDocumentation
  */
 
+import { atxHeadings } from '../../core/markdown/markdown-headings.js';
 import { type ScanFile } from '../../core/tracked-file-scan.js';
-import { atxHeadings } from '../core-host-names/markdown-headings.js';
 
 import { type Finding } from './foundations-findings.js';
 import { FOUNDATIONS_FOLDER } from './foundations-layers.js';

@@ -28,15 +28,14 @@
  * word is not the host.
  *
  * Only ATX headings outside fenced code blocks are inspected (the reading is
- * `markdown-headings.ts`), and the changelog itself is exempt: its headings
+ * `core/markdown/markdown-headings.ts`), and the changelog itself is exempt: its headings
  * carry the tag by convention, a record of who changed the Core, not a decision.
  *
  * @packageDocumentation
  */
 
+import { atxHeadings } from '../../core/markdown/markdown-headings.js';
 import { type ScanFile } from '../../core/tracked-file-scan.js';
-
-import { atxHeadings } from './markdown-headings.js';
 
 /** The Core's directory, with its trailing separator. */
 const CORE_PREFIX = '.agent/practice-core/';

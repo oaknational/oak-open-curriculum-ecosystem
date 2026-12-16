@@ -88,7 +88,7 @@ Dynamics: work the story does not require is routed to a named home, never absor
   Misleading docs are blocking (`principles.md` §Code Quality), so each is corrected in the unit
   that already edits its file.
 - Nine code-fence detectors in agent-tools disagree. Three track the CommonMark closer rule
-  (`validators/core-host-names/markdown-headings.ts`, `validators/plan-schema/yaml-fence-blocks.ts`,
+  (`core/markdown/markdown-headings.ts`, `validators/plan-schema/yaml-fence-blocks.ts`,
   `subagent-declarations/system-prompt-block.ts`); six toggle on any fence-like line
   (`validators/cited-paths/extract-path-citations.ts`, `validators/cited-scripts/extract-script-citations.ts`,
   `validators/markdown-links/validate-markdown-links-helpers.ts:72`,

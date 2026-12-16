@@ -2,11 +2,10 @@
  * The ATX headings of a Markdown document, read outside fenced code.
  *
  * @remarks
- * Its own home because it is a Markdown concern, not a host-name one: the
- * host-name heading validator consumes {@link atxHeadings} and knows nothing of
- * fences. Fences are read as CommonMark reads them, through the shared
- * fence-line model (`core/markdown/fence-line.ts`) the plan corpus's YAML fence
- * scanner also draws on: an opener is three or more backticks or tildes after
+ * A Markdown concern, so a validator that reads headings consumes
+ * {@link atxHeadings} and knows nothing of fences. Fences are read as
+ * CommonMark reads them, through the shared fence-line model
+ * (`core/markdown/fence-line.ts`): an opener is three or more backticks or tildes after
  * up to three spaces, a backtick opener's info string may not contain a
  * backtick (which keeps inline code from opening a block), and a closer is the
  * same character, no shorter, with nothing after the run. A heading quoted
@@ -14,13 +13,13 @@
  * run followed by text leaves the fence open, as the specification says.
  *
  * Top-level fences only, which is the whole contract: a heading inside a
- * blockquote or a list item is not an ATX heading of the document, and the
- * Core's records do not nest fences in containers.
+ * blockquote or a list item is not an ATX heading of the document, and a fence
+ * nested in one is not read as a fence.
  *
  * @packageDocumentation
  */
 
-import { closesFence, fenceOpenerOf } from '../../core/markdown/fence-line.js';
+import { closesFence, fenceOpenerOf } from './fence-line.js';
 
 /** An ATX heading: one to six hashes, a space or tab, then the text (optional, starting on a non-blank). */
 const ATX_HEADING = /^ {0,3}(#{1,6})[ \t]+([^ \t].*)?$/u;
