@@ -8,7 +8,7 @@
 
 import path from 'node:path';
 
-import { type WorkspaceDepFsIo } from './bootstrap-helpers.js';
+import { type WorkspaceDepFsIo } from './bootstrap-staleness.js';
 
 /**
  * The witness paths a finished build did not write. The bootstrap checks this

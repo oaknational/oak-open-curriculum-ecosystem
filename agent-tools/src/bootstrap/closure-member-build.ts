@@ -17,11 +17,8 @@ import path from 'node:path';
 import { writeLine, writeErrorLine } from '../core/terminal-output.js';
 
 import { productionWorkspaceDepFsIo } from './bootstrap-helpers-io.js';
-import {
-  binPathFromManifest,
-  interpretSpawnOutcome,
-  workspaceDepDistIsStale,
-} from './bootstrap-helpers.js';
+import { binPathFromManifest, interpretSpawnOutcome } from './bootstrap-helpers.js';
+import { workspaceDepDistIsStale } from './bootstrap-staleness.js';
 import { missingDistArtifacts } from './dist-witnesses.js';
 import { type InstallTimeDep } from './install-time-closure.js';
 
@@ -50,7 +47,7 @@ function runStep(label: string, binPath: string, args: readonly string[], cwd: s
 
 /**
  * Build one workspace dep with its own toolchain (tsup JS + tsc declarations),
- * unless its built `dist` is already current for the present `src`.
+ * unless its built `dist` is already current for the present source.
  *
  * Rebuilds on staleness, not mere absence: a warm checkout that pulls new leaf
  * source over an old `dist` must rebuild, or agent-tools' own `tsc` fails

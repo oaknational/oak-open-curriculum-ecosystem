@@ -2,7 +2,7 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { type WorkspaceDepFsIo } from './bootstrap-helpers.js';
+import { type WorkspaceDepFsIo } from './bootstrap-staleness.js';
 import { missingDistArtifacts } from './dist-witnesses.js';
 
 /** A seam over files that exist at the given paths; every other path reads missing. */
