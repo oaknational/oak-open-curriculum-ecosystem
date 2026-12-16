@@ -3,7 +3,8 @@
  * enforce the workspace-config isolation and ESM rulings (owner rulings
  * 2026-08-09): `workspace-config-containment`,
  * `workspace-config-no-phantom-deps`, `no-commonjs-require`, and
- * `no-dynamic-import`.
+ * `no-dynamic-import`; and for the rule of entry into the Capability
+ * Foundations, `foundations-entered-by-the-top-layer`.
  *
  * The rules AND the enforcement options under test load BY REFERENCE
  * from the real root `.dependency-cruiser.mjs` — never copied — so this
@@ -27,6 +28,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   cruiseFixture,
   makeDepcruiseFixture,
+  topLayerFolder,
   type DepcruiseFixture,
   type FixtureViolation,
 } from './test-helpers/depcruise-fixture.js';
@@ -38,6 +40,62 @@ const RULE_NAMES = [
   'workspace-config-no-phantom-deps',
   'no-commonjs-require',
   'no-dynamic-import',
+  'foundations-entered-by-the-top-layer',
+] as const;
+
+const TOP_LAYER = topLayerFolder(repoRoot);
+
+/** Files outside the foundations, each with the one thing it imports: these reach past the top layer's build. */
+const ENTERING_INSIDE = [
+  {
+    reach: 'a source file by its path',
+    from: 'packages/core/entering-a/src/by-path.ts',
+    to: 'packages/foundations/inner/x/index.js',
+    keyword: 'import',
+  },
+  {
+    reach: 'a type by its path',
+    from: 'packages/core/entering-a/src/type-by-path.ts',
+    to: 'packages/foundations/inner/x/index.js',
+    keyword: 'import type',
+  },
+  {
+    reach: 'a source file from libs',
+    from: 'packages/libs/entering-b/src/by-path.ts',
+    to: 'packages/foundations/inner/x/index.js',
+    keyword: 'import',
+  },
+  {
+    reach: 'the build of a layer below the top',
+    from: 'packages/core/entering-a/src/inner-build.ts',
+    to: 'packages/foundations/inner/dist/x/index.js',
+    keyword: 'import',
+  },
+  {
+    reach: "the top layer's source",
+    from: 'packages/core/entering-a/src/top-source.ts',
+    to: `${TOP_LAYER}/x/index.js`,
+    keyword: 'import',
+  },
+] as const;
+
+/** Files that import what they may. */
+const LAWFUL_REACH = [
+  {
+    reach: "the top layer's build",
+    from: 'packages/core/entering-a/src/top-build.ts',
+    to: `${TOP_LAYER}/dist/x/index.js`,
+  },
+  {
+    reach: 'one layer from another, by this rule',
+    from: 'packages/foundations/outer/y/index.ts',
+    to: 'packages/foundations/inner/x/index.js',
+  },
+  {
+    reach: 'a folder whose name only begins as the foundations do',
+    from: 'packages/core/entering-a/src/another-folder.ts',
+    to: 'packages/foundations-x/y/index.js',
+  },
 ] as const;
 
 let fixture: DepcruiseFixture;
@@ -102,6 +160,16 @@ beforeAll(async () => {
     'packages/core/fixture-b/tsup.config.ts',
     ["import { thing } from './src/thing.js';", 'export const config = thing;', ''].join('\n'),
   );
+
+  // Each way into the foundations from outside, and what may be imported.
+  for (const { from, to, keyword } of [
+    ...ENTERING_INSIDE,
+    ...LAWFUL_REACH.map((lawful) => ({ ...lawful, keyword: 'import' })),
+  ]) {
+    const specifier = path.posix.relative(path.posix.dirname(from), to);
+    write(to, 'export const x = 1;\n');
+    write(from, `${keyword} { x } from '${specifier}';\nexport { x };\n`);
+  }
 
   violations = await cruiseFixture({
     repoRoot,
@@ -173,6 +241,24 @@ describe('dependency-cruiser boundary rules (red-proofs against the real config)
       }),
     ).toHaveLength(1);
   });
+
+  it.each(ENTERING_INSIDE)(
+    'foundations-entered-by-the-top-layer fires on an import from outside of $reach',
+    ({ from, to }) => {
+      expect(
+        violationsMatching({ ruleName: 'foundations-entered-by-the-top-layer', from, to }),
+      ).toHaveLength(1);
+    },
+  );
+
+  it.each(LAWFUL_REACH)(
+    'foundations-entered-by-the-top-layer passes an import of $reach',
+    ({ from }) => {
+      expect(
+        violationsMatching({ ruleName: 'foundations-entered-by-the-top-layer', from }),
+      ).toEqual([]);
+    },
+  );
 
   it('stays silent on a config whose imports remain inside its workspace', () => {
     const compliant = violations.filter(
