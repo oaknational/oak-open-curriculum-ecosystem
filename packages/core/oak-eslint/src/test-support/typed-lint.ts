@@ -96,11 +96,14 @@ function hostOf(texts: Texts): ts.CompilerHost {
 }
 
 /** The program over some texts, by their absolute virtual paths, and the prelude. */
-export function programOf(files: Readonly<Record<string, string>>): ts.Program {
+export function programOf(
+  files: Readonly<Record<string, string>>,
+  options: ts.CompilerOptions = {},
+): ts.Program {
   const texts = new Map([[PRELUDE_FILE, PRELUDE], ...Object.entries(files)]);
   return ts.createProgram({
     rootNames: [...texts.keys()],
-    options: OPTIONS,
+    options: { ...OPTIONS, ...options },
     host: hostOf(texts),
   });
 }
@@ -116,18 +119,20 @@ export interface TypedLintInput {
   readonly files: Readonly<Record<string, string>>;
   /** The path of the one text to lint. */
   readonly lint: string;
+  /** What the compiler is told otherwise than the foundations tell it. */
+  readonly options?: ts.CompilerOptions;
 }
 
 /** Lints one text of a program, from the root of the package it is in. */
 export function typedLint(input: TypedLintInput): readonly TSESLint.Linter.LintMessage[] {
-  const { config, files, lint } = input;
+  const { config, files, lint, options } = input;
   const [folder = ''] = lint.slice(`${FOUNDATIONS}/`.length).split('/');
   const linter = new Linter({ configType: 'flat', cwd: `${FOUNDATIONS}/${folder}` });
   const typed: TSESLint.FlatConfig.Config = {
     files: ['**/*.ts'],
     languageOptions: {
       parser,
-      parserOptions: { programs: [programOf(files)], tsconfigRootDir: ROOT },
+      parserOptions: { programs: [programOf(files, options)], tsconfigRootDir: ROOT },
     },
   };
   return linter.verify(files[lint] ?? '', [...config, typed, diskRulesOff(config)], {

@@ -255,7 +255,7 @@ Tests and the files that configure a tool are held as source is. `proofs` starts
 
 ### The list
 
-Below the top layer, an element is written with these constructs, each under its condition. The conditions are read from types.
+Below the top layer, an element is written with these constructs, each under its condition. The conditions are read from types, with `noUncheckedIndexedAccess` on, so that the type of a read by index says it may find nothing. The rule fails the run without it.
 
 - **Names and functions.** Imports and exports of names. Function declarations, at module level. `const`, and `let` inside a function.
 - **Statements.** `if`, `while`, `for`, `break` and `return`. The update of a `for` may hold a comma.
@@ -267,12 +267,14 @@ Below the top layer, an element is written with these constructs, each under its
 - **A call** of a function that is imported, or declared earlier in the same file. A function is named only after its end, whether to call it or to hand it on. So no function calls itself, and no two call each other.
 - **What a caller gives.** A call of a function given as a parameter, a `new` of a class given as one, and a `for…of` over an iterable given as one. A rest parameter, and its spread into such a call or `new`.
 - **A test of what a value is**, on a parameter declared `unknown` (next section).
-- **At module level.** Types, functions and classes. A `const` whose value is a literal, arithmetic on literals and imported constants, or `Object.freeze` of an object literal that holds them.
-- **A class that extends an `Error` class**, with fields of literal values, and a constructor that passes its arguments to `super` and sets fields from its parameters.
+- **At module level.** Types, functions and classes. A `const` whose value is a literal, arithmetic on literals and on constants by their names, or `Object.freeze` of an object literal. That object holds literals, such arithmetic, constants by their names, `undefined`, and objects frozen in the same way. A constant is one that is imported, or that stands higher in the same file.
+- **A class that extends an `Error` class**, with fields of literal values, `declare` on the field `cause` alone, and a constructor that passes its arguments to `super` and sets fields from its parameters.
 
 ### Why that is enough
 
 Arithmetic and ordering of numbers cannot throw. A read of an array by index answers a value or `undefined`. A read of a property of a value the foundations made runs no code, because no file of a layer declares an accessor or makes a property by any means but writing it. A write by index, `.push(` and `.pop(` complete on an ordinary array that is open to change and holds fewer than the most places a row can have, which each element's stated domain keeps. A call cannot throw if what it calls cannot, and what it calls is declared before it: in a lower layer, in a part of the same element or higher in the same file. So the argument ends.
+
+The argument rests on the declared types being true. The list refuses what sets a type aside in place: an assertion, `!`, and a field or a variable that is only said to be set. Three false types pass it, and the author keeps them out: a type predicate whose test does not show what it says, an overload that promises more than its implementation answers, and a row passed where a row of a wider type may be written to.
 
 It is an argument about exceptions alone. That a loop ends is proved by tests.
 

@@ -87,6 +87,20 @@ describe('where the strict subset is on', () => {
     ] satisfies Parameters<typeof linter.verify>[1];
     expect(() => linter.verify('export const SIZE = 1;', config)).toThrow(/type information/u);
   });
+
+  it('fails the run where the types do not say that an index may miss', () => {
+    const file = elementAt('steps', 'number-sift');
+    const input = {
+      config: foundationsBlocks('steps'),
+      files: { [file]: 'export const SIZE = 1;' },
+      lint: file,
+    };
+
+    expect(() => typedLint({ ...input, options: { noUncheckedIndexedAccess: false } })).toThrow(
+      /noUncheckedIndexedAccess/u,
+    );
+    expect(() => typedLint(input)).not.toThrow();
+  });
 });
 
 describe('an interface that declares an accessor', () => {

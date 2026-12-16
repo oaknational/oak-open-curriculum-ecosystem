@@ -12,7 +12,7 @@ export interface Judge extends TypeConditions {
   /** Reports a construct the list does not name. */
   refuse(node: TSESTree.Node, construct: string): void;
   /** Reports a test of what a value is, or a call of a function that makes one. */
-  refuseTest(node: TSESTree.Node, test: 'predicateBelowTheTop' | 'testOfATypedValue'): void;
+  refuseTest(node: TSESTree.Node): void;
 }
 
 /** The kinds that hold types alone, which are gone before the code runs. */
@@ -42,7 +42,6 @@ export const ADMITTED: ReadonlySet<string> = new Set([
   'RestElement',
   'ReturnStatement',
   'TSSatisfiesExpression',
-  'VariableDeclarator',
   'WhileStatement',
 ]);
 
@@ -185,19 +184,28 @@ export function isOperation(node: TSESTree.BinaryExpression, judge: Judge): bool
   return OVER_NUMBERS.has(node.operator) && judge.isNumber(node.left) && judge.isNumber(node.right);
 }
 
-/** A literal, or arithmetic on literals and imported constants. */
+/** A name that is imported, or of a constant of this module that stands above its use. */
+function isNameOfAConstant(node: TSESTree.Node, judge: Judge): boolean {
+  const definition = definitionOf(node, judge);
+  return (
+    definition?.type === 'ImportBinding' ||
+    (definition?.type === 'Variable' && definition.node.range[1] < node.range[0])
+  );
+}
+
+/** A literal, or arithmetic on literals and on constants by their names. */
 export function isConstant(node: TSESTree.Node, judge: Judge): boolean {
   if (node.type === 'UnaryExpression') {
     return node.operator === '-' && isConstant(node.argument, judge);
   }
   return node.type === 'BinaryExpression'
     ? [node.left, node.right].every(
-        (side) => isConstant(side, judge) || definitionOf(side, judge)?.type === 'ImportBinding',
+        (side) => isConstant(side, judge) || isNameOfAConstant(side, judge),
       )
     : node.type === 'Literal';
 }
 
-/** `Object.freeze` of an object written in place, which holds constants. */
+/** `Object.freeze` of an object written in place, which holds constants or objects so frozen. */
 export function isFrozenConstant(node: TSESTree.Node, judge: Judge): boolean {
   if (node.type !== 'CallExpression' || ownMember(node.callee, judge) !== 'Object.freeze') {
     return false;
@@ -209,9 +217,21 @@ export function isFrozenConstant(node: TSESTree.Node, judge: Judge): boolean {
     given.properties.every(
       (one) =>
         one.type === 'Property' &&
-        (isConstant(one.value, judge) || judge.sourceCode.getText(one.value) === 'undefined'),
+        (isConstant(one.value, judge) ||
+          isNameOfAConstant(one.value, judge) ||
+          isFrozenConstant(one.value, judge) ||
+          judge.sourceCode.getText(one.value) === 'undefined'),
     )
   );
+}
+
+/** Whether a call is the value of a constant of the module, or stands in that value's object. */
+function isInAConstant({ parent }: TSESTree.Node): boolean {
+  const holder = parent?.parent;
+  if (parent?.type === 'Property') {
+    return holder?.parent !== undefined && isInAConstant(holder.parent);
+  }
+  return parent?.type === 'VariableDeclarator' && holder !== undefined && isAtModuleLevel(holder);
 }
 
 /** Judges a test of what a value is, which asks it of a parameter declared `unknown` alone. */
@@ -225,7 +245,7 @@ export function judgeTest(
     !isGiven(tested, judge) ||
     !judge.isDeclaredUnknown(tested)
   ) {
-    judge.refuseTest(node, 'testOfATypedValue');
+    judge.refuseTest(node);
   }
 }
 
@@ -237,7 +257,7 @@ function judgeNamedCall(callee: TSESTree.Identifier, judge: Judge): void {
   if (definition?.type !== 'ImportBinding' && definition?.type !== 'FunctionName') {
     judge.refuse(callee, 'a call of what is neither imported, declared nor given');
   } else if (judge.isPredicate(callee)) {
-    judge.refuseTest(callee, 'predicateBelowTheTop');
+    judge.refuseTest(callee);
   }
 }
 
@@ -260,7 +280,7 @@ export function judgeCall(node: TSESTree.CallExpression, judge: Judge): void {
   } else if (
     callee.type !== 'Super' &&
     !isRowCall(callee, judge) &&
-    !(isFrozenConstant(node, judge) && isAtModuleLevel(node.parent.parent ?? node))
+    !(isFrozenConstant(node, judge) && isInAConstant(node))
   ) {
     judge.refuse(node, 'a call of this member');
   }

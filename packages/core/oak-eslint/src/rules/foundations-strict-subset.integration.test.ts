@@ -53,6 +53,7 @@ describe('functions and statements', () => {
     'export function f(a = 1): number { return a; }',
     'export function f({ ok }: Answer): boolean { return ok; }',
     inF('const [first] = row; return first;'),
+    inF('let kept!: number[]; if (a > b) { kept = row; } return kept[0];'),
     inF('var at = a; return at;'),
     inF('return this;'),
   ])('are refused: %s', isRefused);
@@ -238,6 +239,7 @@ describe('a call', () => {
     'export function f(row: number[], items: Iterable<number>): void { for (row.length of items) { row.pop(); } }',
     inF('const kept = Object.freeze({ ok: true }); return kept;'),
     inF('return Object.freeze({ ok: true });'),
+    inF('return { kept: Object.freeze({ ok: true }) };'),
   ])('is refused: %s', isRefused);
 });
 

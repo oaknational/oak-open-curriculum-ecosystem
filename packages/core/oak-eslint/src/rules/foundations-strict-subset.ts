@@ -23,14 +23,7 @@ import {
 } from './foundations-strict-subset-list.js';
 import { typeConditions } from './foundations-strict-subset-types.js';
 
-type MessageIds = 'notOnTheList' | 'predicateBelowTheTop' | 'testOfATypedValue';
-
-const TESTS_A_VALUE = createMessage({
-  prohibition:
-    'foundations-strict-subset: only a public face tests what a value is; inside the foundations a value is typed and trusted.',
-  reappraisal:
-    'Take a typed parameter, and let the public face that receives the value test it. How: packages/foundations/README.md#validation-runs-in-a-public-face',
-});
+type MessageIds = 'notOnTheList' | 'testsAValue';
 
 /** A kind of node in words: `SwitchStatement` is "this switch statement". */
 function inWords(kind: string): string {
@@ -59,6 +52,11 @@ function isConstructor(node: TSESTree.MethodDefinition, judge: Judge): boolean {
   );
 }
 
+/** Whether a field is given its value: by its class, or as `cause` is by `Error`. */
+function isSet({ declare, definite, key }: TSESTree.PropertyDefinition): boolean {
+  return !definite && (!declare || (key.type === 'Identifier' && key.name === 'cause'));
+}
+
 function judgeVariables(node: TSESTree.VariableDeclaration, judge: Judge): void {
   if (node.kind !== 'const' && (node.kind !== 'let' || isAtModuleLevel(node))) {
     judge.refuse(node, `${node.kind}, here,`);
@@ -66,7 +64,10 @@ function judgeVariables(node: TSESTree.VariableDeclaration, judge: Judge): void 
   if (isAtModuleLevel(node)) {
     for (const { init, id } of node.declarations) {
       if (init === null || !(isConstant(init, judge) || isFrozenConstant(init, judge))) {
-        judge.refuse(init ?? id, 'a value made when the module loads, and no constant,');
+        judge.refuse(
+          init ?? id,
+          'a value made when the module loads, which is no literal, no arithmetic on constants and no frozen object of them,',
+        );
       }
     }
   }
@@ -102,6 +103,10 @@ function isGivenOn({ argument, parent }: TSESTree.SpreadElement, judge: Judge): 
   );
 }
 
+/** Without the option a read of a row is typed as if it always found something. */
+const UNCHECKED_INDEX =
+  'foundations-strict-subset reads from the types that an index may miss. Turn on noUncheckedIndexedAccess in the tsconfig of the package. How: packages/foundations/README.md#no-exception-inside';
+
 /** Admits a kind of node under a condition, and refuses it by name without it. */
 type Admit = <N extends TSESTree.Node>(
   construct: string,
@@ -131,8 +136,9 @@ function declarations(judge: Judge, admit: Admit): TSESLint.RuleListener {
         judge.isErrorClass(node.superClass),
     ),
     PropertyDefinition: admit(
-      'a field whose value is no literal',
-      ({ computed, value }) => !computed && (value === null || isConstant(value, judge)),
+      'a field whose value is no literal, or that is only said to be there,',
+      (node) =>
+        !node.computed && isSet(node) && (node.value === null || isConstant(node.value, judge)),
     ),
     MethodDefinition: admit('a method, or a constructor that does more than its part,', (node) =>
       isConstructor(node, judge),
@@ -146,6 +152,7 @@ function declarations(judge: Judge, admit: Admit): TSESLint.RuleListener {
       'this, here,',
       ({ parent }) => parent.parent !== undefined && isFieldSet(parent.parent, judge),
     ),
+    VariableDeclarator: admit('a variable only said to be set', (node) => !node.definite),
     ForOfStatement: admit(
       'a loop over what no caller gave, or into what is there already,',
       ({ left, right }) => left.type === 'VariableDeclaration' && isGiven(right, judge),
@@ -218,8 +225,12 @@ export const foundationsStrictSubsetRule: RuleWithReappraisingMessages<MessageId
         reappraisal:
           'Write it with the constructs the list names, each of which completes on the types it is given. If the element cannot be written so, step back: it holds something that belongs to a public face or to an element not yet drawn out. How: packages/foundations/README.md#no-exception-inside',
       }),
-      predicateBelowTheTop: TESTS_A_VALUE,
-      testOfATypedValue: TESTS_A_VALUE,
+      testsAValue: createMessage({
+        prohibition:
+          'foundations-strict-subset: only a public face tests what a value is; inside the foundations a value is typed and trusted.',
+        reappraisal:
+          'Take a typed parameter, and let the public face that receives the value test it. How: packages/foundations/README.md#validation-runs-in-a-public-face',
+      }),
     },
   },
   create(context) {
@@ -234,13 +245,19 @@ export const foundationsStrictSubsetRule: RuleWithReappraisingMessages<MessageId
         context.report({ node, messageId, data: { construct } });
       }
     };
+    const services = ESLintUtils.getParserServices(context);
+    if (services.program.getCompilerOptions().noUncheckedIndexedAccess !== true) {
+      throw new Error(UNCHECKED_INDEX);
+    }
     const judge: Judge = {
-      ...typeConditions(ESLintUtils.getParserServices(context)),
+      ...typeConditions(services),
       sourceCode: context.sourceCode,
       refuse: (node, construct) => {
         report(node, 'notOnTheList', construct);
       },
-      refuseTest: report,
+      refuseTest: (node) => {
+        report(node, 'testsAValue');
+      },
     };
     const admit: Admit = (construct, condition) => (node) => {
       if (!isClosed(node) && !condition(node)) {
@@ -250,6 +267,8 @@ export const foundationsStrictSubsetRule: RuleWithReappraisingMessages<MessageId
     const listed = { ...declarations(judge, admit), ...values(judge, admit) };
     return {
       ...listed,
+      // Runs for a node before the listener of its kind, and before any node inside it: so what
+      // is closed here is closed by the time its insides are walked.
       '*'(node: TSESTree.Node) {
         if (TYPES_ALONE.has(node.type) || isTypeOfAValue(node)) {
           closed.add(node);
