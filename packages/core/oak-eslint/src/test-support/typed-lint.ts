@@ -39,6 +39,9 @@ interface NumberConstructor { isNaN(value: unknown): boolean }
 declare var Number: NumberConstructor;
 interface ObjectConstructor { freeze<T>(value: T): Readonly<T> }
 declare var Object: ObjectConstructor;
+interface Promise<T> {}
+interface PromiseConstructor { resolve(): Promise<void> }
+declare var Promise: PromiseConstructor;
 interface IteratorResult<T> { readonly done: boolean; readonly value: T }
 interface Iterator<T, R = unknown, N = unknown> { next(): IteratorResult<T> }
 interface Iterable<T, R = unknown, N = unknown> { [Symbol.iterator](): Iterator<T, R, N> }
@@ -99,6 +102,11 @@ export function programOf(files: Readonly<Record<string, string>>): ts.Program {
     options: OPTIONS,
     host: hostOf(texts),
   });
+}
+
+/** The path of an element's interface, in one of the foundations' folders. */
+export function elementAt(folder: string, element: string): string {
+  return `${FOUNDATIONS}/${folder}/${element}/index.ts`;
 }
 
 export interface TypedLintInput {

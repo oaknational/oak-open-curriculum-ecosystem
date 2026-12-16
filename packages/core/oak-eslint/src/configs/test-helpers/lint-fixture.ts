@@ -42,6 +42,7 @@ const TYPED_RULES_OFF = {
   '@typescript-eslint/prefer-readonly': 'off',
   '@typescript-eslint/strict-boolean-expressions': 'off',
   '@typescript-eslint/switch-exhaustiveness-check': 'off',
+  '@oaknational/foundations-strict-subset': 'off',
 } as const;
 
 const READS_THE_DISK = ['import-x/', 'sonarjs/prefer-specific-assertions'];

@@ -3,6 +3,7 @@ import type { TSESLint } from '@typescript-eslint/utils';
 import { foundationsInterfaceNamesRule } from './rules/foundations-interface-names.js';
 import { foundationsNoAccessorRule } from './rules/foundations-no-accessor.js';
 import { foundationsNoAsyncRule } from './rules/foundations-no-async.js';
+import { foundationsStrictSubsetRule } from './rules/foundations-strict-subset.js';
 import { noAgentSubstrateAccessRule } from './rules/no-agent-substrate-access.js';
 import { noConditionalTestsRule } from './rules/no-conditional-tests.js';
 import { noDynamicImportRule } from './rules/no-dynamic-import.js';
@@ -19,6 +20,7 @@ export const oakRuleModules = {
   'foundations-interface-names': foundationsInterfaceNamesRule,
   'foundations-no-accessor': foundationsNoAccessorRule,
   'foundations-no-async': foundationsNoAsyncRule,
+  'foundations-strict-subset': foundationsStrictSubsetRule,
   'no-agent-substrate-access': noAgentSubstrateAccessRule,
   'no-conditional-tests': noConditionalTestsRule,
   'no-dynamic-import': noDynamicImportRule,

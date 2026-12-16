@@ -228,19 +228,59 @@ Moving names to a second file that the interface exports again changes nothing: 
 
 ## No exception inside
 
-A failure that a caller can meet is a value, in the return type. So nothing in the foundations throws or rejects of its own, and reading a property runs no code. These rules hold it:
+A failure that a caller can meet is a value, in the return type. So nothing in the foundations throws or rejects of its own, and reading a property runs no code. These rules of the lint hold it:
 
-| Rule                      | What it refuses                                                                                                                                                                                                    | Where                                          |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- |
-| `no-throw-statement`      | A `throw`                                                                                                                                                                                                          | Every file of every package                    |
-| `foundations-no-async`    | An async function of any form, `await`, the name `Promise`, and a call of a member named `then`                                                                                                                    | Every file of the layers and of `test-support` |
-| `foundations-no-accessor` | A `get` or `set` member in a class, an object or a type; an `accessor` field; `defineProperty`, `defineProperties`, `__defineGetter__` and `__defineSetter__`; `Object.create` with a second argument; and `Proxy` | Every file of the layers                       |
+| Rule                        | What it refuses                                                                                                                                                                                                    | Where                                          |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- |
+| `no-throw-statement`        | A `throw`                                                                                                                                                                                                          | Every file of every package                    |
+| `foundations-no-async`      | An async function of any form, `await`, the name `Promise`, and a call of a member named `then`                                                                                                                    | Every file of the layers and of `test-support` |
+| `foundations-no-accessor`   | A `get` or `set` member in a class, an object or a type; an `accessor` field; `defineProperty`, `defineProperties`, `__defineGetter__` and `__defineSetter__`; `Object.create` with a second argument; and `Proxy` | Every file of the layers                       |
+| `foundations-strict-subset` | Every construct but those of the list below                                                                                                                                                                        | Every source file of every layer but the last  |
 
 Tests and the files that configure a tool are held as source is. `proofs` starts processes, so it may wait for one. `test-support` may watch the reads of a row, which needs a `Proxy`. Nothing imports either in source.
 
 - **Something must wait.** Waiting belongs to a tool or a library above the foundations. Let it wait there, and hand the element the value.
 - **A property is computed.** Compute it once and store it as a data property, or offer a function that is called by name.
 - **Something can fail.** Return the failure as a value, in a type that names it.
+- **A construct is not on the list.** Write it with those that are. If the element cannot be written so, step back: it holds something that belongs to a public face, or to an element not yet drawn out.
+
+### The list
+
+Below the top layer, an element is written with these constructs, each under its condition. The conditions are read from types.
+
+- **Names and functions.** Imports and exports of names. Function declarations, at module level. `const`, and `let` inside a function.
+- **Statements.** `if`, `while`, `for`, `break` and `return`. The update of a `for` may hold a comma.
+- **Values.** Number, string and boolean literals, `null`, `undefined`, the conditional expression, an object literal of named properties and an array literal.
+- **Assignment.** `=`, `+=` and `-=`, to a local variable or to a place of a row by its index.
+- **Operators.** `+ - * / %`, the shifts, `& | ^`, `< <= > >=`, each on numbers alone, and the sign of a negative number. `=== !==`, `&& || !` on any value.
+- **A row**, which is an array. A read by index, `.length`, `.push(` and `.pop(`.
+- **A read of a property** by its name, of a value whose type is an interface, a type alias or a class that the foundations declare.
+- **A call** of a function that is imported, or declared earlier in the same file. So no function calls itself, and no two call each other.
+- **What a caller gives.** A call of a function given as a parameter, a `new` of a class given as one, and a `for…of` over an iterable given as one. A rest parameter, and its spread into such a call or `new`.
+- **A test of what a value is**, on a parameter declared `unknown` (next section).
+- **At module level.** Types, functions and classes. A `const` whose value is a literal, arithmetic on literals and imported constants, or `Object.freeze` of an object literal that holds them.
+- **A class that extends an `Error` class**, with fields of literal values, and a constructor that passes its arguments to `super` and sets fields from its parameters.
+
+### Why that is enough
+
+Arithmetic and ordering of numbers cannot throw. A read of an array by index answers a value or `undefined`. A read of a property of a value the foundations made runs no code, because no file of a layer declares an accessor or makes a property by any means but writing it. A write by index, `.push(` and `.pop(` complete on an ordinary array that is open to change and holds fewer than the most places a row can have, which each element's stated domain keeps. A call cannot throw if what it calls cannot, and what it calls is declared before it: in a lower layer, in a part of the same element or higher in the same file. So the argument ends.
+
+It is an argument about exceptions alone. That a loop ends is proved by tests.
+
+### What a caller hands in
+
+An element that takes a function, a class or an iterable from its caller runs the caller's code. A value of a foundations type that a caller made by hand can run the caller's code when it is read. The element adds no failure to what that code throws and catches none, so it reaches the caller that wrote it, unchanged. Running out of memory or of stack is outside the argument.
+
+## Validation runs in a public face
+
+The top layer is the one place where a value is tested at run time. Each public face tests what it is given at the head of the operation that takes it. Inside, a value is typed and trusted, so it is tested once and the layers beneath do no work twice.
+
+`foundations-strict-subset` holds this below the top layer, from declared types:
+
+- A call of a function that declares a parameter of type `unknown` is refused. Such a function tests a value it knows nothing of, and a public face is what calls it.
+- `typeof`, `Number.isNaN` and `Array.isArray` are admitted on a parameter declared `unknown`, in the function that declares it, and nowhere else. Any other value has a type already.
+
+Take a typed parameter, and let the public face that receives the value test it. The test itself can be an element of a lower layer, which a face calls.
 
 ## What the lint refuses
 

@@ -6,13 +6,14 @@ import { foundationsBlocks } from './test-helpers/foundations-fixture.js';
 /**
  * The rules of clarity that read types, each through the whole configuration of
  * the Capability Foundations, and what a typed case can see: the texts it is
- * given and nothing on the disk.
+ * given and nothing on the disk. They are linted as files of the top layer, since
+ * the layers beneath it admit fewer constructs than these rules judge.
  */
 
-const FILE = `${FOUNDATIONS}/parts/some-element/index.ts`;
-const NEIGHBOUR = `${FOUNDATIONS}/parts/some-element/kinds.ts`;
+const FILE = `${FOUNDATIONS}/top/a-capability/a-face/index.ts`;
+const NEIGHBOUR = `${FOUNDATIONS}/top/a-capability/a-face/kinds.ts`;
 
-const CONFIG = foundationsBlocks('parts');
+const CONFIG = foundationsBlocks('top');
 
 function rulesBroken(code: string): readonly (string | null)[] {
   return typedLint({ config: CONFIG, files: { [FILE]: code }, lint: FILE }).map(

@@ -123,6 +123,8 @@ export function foundationsRuleBlocks(
         // No source imports the two packages that are no layer, so a tool is theirs to use.
         'import-x/no-extraneous-dependencies': listedPackages(kind !== 'layer'),
         ...hostReads,
+        '@oaknational/foundations-strict-subset':
+          kind === 'layer' && !input.folder.isTop ? 'error' : 'off',
       },
     },
   ];
