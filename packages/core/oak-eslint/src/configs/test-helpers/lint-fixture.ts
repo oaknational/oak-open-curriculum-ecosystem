@@ -47,9 +47,15 @@ const TYPED_RULES_OFF = {
 const READS_THE_DISK = ['import-x/', 'sonarjs/prefer-specific-assertions'];
 
 /**
- * Turns off the rules of a config that look for files on the disk, which a
- * fixture's path is not on: those of the import plugin, which resolve what a file
- * imports, and one that looks for the test framework beside the fixture.
+ * Turns off the rules of a config that look for files on the disk, where a
+ * fixture's path is not: every rule of `import-x`, and
+ * `sonarjs/prefer-specific-assertions`, which looks for the test framework beside
+ * the file.
+ *
+ * @remarks
+ * So a fixture that passes says nothing of these rules. What they refuse and
+ * accept in a package of the foundations, and in `packages/core`, is proved by
+ * linting real packages, in `agent-tools/e2e-tests/foundations-lint.e2e.test.ts`.
  */
 export function diskRulesOff(base: TSESLint.FlatConfig.ConfigArray): TSESLint.FlatConfig.Config {
   const names = base

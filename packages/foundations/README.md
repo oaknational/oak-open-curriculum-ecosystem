@@ -130,6 +130,33 @@ Cutting a function at its twenty-fifth line, or packing its parameters into an o
 
 A value changes in one way. Where an element's form cannot meet it, a row of the ledger in [the plan of these workspaces](../../.agent/plans/delivery/reliable-atoms-workspace-shape.plan.md#edge-case-ledger) gives the form and the measured reason, and the owner decides.
 
+## An interface with many names
+
+An interface offers ten names at most, types among them. The lint counts the distinct names each `index.ts` exports, as `foundations-interface-names`. The overloads of a function are one name, and so are a value and a type that share one.
+
+An interface that offers many names holds more than one idea. Step back and ask where the ideas part:
+
+- Where the element holds two ideas, divide it into two elements.
+- Where its names share something smaller than any of them, draw that out as a complete unit in a lower layer, and build the element from it.
+
+Moving names to a second file that the interface exports again changes nothing: they are counted where they are offered.
+
+## No exception inside
+
+A failure that a caller can meet is a value, in the return type. So nothing in the foundations throws or rejects of its own, and reading a property runs no code. These rules hold it:
+
+| Rule                      | What it refuses                                                                                                                                                                                                    | Where                                          |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- |
+| `no-throw-statement`      | A `throw`                                                                                                                                                                                                          | Every file of every package                    |
+| `foundations-no-async`    | An async function of any form, `await`, the name `Promise`, and a call of a member named `then`                                                                                                                    | Every file of the layers and of `test-support` |
+| `foundations-no-accessor` | A `get` or `set` member in a class, an object or a type; an `accessor` field; `defineProperty`, `defineProperties`, `__defineGetter__` and `__defineSetter__`; `Object.create` with a second argument; and `Proxy` | Every file of the layers                       |
+
+Tests and the files that configure a tool are held as source is. `proofs` starts processes, so it may wait for one. `test-support` may watch the reads of a row, which needs a `Proxy`. Nothing imports either in source.
+
+- **Something must wait.** Waiting belongs to a tool or a library above the foundations. Let it wait there, and hand the element the value.
+- **A property is computed.** Compute it once and store it as a data property, or offer a function that is called by name.
+- **Something can fail.** Return the failure as a value, in a type that names it.
+
 ## What the lint refuses
 
 Every package here is linted by one configuration, `createFoundationsWorkspaceConfig` of [the shared lint plugin](../core/oak-eslint/README.md). It is the repository's strict configuration, the values above, and rules of clarity: how a name is written, one way to say each thing, and how far control flow nests. It binds tests and the files that configure a tool as it binds source. A number in a source file has a name, but for -1, 0 and 1; a test writes its numbers where it uses them.

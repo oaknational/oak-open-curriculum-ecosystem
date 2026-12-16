@@ -23,6 +23,8 @@ const TEST_FILES = ['**/*.test.ts'];
 /** The files at a package's root, which configure its tools: it holds no source there. */
 const ROOT_FILES = ['*'];
 
+const INTERFACE_NAMES = 10;
+
 /** No comment quiets the compiler, with a description or without one. */
 const NO_COMPILER_COMMENTS = {
   '@typescript-eslint/ban-ts-comment': [
@@ -55,7 +57,8 @@ export function foundationsRuleBlocks(
   input: FoundationsRuleBlocksInput,
 ): TSESLint.FlatConfig.ConfigArray {
   const imports = importForms(input.folder, input.builtinModules);
-  const hostReads = input.folder.kind === 'proofs' ? {} : hostReadRules;
+  const { kind } = input.folder;
+  const hostReads = kind === 'proofs' ? {} : hostReadRules;
 
   return [
     {
@@ -69,7 +72,17 @@ export function foundationsRuleBlocks(
     {
       linterOptions: { noInlineConfig: true },
       processor: foundationsLinkProcessor,
-      rules: { ...sizeRules, ...clarityRules, ...NO_COMPILER_COMMENTS },
+      rules: {
+        ...sizeRules,
+        ...clarityRules,
+        ...NO_COMPILER_COMMENTS,
+        '@oaknational/foundations-no-async': kind === 'proofs' ? 'off' : 'error',
+        '@oaknational/foundations-no-accessor': kind === 'layer' ? 'error' : 'off',
+      },
+    },
+    {
+      files: ['**/index.ts'],
+      rules: { '@oaknational/foundations-interface-names': ['error', { limit: INTERFACE_NAMES }] },
     },
     {
       ignores: TEST_FILES,
