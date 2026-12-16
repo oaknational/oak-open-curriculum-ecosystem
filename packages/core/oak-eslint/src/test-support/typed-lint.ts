@@ -48,6 +48,7 @@ interface Iterable<T, R = unknown, N = unknown> { [Symbol.iterator](): Iterator<
 interface IterableIterator<T, R = unknown, N = unknown> extends Iterator<T, R, N> { [Symbol.iterator](): IterableIterator<T, R, N> }
 interface ReadonlyArray<T> { readonly length: number; readonly [index: number]: T; map<U>(fn: (item: T) => U): U[]; [Symbol.iterator](): IterableIterator<T> }
 interface Array<T> { length: number; [index: number]: T; push(...items: T[]): number; pop(): T | undefined; map<U>(fn: (item: T) => U): U[]; [Symbol.iterator](): IterableIterator<T> }
+interface ReadonlyMap<K, V> { readonly size: number }
 interface ArrayConstructor { isArray(value: unknown): value is unknown[] }
 declare var Array: ArrayConstructor;
 interface ErrorOptions { cause?: unknown }

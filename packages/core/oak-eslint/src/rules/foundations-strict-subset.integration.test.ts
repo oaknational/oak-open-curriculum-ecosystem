@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { NOT_ON_THE_LIST, strictSubsetReports } from '../test-support/strict-subset-lint.js';
+import {
+  lintOfAStep,
+  NOT_ON_THE_LIST,
+  strictSubsetReports,
+} from '../test-support/strict-subset-lint.js';
 
 /**
  * The one list of constructs an element below the top layer is written in: each
@@ -154,12 +158,35 @@ describe('a row', () => {
   ])('is refused: %s', isRefused);
 });
 
+describe('a tuple', () => {
+  it.each([
+    'export function f(pair: readonly [number, Answer]): number { return pair[0]; }',
+    'type Stretch = readonly [from: number, to: number]; export function f(stretch: Stretch): number { return stretch[1]; }',
+    'export function f(pair: [number, number?]): unknown { return pair[1]; }',
+  ])('is read at a place it has: %s', passes);
+
+  it.each([
+    'export function f(pair: readonly [number, number]): unknown { return pair[2]; }',
+    'export function f(pair: readonly [number, ...number[]]): unknown { return pair[1]; }',
+    'export function f(pair: readonly [number, number], at: 0 | 1): number { return pair[at]; }',
+    "export function f(pair: readonly [number, number]): unknown { return pair['0']; }",
+    'export function f(pair: readonly [number, number]): number { return pair.length; }',
+    'export function f(pair: [number, number]): void { pair[0] = 1; }',
+  ])('is refused otherwise: %s', isRefused);
+});
+
 describe('a read of a named property', () => {
   it.each([
     'export function f(answer: Answer): boolean { return answer.ok; }',
     'interface Other { readonly ok: boolean } export function f(answer: Answer | Other): boolean { return answer.ok; }',
     'type Kept = { readonly ok: boolean }; export function f(kept: Kept): boolean { return kept.ok; }',
     'type Kept = { readonly ok: true; readonly size: number } | { readonly ok: false }; export function f(kept: Kept): number { return kept.ok ? kept.size : 0; }',
+    'export function lengthOf(thing: { readonly length: number }): number { return thing.length; }',
+    'export function f<T extends Answer>(answer: T): boolean { return answer.ok; }',
+    'export function f(answer: Answer | { ok: boolean }): boolean { return answer.ok; }',
+    'type Anon = { readonly ok: true; readonly size: number } | { readonly ok: false }; export function f(kept: Anon | undefined): number { if (kept === undefined) { return 0; } return kept.ok ? kept.size : 1; }',
+    'type Anon = { readonly ok: true; readonly size: number } | { readonly ok: false }; export function f(row: readonly Anon[]): number { const kept = row[0]; if (kept === undefined) { return 0; } return kept.ok ? kept.size : 1; }',
+    'export function f(answer: Readonly<Answer>): number { return answer.value; }',
     'interface Holder { readonly answer: Answer } export function f(it: Holder): boolean { return it.answer.ok; }',
     'export function f(answer: Answer | undefined): boolean { return answer !== undefined && answer.ok; }',
     'export function f(size: number | undefined): number { return size === undefined ? 0 : size; }',
@@ -167,11 +194,12 @@ describe('a read of a named property', () => {
   ])('passes: %s', passes);
 
   it.each([
-    'export function lengthOf(thing: { readonly length: number }): number { return thing.length; }',
-    'export function f<T extends Answer>(answer: T): boolean { return answer.ok; }',
     'export function f(error: Error): string { return error.message; }',
+    'type Failure = Error; export function f(error: Failure): string { return error.message; }',
+    'type Bag = ReadonlyMap<string, number>; export function f(bag: Bag): number { return bag.size; }',
+    'interface Bag extends ReadonlyMap<string, number> { readonly more: number } export function f(bag: Bag): number { return bag.size; }',
+    'interface Named { readonly name: string } export function f(named: Named | Error): string { return named.name; }',
     'export function f(options: ErrorOptions): unknown { return options.cause; }',
-    'export function f(answer: Answer | { ok: boolean }): boolean { return answer.ok; }',
     'export function f(answer?: Answer): unknown { return answer?.ok; }',
     "export function f(answer: Answer): unknown { return answer['ok']; }",
     "export function f(answer: Answer, key: 'ok'): unknown { return answer[key]; }",
@@ -184,6 +212,11 @@ describe('a call', () => {
     'function same<T>(a: T): T { return a; } export function f(a: number): number { return same<number>(a); }',
     'function g(a: number): number { return a; } export function f(a: number): number { return g(a); }',
     'export function callIt(f: () => number): number { return f(); }',
+    'function step(size: number): number { return size; } export function walk(size: number): number { return apply(step, size); }',
+    'export { walk }; function walk(size: number): number { return size; }',
+    'export function walk(size: number): { walk: number } { return { walk: size }; }',
+    'export function f(item: number): boolean { return ask(isOrderable, item); }',
+    'export function f(item: number): number { return give(half, item); }',
     'export function f<T>(Made: new () => T): T { return new Made(); }',
     'export function f(items: Iterable<number>): number { let last = 0; for (const item of items) { last = item; } return last; }',
     'export function f<A extends unknown[], T>(g: (...a: A) => T, ...a: A): T { return g(...a); }',
@@ -193,6 +226,9 @@ describe('a call', () => {
   it.each([
     'export function ping(n: number): number { return pong(n); } function pong(n: number): number { return n; }',
     'export function f(n: number): number { return f(n); }',
+    'export function walk(size: number): number { return apply(walk, size); }',
+    'export function walk(size: number): number { const again = walk; return size; }',
+    'export function walk(size: number): number { return apply(step, size); } function step(size: number): number { return size; }',
     inF('const g = half; return g(a);'),
     inF('return new Plain();'),
     inF('for (const item of [a, b]) { return item; } return a;'),
@@ -203,4 +239,14 @@ describe('a call', () => {
     inF('const kept = Object.freeze({ ok: true }); return kept;'),
     inF('return Object.freeze({ ok: true });'),
   ])('is refused: %s', isRefused);
+});
+
+describe('a read that is refused', () => {
+  it('says that the property is declared elsewhere', () => {
+    const [report] = lintOfAStep(
+      'export function f(row: string): number { return row.length; }',
+    ).filter(({ ruleId }) => ruleId === '@oaknational/foundations-strict-subset');
+
+    expect(report?.message).toContain('a read of a property the foundations do not declare');
+  });
 });

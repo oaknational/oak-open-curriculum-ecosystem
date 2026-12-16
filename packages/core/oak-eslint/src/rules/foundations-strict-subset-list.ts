@@ -36,7 +36,6 @@ export const ADMITTED: ReadonlySet<string> = new Set([
   'ExportSpecifier',
   'ExpressionStatement',
   'ForStatement',
-  'Identifier',
   'IfStatement',
   'ImportSpecifier',
   'ObjectExpression',
@@ -64,6 +63,20 @@ function definitionOf(node: TSESTree.Node, { sourceCode }: Judge) {
   return ASTUtils.isIdentifier(node)
     ? ASTUtils.findVariable(sourceCode.getScope(node), node)?.defs.at(-1)
     : undefined;
+}
+
+/** Whether a name is of no function that is still being declared: so none comes back to itself. */
+export function isOfNothingOpen(node: TSESTree.Identifier, judge: Judge): boolean {
+  const { sourceCode } = judge;
+  const variable = ASTUtils.findVariable(sourceCode.getScope(node), node);
+  const isUse = variable?.references.some(({ identifier }) => identifier === node) ?? false;
+  const definition = variable?.defs.at(-1);
+  return (
+    !isUse ||
+    node.parent.type === 'ExportSpecifier' ||
+    definition?.type !== 'FunctionName' ||
+    definition.node.range[1] < node.range[0]
+  );
 }
 
 /** Whether a name is a parameter of the function it is in: what a caller gave. */
@@ -118,6 +131,16 @@ export function isPlaceOfARow(node: TSESTree.Node, judge: Judge): boolean {
   );
 }
 
+/** A read of a tuple at a place it has, written as a number. */
+export function isPlaceOfATuple(node: TSESTree.MemberExpression, judge: Judge): boolean {
+  const { object, property } = node;
+  return (
+    property.type === 'Literal' &&
+    typeof property.value === 'number' &&
+    property.value < judge.lengthOfTuple(object)
+  );
+}
+
 /** An assignment in a constructor of a parameter to a field, as its own statement. */
 export function isFieldSet(node: TSESTree.Node, judge: Judge): boolean {
   return (
@@ -148,7 +171,9 @@ export function isNamedRead(node: TSESTree.MemberExpression, judge: Judge): bool
   return (
     node.property.type === 'Identifier' &&
     !node.computed &&
-    (judge.isArray(node.object) ? node.property.name === 'length' : judge.hasNamedType(node.object))
+    (judge.isArray(node.object)
+      ? node.property.name === 'length'
+      : judge.isDeclaredHere(node.property))
   );
 }
 
@@ -206,13 +231,11 @@ export function judgeTest(
 
 function judgeNamedCall(callee: TSESTree.Identifier, judge: Judge): void {
   const definition = definitionOf(callee, judge);
-  const isEarlier =
-    definition?.node.type === 'FunctionDeclaration' && definition.node.range[1] < callee.range[0];
   if (definition?.type === 'Parameter') {
     return;
   }
-  if (definition?.type !== 'ImportBinding' && !isEarlier) {
-    judge.refuse(callee, 'a call of what is neither imported, declared earlier nor given');
+  if (definition?.type !== 'ImportBinding' && definition?.type !== 'FunctionName') {
+    judge.refuse(callee, 'a call of what is neither imported, declared nor given');
   } else if (judge.isPredicate(callee)) {
     judge.refuseTest(callee, 'predicateBelowTheTop');
   }

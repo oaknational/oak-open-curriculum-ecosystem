@@ -11,28 +11,17 @@ import ts from 'typescript';
  */
 const IN_THE_FOUNDATIONS = /\/packages\/foundations\//u;
 
-const NAMED_TYPES = new Set([
-  ts.SyntaxKind.InterfaceDeclaration,
-  ts.SyntaxKind.ClassDeclaration,
-  ts.SyntaxKind.TypeAliasDeclaration,
-]);
-
 function isOurs(declaration: ts.Node): boolean {
   return IN_THE_FOUNDATIONS.test(declaration.getSourceFile().fileName);
 }
 
-/** Whether a symbol is an interface, a type alias or a class declared in the foundations. */
-function isNamedHere(symbol: ts.Symbol | undefined): boolean {
-  const declarations = symbol?.declarations ?? [];
+/** Whether a parameter takes what follows it as a row. */
+function isRest(symbol: ts.Symbol): boolean {
+  const declaration = symbol.valueDeclaration;
   return (
-    declarations.length > 0 && declarations.every((one) => NAMED_TYPES.has(one.kind) && isOurs(one))
-  );
-}
-
-function isOfTheFoundations(type: ts.Type): boolean {
-  return (
-    isNamedHere(type.aliasSymbol) ||
-    (type.isUnion() ? type.types.every(isOfTheFoundations) : isNamedHere(type.getSymbol()))
+    declaration !== undefined &&
+    ts.isParameter(declaration) &&
+    declaration.dotDotDotToken !== undefined
   );
 }
 
@@ -42,11 +31,16 @@ export interface TypeConditions {
   isNumber(node: TSESTree.Expression): boolean;
   /** Whether a value is an array, open to change or not. */
   isArray(node: TSESTree.Expression): boolean;
-  /** Whether a value's type, as declared or as narrowed, has a name the foundations declare. */
-  hasNamedType(node: TSESTree.Expression): boolean;
+  /** How many places a tuple has before any rest, and none for a value that is no tuple. */
+  lengthOfTuple(node: TSESTree.Expression): number;
+  /** Whether a property is declared in the foundations, wherever its value's type is. */
+  isDeclaredHere(property: TSESTree.Identifier): boolean;
   /** Whether a parameter is declared `unknown`, whatever it has been narrowed to. */
   isDeclaredUnknown(parameter: TSESTree.Identifier): boolean;
-  /** Whether a function declares a parameter `unknown`, and so tests what it is given. */
+  /**
+   * Whether a function declares a parameter `unknown`, and so tests what it is given:
+   * in an overload, in its implementation where the program holds that, or as a rest.
+   */
   isPredicate(callee: TSESTree.Identifier): boolean;
   /** Whether a class is `Error`, or comes from it. */
   isErrorClass(node: TSESTree.Identifier): boolean;
@@ -55,14 +49,22 @@ export interface TypeConditions {
 export function typeConditions(services: ParserServicesWithTypeInformation): TypeConditions {
   const checker = services.program.getTypeChecker();
 
-  const isUnknown = (symbol: ts.Symbol): boolean =>
-    (checker.getTypeOfSymbol(symbol).flags & ts.TypeFlags.Unknown) !== 0;
+  const isTuple = (type: ts.Type): type is ts.TupleTypeReference => checker.isTupleType(type);
 
-  const isError = (symbol: ts.Symbol): boolean =>
-    symbol.name === 'Error' ||
-    (checker.getDeclaredTypeOfSymbol(symbol).getBaseTypes() ?? []).some((base) =>
-      isError(base.symbol),
-    );
+  const isUnknown = (symbol: ts.Symbol): boolean => {
+    const type = checker.getTypeOfSymbol(symbol);
+    const isRow = isRest(symbol) && !type.isTypeParameter();
+    const given = isRow ? checker.getIndexTypeOfType(type, ts.IndexKind.Number) : type;
+    return given !== undefined && (given.flags & ts.TypeFlags.Unknown) !== 0;
+  };
+
+  // A class made from an expression can have a base whose type has no symbol.
+  const isError = (symbol: ts.Symbol | undefined): boolean =>
+    symbol !== undefined &&
+    (symbol.name === 'Error' ||
+      (checker.getDeclaredTypeOfSymbol(symbol).getBaseTypes() ?? []).some((base) =>
+        isError(base.getSymbol()),
+      ));
 
   return {
     isNumber: (node) =>
@@ -70,27 +72,22 @@ export function typeConditions(services: ParserServicesWithTypeInformation): Typ
         ts.TypeFlags.NumberLike) !==
       0,
     isArray: (node) => checker.isArrayType(services.getTypeAtLocation(node)),
-    hasNamedType: (node) => {
-      const symbol = services.getSymbolAtLocation(
-        node.type === 'MemberExpression' ? node.property : node,
-      );
-      return (
-        isOfTheFoundations(services.getTypeAtLocation(node)) ||
-        (symbol !== undefined && isOfTheFoundations(checker.getTypeOfSymbol(symbol)))
-      );
+    lengthOfTuple: (node) => {
+      const type = services.getTypeAtLocation(node);
+      return isTuple(type) ? type.target.fixedLength : 0;
+    },
+    isDeclaredHere: (property) => {
+      const declarations = services.getSymbolAtLocation(property)?.declarations ?? [];
+      return declarations.length > 0 && declarations.every(isOurs);
     },
     isDeclaredUnknown: (parameter) => {
       const symbol = services.getSymbolAtLocation(parameter);
       return symbol !== undefined && isUnknown(symbol);
     },
     isPredicate: (callee) =>
-      services
-        .getTypeAtLocation(callee)
-        .getCallSignatures()
-        .some((signature) => signature.parameters.some(isUnknown)),
-    isErrorClass: (node) => {
-      const symbol = services.getSymbolAtLocation(node);
-      return symbol !== undefined && isError(symbol);
-    },
+      (services.getTypeAtLocation(callee).getSymbol()?.declarations ?? [])
+        .filter((one) => ts.isFunctionLike(one))
+        .some((one) => checker.getSignatureFromDeclaration(one)?.parameters.some(isUnknown)),
+    isErrorClass: (node) => isError(services.getSymbolAtLocation(node)),
   };
 }

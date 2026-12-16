@@ -10,8 +10,10 @@ import {
   isFrozenConstant,
   isGiven,
   isNamedRead,
+  isOfNothingOpen,
   isOperation,
   isPlaceOfARow,
+  isPlaceOfATuple,
   isRest,
   judgeCall,
   judgeModule,
@@ -86,6 +88,7 @@ function isRead(node: TSESTree.MemberExpression, judge: Judge): boolean {
     (parent.type === 'CallExpression' && parent.callee === node) ||
     (parent.type === 'AssignmentExpression' && parent.left === node) ||
     isPlaceOfARow(node, judge) ||
+    isPlaceOfATuple(node, judge) ||
     isNamedRead(node, judge)
   );
 }
@@ -169,7 +172,17 @@ function values(judge: Judge, admit: Admit): TSESLint.RuleListener {
     UnaryExpression: (node) => {
       judgeUnary(node, judge);
     },
-    MemberExpression: admit('a read of this member', (node) => isRead(node, judge)),
+    Identifier: admit('a function named before its end', (node) => isOfNothingOpen(node, judge)),
+    MemberExpression: (node) => {
+      if (!isRead(node, judge)) {
+        judge.refuse(
+          node,
+          node.computed
+            ? 'a read by this key'
+            : 'a read of a property the foundations do not declare',
+        );
+      }
+    },
     CallExpression: (node) => {
       judgeCall(node, judge);
     },

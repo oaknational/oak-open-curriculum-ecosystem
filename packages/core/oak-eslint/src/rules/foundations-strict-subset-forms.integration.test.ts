@@ -139,3 +139,14 @@ describe('the whole form of an element', () => {
     passes(code);
   });
 });
+
+describe('a class whose base has no name', () => {
+  it('is judged, and ends no lint', () => {
+    const made =
+      'interface Coded { readonly code: string } export function f(): void {}\ndeclare const Made: new () => Error & Coded;\nexport class First extends Made {}';
+
+    expect(strictSubsetReports(`${made}\nexport class Second extends First {}`)).toStrictEqual(
+      [3, 4, 5].map((line) => ({ ...NOT_ON_THE_LIST, line })),
+    );
+  });
+});

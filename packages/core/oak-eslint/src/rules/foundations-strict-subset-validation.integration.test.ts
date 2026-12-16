@@ -32,6 +32,9 @@ describe('a test of what a value is', () => {
     'export function g(value: unknown): void {} export function f(a: number): boolean { return typeof value === "number"; }',
     'export function f(row: unknown[]): boolean { return Array.isArray(row[0]); }',
     'export function f(item: number): boolean { return isOrderable(item); }',
+    'export function f(item: number): boolean { return anyOf(item); }',
+    'export function f(item: string): number { return sizeOf(item); }',
+    'export function check(value?: unknown): boolean { return value === 1; } export function f(a: number): boolean { return check(a); }',
     'export function check(value: unknown): boolean { return value === 1; } export function f(a: number): boolean { return check(a); }',
   ])('is refused anywhere else, and so is a call of what makes one: %s', (code) => {
     expect(strictSubsetReports(code)).toStrictEqual([TESTS_A_VALUE]);

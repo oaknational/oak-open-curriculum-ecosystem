@@ -262,9 +262,9 @@ Below the top layer, an element is written with these constructs, each under its
 - **Values.** Number, string and boolean literals, `null`, `undefined`, the conditional expression, an object literal of named properties and an array literal.
 - **Assignment.** `=`, `+=` and `-=`, to a local variable or to a place of a row by its index.
 - **Operators.** `+ - * / %`, the shifts, `& | ^`, `< <= > >=`, each on numbers alone, and the sign of a negative number. `=== !==`, `&& || !` on any value.
-- **A row**, which is an array. A read by index, `.length`, `.push(` and `.pop(`.
-- **A read of a property** by its name, of a value whose type is an interface, a type alias or a class that the foundations declare.
-- **A call** of a function that is imported, or declared earlier in the same file. So no function calls itself, and no two call each other.
+- **A row**, which is an array. A read by index, `.length`, `.push(` and `.pop(`. And a tuple, read at a place it has, written as a number.
+- **A read of a property** by its name, where the foundations declare the property: in an interface, a class or a type written there. A property the language declares can run code when it is read, as the `size` of a `Map` does.
+- **A call** of a function that is imported, or declared earlier in the same file. A function is named only after its end, whether to call it or to hand it on. So no function calls itself, and no two call each other.
 - **What a caller gives.** A call of a function given as a parameter, a `new` of a class given as one, and a `for…of` over an iterable given as one. A rest parameter, and its spread into such a call or `new`.
 - **A test of what a value is**, on a parameter declared `unknown` (next section).
 - **At module level.** Types, functions and classes. A `const` whose value is a literal, arithmetic on literals and imported constants, or `Object.freeze` of an object literal that holds them.
@@ -286,7 +286,7 @@ The top layer is the one place where a value is tested at run time. Each public 
 
 `foundations-strict-subset` holds this below the top layer, from declared types:
 
-- A call of a function that declares a parameter of type `unknown` is refused. Such a function tests a value it knows nothing of, and a public face is what calls it.
+- A call of a function that declares a parameter of type `unknown`, or a rest of them, is refused. Such a function tests a value it knows nothing of, and a public face is what calls it. A function given as a parameter is another matter: what it does is its caller's to choose, so a call of it is admitted whatever it takes.
 - `typeof`, `Number.isNaN` and `Array.isArray` are admitted on a parameter declared `unknown`, in the function that declares it, and nowhere else. Any other value has a type already.
 
 Take a typed parameter, and let the public face that receives the value test it. The test itself can be an element of a lower layer, which a face calls.
