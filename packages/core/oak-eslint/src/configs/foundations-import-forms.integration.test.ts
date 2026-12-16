@@ -59,6 +59,8 @@ describe('an import that reaches out of its folder', () => {
     ['proofs', 'refused/fixture.ts', '/timing/index.js'],
     ['proofs', 'refused/index.unit.test.ts', './helper.js'],
     ['parts', 'answer/a/index.ts', '../../rows/b/index.js'],
+    ['parts', 'a/index.ts', '../../steps/b/index.js'],
+    ['parts', 'a/index.unit.test.ts', '../../steps/b/index.js'],
   ])('in %s, %s is refused %s', (folder, file, specifier) => {
     expect(refusalsOf(folder, file, specifier)).toStrictEqual([ONE_INTERFACE]);
   });

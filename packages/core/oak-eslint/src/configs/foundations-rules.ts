@@ -118,7 +118,12 @@ export function foundationsRuleBlocks(
     },
     {
       ignores: [...TEST_FILES, ...ROOT_FILES],
-      rules: { 'no-restricted-imports': ['error', imports.source], ...hostReads },
+      rules: {
+        'no-restricted-imports': ['error', imports.source],
+        // No source imports the two packages that are no layer, so a tool is theirs to use.
+        'import-x/no-extraneous-dependencies': listedPackages(kind !== 'layer'),
+        ...hostReads,
+      },
     },
   ];
 }
