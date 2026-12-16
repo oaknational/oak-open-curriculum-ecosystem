@@ -296,7 +296,7 @@ const config: KnipConfig = {
     'packages/foundations/parts': {
       // Each element's interface is what the package offers, by its `exports`.
       entry: ['*/index.ts'],
-      project: ['*/*.ts'],
+      project: ['*/*.{ts,css}'],
     },
     'packages/design/oak-design-system': {
       // The consumable surface stays analysed (owner ruling 2026-07-19:

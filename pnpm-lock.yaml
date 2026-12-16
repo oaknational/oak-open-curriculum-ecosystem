@@ -228,9 +228,6 @@ importers:
       '@stryker-mutator/core':
         specifier: ^10.1.1
         version: 10.1.1(@types/node@24.19.4)
-      '@stryker-mutator/typescript-checker':
-        specifier: ^10.1.1
-        version: 10.1.1(@stryker-mutator/core@10.1.1(@types/node@24.19.4))(typescript@6.0.3)
       '@stryker-mutator/vitest-runner':
         specifier: ^10.1.1
         version: 10.1.1(@stryker-mutator/core@10.1.1(@types/node@24.19.4))(vitest@5.1.2)
