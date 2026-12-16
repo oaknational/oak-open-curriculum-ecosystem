@@ -3,7 +3,7 @@ boundary: B2-Architecture
 doc_role: reference
 authority: cost-of-change-gradient-software-projection
 status: active
-last_reviewed: 2026-08-02
+last_reviewed: 2026-12-16
 ---
 
 # Foundations first: the software projection of the cost-of-change gradient
@@ -53,13 +53,14 @@ them.
 
 ## The value stack
 
-| Layer                               | Owns                                                                                      | Architectural effect                                                                       |
-| ----------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Semantic authorities and generators | Canonical contracts and deterministic projections                                         | Repeated carriers are derived, never hand-maintained                                       |
-| Core building blocks                | Context-independent laws, types, pure mechanisms, and provider-neutral boundary contracts | The smallest reusable responsibilities and their proof live once                           |
-| Foundational systems                | Reusable runtime capabilities composed from core blocks behind explicit ports             | Lifecycle, failure semantics, and orchestration are centralised without contaminating core |
-| SDKs and domain libraries           | Reusable domain behaviour and generated domain-facing contracts                           | Applications consume domain capability rather than reimplement it                          |
-| Products and services               | Composition, policy, operations, presentation, and experience                             | Engineering attention concentrates on useful outcomes for people                           |
+| Layer                               | Owns                                                                                                       | Architectural effect                                                                                                         |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Capability Foundations              | Own-built algorithms and data structures, and the parts they are built from, resting on the language alone | Proved once, beneath `core` ([ADR-230](./architectural-decisions/230-own-built-algorithm-and-data-structure-foundations.md)) |
+| Semantic authorities and generators | Canonical contracts and deterministic projections                                                          | Repeated carriers are derived, never hand-maintained                                                                         |
+| Core building blocks                | Context-independent laws, types, pure mechanisms, and provider-neutral boundary contracts                  | Reusable responsibilities and their proof live once                                                                          |
+| Foundational systems                | Reusable runtime capabilities composed from core blocks behind explicit ports                              | Lifecycle, failure semantics, and orchestration are centralised without contaminating core                                   |
+| SDKs and domain libraries           | Reusable domain behaviour and generated domain-facing contracts                                            | Applications consume domain capability rather than reimplement it                                                            |
+| Products and services               | Composition, policy, operations, presentation, and experience                                              | Engineering attention concentrates on useful outcomes for people                                                             |
 
 Context specificity is a second axis across the stack. Capability moves down
 only as far as it remains coherent, provider-neutral where required, and usable
@@ -84,6 +85,10 @@ A foundational building block requires:
 - concrete reduction in repeated implementation, proof, documentation, or
   maintenance work; and
 - a losing condition that would reject or later remove the abstraction.
+
+Capability Foundations ([ADR-230](./architectural-decisions/230-own-built-algorithm-and-data-structure-foundations.md))
+are admitted by owner direction and are outside the first test: consumer count does not gate
+their admission, qualification, publication or retention.
 
 Single-consumer abstractions remain local. Different policies remain separate.
 Existing authorities are consumed rather than wrapped. Generated forms are

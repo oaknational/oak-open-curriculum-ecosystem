@@ -162,6 +162,7 @@ describe('createDesignBoundaryRules', () => {
     expect(groups).toContain('@oaknational/result');
     expect(groups).toContain('@oaknational/eslint-plugin-standards');
     expect(groups).toContain('@oaknational/safe-path');
+    expect(groups).toContain('@oaknational/foundations');
 
     // The sibling enumeration stays complete as the tier grows: the React
     // binding tier and the assets package are barred in both forms too.

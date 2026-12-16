@@ -2,9 +2,14 @@
  * Centralized ESLint Boundary Rules for the standard architecture
  *
  * These rules enforce neutral, intent-revealing boundaries:
- * - Core: Foundational packages with no monorepo dependencies outside `core`
- *   and only minimal provider-neutral external dependencies
- * - Libs: Reusable libraries split into foundation and adapter tiers
+ * - Core: Foundational packages whose only monorepo dependencies are other
+ *   `core` packages and the top layer of the Capability Foundations,
+ *   `@oaknational/foundations`, imported by the subpaths its `exports` names;
+ *   external dependencies stay minimal and provider-neutral
+ * - Libs: Reusable libraries split into foundation and adapter tiers. Here
+ *   "foundation" names a tier of `packages/libs` (FOUNDATION_LIB_PACKAGES).
+ *   The Capability Foundations are the packages of `packages/foundations`,
+ *   the tier beneath `core`, and are no library
  * - Apps: Application packages that compose core and libs
  */
 
@@ -150,13 +155,13 @@ export const coreBoundaryRules: Partial<Linter.RulesRecord> = {
           target: './src/**',
           from: '../../../packages/libs/**',
           message:
-            'Core cannot import from libraries. Core packages may depend only on other core packages and explicitly declared provider-neutral external primitives.',
+            'Core cannot import from libraries. Core packages may depend only on other core packages, the top layer of the foundations (@oaknational/foundations) and explicitly declared provider-neutral external primitives.',
         },
         {
           target: './src/**',
           from: '../../../apps/**',
           message:
-            'Core cannot import from apps. Core packages may depend only on other core packages and explicitly declared provider-neutral external primitives.',
+            'Core cannot import from apps. Core packages may depend only on other core packages, the top layer of the foundations (@oaknational/foundations) and explicitly declared provider-neutral external primitives.',
         },
         {
           target: './src/**',
@@ -200,7 +205,7 @@ export const coreBoundaryRules: Partial<Linter.RulesRecord> = {
         ...POSTHOG_VENDOR_IMPORT_PATTERNS,
         ...createPackageSpecifierPatterns(
           LIB_PACKAGE_IMPORTS,
-          'Core cannot import from libraries. Core packages may depend only on other core packages and explicitly declared provider-neutral external primitives.',
+          'Core cannot import from libraries. Core packages may depend only on other core packages, the top layer of the foundations (@oaknational/foundations) and explicitly declared provider-neutral external primitives.',
         ),
         ...createPackageSpecifierPatterns(
           SDK_PACKAGE_IMPORTS,
@@ -208,7 +213,7 @@ export const coreBoundaryRules: Partial<Linter.RulesRecord> = {
         ),
         ...createPackageSpecifierPatterns(
           APP_PACKAGE_IMPORTS,
-          'Core cannot import from apps. Core packages may depend only on other core packages and explicitly declared provider-neutral external primitives.',
+          'Core cannot import from apps. Core packages may depend only on other core packages, the top layer of the foundations (@oaknational/foundations) and explicitly declared provider-neutral external primitives.',
         ),
         ...createPackageSpecifierPatterns(
           TOOLING_PACKAGE_IMPORTS,
@@ -496,6 +501,7 @@ export function createDesignBoundaryRules(designName: DesignPackage): Partial<Li
             '@oaknational/build-metadata',
             '@oaknational/env',
             '@oaknational/eslint-plugin-standards',
+            '@oaknational/foundations',
             '@oaknational/graph-core',
             '@oaknational/observability',
             '@oaknational/openapi-zod-client-adapter',
@@ -503,7 +509,7 @@ export function createDesignBoundaryRules(designName: DesignPackage): Partial<Li
             '@oaknational/safe-path',
             '@oaknational/type-helpers',
           ],
-          `Design workspace '${designName}' cannot depend on core packages. The kit is the neutral trunk (ADR-213 §4): it imports nothing from the monorepo at runtime.`,
+          `Design workspace '${designName}' cannot depend on core packages or on the foundations. The kit is the neutral trunk (ADR-213 §4): it imports nothing from the monorepo at runtime.`,
         ),
       ];
     }

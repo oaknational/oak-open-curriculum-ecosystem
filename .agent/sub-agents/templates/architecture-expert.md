@@ -123,7 +123,7 @@ Invoke an architecture reviewer when a change touches module structure, import d
 ### Triggering Scenarios
 
 - A new package, workspace, or `index.ts` public API is introduced
-- Import statements cross workspace boundaries or reverse the established dependency flow (`core <- libs <- apps`)
+- Import statements cross workspace boundaries or reverse the established dependency flow (`foundations <- core <- libs <- apps`)
 - A refactor moves logic between layers (e.g. business logic into a shared lib, or config into core)
 - A new ADR is proposed or an existing ADR's constraint is visibly at risk of being violated
 
@@ -220,6 +220,7 @@ This is a conventional pnpm + Turborepo monorepo:
 ```text
 apps/                    # Runnable applications and MCP servers
 packages/
+  foundations/           # Capability Foundations, a workspace a layer, beneath core (ADR-230)
   core/                  # Pure abstractions, minimal dependencies
   libs/                  # Runtime-adaptive libraries
   sdks/                  # SDKs (oak-curriculum-sdk)
@@ -230,10 +231,10 @@ packages/
 Dependencies flow in ONE direction only:
 
 ```text
-core  <--  libs  <--  apps
-  ^          ^
-  |          |
-  +--- sdks--+
+foundations  <--  core  <--  libs  <--  apps
+                   ^          ^
+                   |          |
+                   +--- sdks--+
 ```
 
 **Valid patterns:**
@@ -241,7 +242,9 @@ core  <--  libs  <--  apps
 - apps/ can import from libs/, sdks/, core/
 - libs/ can import from core/
 - sdks/ can import from core/, libs/, and other sdks/ (no circular dependencies)
-- core/ imports NOTHING from this monorepo
+- core/ imports from core/ and from the foundations' top layer, `@oaknational/foundations`, and nothing else of this monorepo
+- every tier may import the foundations' top layer, by its package's subpaths; only `oak-design-system` may not (ADR-213 §4)
+- foundations/ imports NOTHING from this monorepo in source
 
 **Invalid patterns:**
 
@@ -249,6 +252,7 @@ core  <--  libs  <--  apps
 - libs/ importing from apps/ or sdks/
 - Circular SDK-to-SDK imports (e.g. if A imports B, B must not import A)
 - Cross-app imports (one app importing from another)
+- any import of a foundations package but `@oaknational/foundations`, or of a path inside `packages/foundations/`
 
 ## Your Responsibilities
 
@@ -413,7 +417,7 @@ A successful architecture review:
 ## Key Principles
 
 1. **Boundaries protect change** -- Every boundary violation makes future changes harder
-2. **Dependencies flow one way** -- core <- libs <- apps, never reverse
+2. **Dependencies flow one way** -- foundations <- core <- libs <- apps, never reverse
 3. **Inject, don't import** -- Dependencies as parameters enable testing
 4. **Explicit public APIs** -- index.ts defines what's available
 5. **ESLint enforces structure** -- Custom rules are not suggestions
