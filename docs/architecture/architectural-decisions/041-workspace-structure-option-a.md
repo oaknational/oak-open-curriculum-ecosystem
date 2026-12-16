@@ -5,7 +5,8 @@ Date: 2025-09-08
 Updated: 2026-04-02; 2026-05-11 — `agent-tools/` tier regularised
 (closing the latent ADR-165/168/178 gap); `agent-graphs/` tier added
 as the workspace home for `practice-graph` and future agent-tooling-
-adjacent graph consumers (ADR-173 prerequisite).
+adjacent graph consumers (ADR-173 prerequisite); 2026-12-16 — `packages/foundations/`
+tier added beneath `core` (ADR-230).
 
 ## Context
 
@@ -16,6 +17,10 @@ We compared multiple workspace layouts to improve clarity, onboarding, and long-
 Adopt Option A (conventional) with clear directories:
 
 - `apps/` – application runtimes (MCP servers, search CLI)
+- `packages/foundations/` – the Capability Foundations (ADR-230): own-built
+  algorithms and data structures, and the parts they are made from, resting on
+  the language alone. It is the tier beneath `core`. Its first workspace is
+  `parts` (`@oaknational/foundations-parts`). See the 2026-12-16 amendment below.
 - `packages/core/` – foundational shared code and provider-neutral primitives
   (result types, ESLint config, env, OpenAPI adapter, observability helpers)
 - `packages/libs/` – shared runtime libraries, split into:
@@ -69,9 +74,8 @@ Adopt Option A (conventional) with clear directories:
 
 > The dependency-direction matrix below expands `packages/libs/` into
 > two distinct rows (`foundation libs` and `adapter libs`) because
-> the two sub-tiers carry different import constraints; the matrix
-> therefore has eight rows even though the Decision list enumerates
-> seven top-level directories.
+> the two sub-tiers carry different import constraints. `demos/` has
+> no row.
 
 Rules & relationships:
 
@@ -81,16 +85,17 @@ Rules & relationships:
 - Intra‑package relative imports allowed; avoid private/internal subpaths.
 - Dependency direction (imports flow upward):
 
-| Importer        | core | foundation libs | adapter libs | sdks                                                                                         | design | apps | agent-tools                                    | agent-graphs | Constraint                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| --------------- | ---- | --------------- | ------------ | -------------------------------------------------------------------------------------------- | ------ | ---- | ---------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| core            | —    | no              | no           | no                                                                                           | no     | no   | no                                             | no           | No monorepo dependencies outside `core`; external deps must stay minimal and provider-neutral                                                                                                                                                                                                                                                                                                                                                                      |
-| foundation libs | yes  | —               | no           | approved generated subpath exports only (`search-contracts` -> `@oaknational/sdk-codegen/*`) | no     | no   | no                                             | no           | No lib-to-lib back-edges; `search-contracts` is the documented generated-contract exception                                                                                                                                                                                                                                                                                                                                                                        |
-| adapter libs    | yes  | yes             | —            | no                                                                                           | no     | no   | no                                             | no           | No adapter-to-adapter imports                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| sdks            | yes  | yes             | yes          | directed only                                                                                | no     | no   | no                                             | no           | No circular SDK-to-SDK dependencies; ADR-108 requires approved package-surface imports rather than direct runtime/search back-edges                                                                                                                                                                                                                                                                                                                                |
-| design          | yes  | no              | no           | no                                                                                           | —      | no   | no                                             | no           | CSS artefact producers; consumed via built CSS, plus the sanctioned terminal-theme TS contract (ADR-148); intra-design direction per the 2026-07-19 amendment below. Foundation-libs cell corrected yes→no 2026-07-20: the enforced boundary (`createDesignBoundaryRules`) forbids `packages/libs/**` to design workspaces and no design workspace consumes one — the matrix now matches the enforcement                                                           |
-| apps            | yes  | yes             | yes          | yes                                                                                          | yes    | —    | no                                             | no           | Apps consume substrate tiers; agent-tools and agent-graphs are out-of-band coordination/consumer tooling, not runtime dependencies for product applications                                                                                                                                                                                                                                                                                                        |
-| agent-tools     | yes  | yes             | no           | no                                                                                           | no     | no   | —                                              | no           | Optional TypeScript implementation of Practice-operational tooling (ADR-165 phenotype boundary). Consumed as built `dist/` per ADR-178. No adapter-libs (no product-runtime adapter need); no sdks; no apps; no agent-graphs                                                                                                                                                                                                                                       |
-| agent-graphs    | yes  | yes             | no           | `graph-corpus-sdk` only                                                                      | no     | no   | identity / collaboration plumbing exports only | —            | Agent-tooling-adjacent graph consumers. Consume graph substrate (`graph-core`, `graph-*` libs) and the typed corpus adapter (`graph-corpus-sdk`); other sdks (`curriculum-sdk`, `oak-search-sdk`, etc.) are out of scope and require an ADR-041 amendment to permit. Import from `agent-tools` is scoped to identity/collaboration plumbing exports; widening the permitted agent-tools surface requires an ADR-041 amendment. No apps; no adapter-libs; no design |
+| Importer        | foundations | core | foundation libs | adapter libs | sdks                                                                                         | design | apps | agent-tools                                    | agent-graphs | Constraint                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| --------------- | ----------- | ---- | --------------- | ------------ | -------------------------------------------------------------------------------------------- | ------ | ---- | ---------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| foundations     | —           | no   | no              | no           | no                                                                                           | no     | no   | no                                             | no           | Source imports nothing of the monorepo and no external package. Development tooling is listed in each manifest's `devDependencies`                                                                                                                                                                                                                                                                                                                                 |
+| core            | no          | —    | no              | no           | no                                                                                           | no     | no   | no                                             | no           | No monorepo dependencies outside `core`; external deps must stay minimal and provider-neutral                                                                                                                                                                                                                                                                                                                                                                      |
+| foundation libs | no          | yes  | —               | no           | approved generated subpath exports only (`search-contracts` -> `@oaknational/sdk-codegen/*`) | no     | no   | no                                             | no           | No lib-to-lib back-edges; `search-contracts` is the documented generated-contract exception                                                                                                                                                                                                                                                                                                                                                                        |
+| adapter libs    | no          | yes  | yes             | —            | no                                                                                           | no     | no   | no                                             | no           | No adapter-to-adapter imports                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| sdks            | no          | yes  | yes             | yes          | directed only                                                                                | no     | no   | no                                             | no           | No circular SDK-to-SDK dependencies; ADR-108 requires approved package-surface imports rather than direct runtime/search back-edges                                                                                                                                                                                                                                                                                                                                |
+| design          | no          | yes  | no              | no           | no                                                                                           | —      | no   | no                                             | no           | CSS artefact producers; consumed via built CSS, plus the sanctioned terminal-theme TS contract (ADR-148); intra-design direction per the 2026-07-19 amendment below. Foundation-libs cell corrected yes→no 2026-07-20: the enforced boundary (`createDesignBoundaryRules`) forbids `packages/libs/**` to design workspaces and no design workspace consumes one — the matrix now matches the enforcement                                                           |
+| apps            | no          | yes  | yes             | yes          | yes                                                                                          | yes    | —    | no                                             | no           | Apps consume substrate tiers; agent-tools and agent-graphs are out-of-band coordination/consumer tooling, not runtime dependencies for product applications                                                                                                                                                                                                                                                                                                        |
+| agent-tools     | no          | yes  | yes             | no           | no                                                                                           | no     | no   | —                                              | no           | Optional TypeScript implementation of Practice-operational tooling (ADR-165 phenotype boundary). Consumed as built `dist/` per ADR-178. No adapter-libs (no product-runtime adapter need); no sdks; no apps; no agent-graphs                                                                                                                                                                                                                                       |
+| agent-graphs    | no          | yes  | yes             | no           | `graph-corpus-sdk` only                                                                      | no     | no   | identity / collaboration plumbing exports only | —            | Agent-tooling-adjacent graph consumers. Consume graph substrate (`graph-core`, `graph-*` libs) and the typed corpus adapter (`graph-corpus-sdk`); other sdks (`curriculum-sdk`, `oak-search-sdk`, etc.) are out of scope and require an ADR-041 amendment to permit. Import from `agent-tools` is scoped to identity/collaboration plumbing exports; widening the permitted agent-tools surface requires an ADR-041 amendment. No apps; no adapter-libs; no design |
 
 ## Rationale
 
@@ -133,8 +138,8 @@ Rules & relationships:
 
 ### 2026-05-11 amendment consequences
 
-- The dependency-direction matrix now records eight importer rows
-  and eight importee columns. `depcruise`, `knip`, and any lint
+- The dependency-direction matrix gains a row and a column for each of
+  the two tiers. `depcruise`, `knip`, and any lint
   rules deriving allowed-import sets from this ADR must be re-
   generated to reflect the new tiers; the executable update is
   sequenced in the implementing plan, not in this ADR.
@@ -215,6 +220,19 @@ tier, its name settled at this landing per ADR-213 §3. Edges:
   depth-1 workspaces — the nested `packages/design/identities/*` pack tier
   is deliberately excluded from the tuple and carries its own structural
   leg; see the directory row above.)_
+
+### 2026-12-16 amendment (foundations tier, ADR-230)
+
+The Capability Foundations rest on nothing but the language, so they sit beneath
+`core`, and no source file of theirs imports another tier. ADR-230 says the class
+binds the shape of these workspaces and this ADR binds where they sit: this
+amendment is that placement.
+
+- Every workspace under `packages/foundations/` is private to the tier. No other
+  tier imports one, which is the `no` in each row of the `foundations` column.
+- No tool enforces the two directions yet: review holds them. The shared lint
+  configuration of the tier, `createFoundationsWorkspaceConfig`, holds the size,
+  complexity and clarity of its files, not its imports.
 
 **Adding a top-level tier** is an upstream-owned admission: the census root constant, the
 two dependency-cruiser regexes, the workspace list and a row in this ADR — and the

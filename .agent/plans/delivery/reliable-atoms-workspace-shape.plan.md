@@ -41,8 +41,13 @@ budgets),
 exploration that produced the framing is
 `.agent/research/reliable-atoms-workspace-shape-exploration-2026-09-14.md`.
 
-The workspace class and configuration names below are proposed implementation
-bindings, not existing executable surfaces. Physical budgets do not establish
+Built so far: the tier in ADR-041; the class's lint configuration,
+`createFoundationsWorkspaceConfig`, but for the rules of Axis 2 that read types;
+and the first class workspace, `packages/foundations/parts`, with its first
+element, its coverage and mutation thresholds at 100 and the class declared on
+its manifest. The directory validator, the compiler profile of Axis 3 and the
+checks that read the declaration are proposed bindings, not existing executable
+surfaces. Physical budgets do not establish
 Primitive independence or semantic completion; the common architecture owns those
 requirements. Preserve the existing plan identity and sketch status.
 
@@ -76,8 +81,8 @@ instrument (proposed, closed shape — a reviewed diff to change):
 ```
 
 Membership is declared, never inferred from a path or a name (validation-strategy §Validation
-jurisdiction). Where a class workspace sits is ADR-041's to bind; the slice "The tier" below
-amends it to place them under `packages/foundations`, and the class's validator holds that
+jurisdiction). Where a class workspace sits is ADR-041's to bind; its 2026-12-16 amendment
+places them under `packages/foundations`, and the class's validator holds that
 placement and the declaration to each other: a workspace there that does not declare the
 class is refused, and so is the declaration anywhere else. The field carries no estate
 prefix: the toolkit is generic and the class is a toolkit fact. A workspace that declares the
@@ -258,12 +263,12 @@ Slices at pickup, each a single-story PR within the default round budget:
 
 - The validator, red first: class-declaration reader, tracked-file
   inventory, the measures, the three registrations.
-- The tier: ADR-041 amended to place the class's workspaces under `packages/foundations`,
-  beneath `core`.
-- The class's lint tier, compiler profile and assurance configs, exported from the packages
-  that own the estate's shared configuration.
-- The first class workspace, `packages/foundations/parts`, with its first element; its build
-  is the first test of every value above and the first possible ledger row.
+- The four rules of Axis 2 that read types (`switch-exhaustiveness-check`,
+  `strict-boolean-expressions`, `no-unnecessary-condition`, `prefer-readonly`), each with a test
+  that shows it refuse.
+- The class's compiler profile.
+- The class's assurance configuration, shared from the packages that own the estate's shared
+  configuration when a second class workspace needs it.
 
 ## Edge-case ledger
 
@@ -274,7 +279,7 @@ split).
 
 ## Out of scope
 
-- Where class workspaces sit in the tree: ADR-041 binds it, amended in the slice "The tier".
+- Where class workspaces sit in the tree: ADR-041 binds it, in its 2026-12-16 amendment.
   The class binds shape, not placement.
 - Reshaping existing `packages/core/*` members — the CF reconstruction account
   supplies all ten responsibility dispositions. Each is its own bounded slice;

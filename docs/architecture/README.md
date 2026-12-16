@@ -108,8 +108,10 @@ Six stable, ADR-backed properties make this repository what it is. Each links to
   concentrate recurring mechanism and assurance at the lowest coherent layer.
   The [general pattern](../foundation/cost-of-change-gradient.md) also applies
   across human-agent systems, inquiry, and the Practice.
-- Algorithm and data-structure foundations (a documented direction; no
-  implementation has landed yet): [ADR-230](./architectural-decisions/230-own-built-algorithm-and-data-structure-foundations.md)
+- Algorithm and data-structure foundations (the first element is built: the
+  arithmetic of a binary tree kept in a row, in
+  `packages/foundations/parts`;
+  no capability is complete yet): [ADR-230](./architectural-decisions/230-own-built-algorithm-and-data-structure-foundations.md)
   records the owner-established direction to author Capability Foundations:
   small completed Primitives and meaningful compositions, informed by openly
   licensed references. The
@@ -119,6 +121,7 @@ Six stable, ADR-backed properties make this repository what it is. Each links to
 - Standard structure:
   - `apps/` – application runtimes (MCP servers, search CLI)
   - `packages/sdks/` – SDK packages (`@oaknational/curriculum-sdk`, `@oaknational/oak-search-sdk`)
+  - `packages/foundations/` – the Capability Foundations ([ADR-230](./architectural-decisions/230-own-built-algorithm-and-data-structure-foundations.md)), the tier beneath `core`
   - `packages/core/` – foundational shared code and provider-neutral primitives (result/env/observability/eslint/openapi adapter)
   - `packages/libs/` – shared runtime libraries; the foundation/adapter tier membership is enumerated in [ADR-041](architectural-decisions/041-workspace-structure-option-a.md), the single source for it (this line stopped restating the list after drifting four packages behind it)
 - Boundaries enforced by custom ESLint rules in `packages/core/oak-eslint`
@@ -135,7 +138,7 @@ Six stable, ADR-backed properties make this repository what it is. Each links to
   specifiers only. Explicit test/config lint carve-outs remain allowed where
   repo-root tooling or fixtures require them.
 - Intra‑package relative imports are allowed; avoid private/internal subpaths.
-- Dependencies flow: `core` has no monorepo dependencies outside `core` (intra-core dependencies are permitted, and external dependencies must remain minimal and provider-neutral); foundation `libs` depend on `core`, with `search-contracts` as the documented exception that may consume approved `@oaknational/sdk-codegen` subpath exports; adapter `libs` may depend on foundation `libs` plus `core`; `sdks` depend on `core`/`libs` and approved generated SDK surfaces (for example runtime/search consume `@oaknational/sdk-codegen` exports per ADR-108, not direct `oak-search-sdk` → `curriculum-sdk` imports); `apps` depend on `sdks`/`libs`/`core`.
+- Dependencies flow: the foundations (`packages/foundations`) import nothing of the monorepo in source and no other tier imports them ([ADR-041](architectural-decisions/041-workspace-structure-option-a.md)); `core` has no monorepo dependencies outside `core` (intra-core dependencies are permitted, and external dependencies must remain minimal and provider-neutral); foundation `libs` depend on `core`, with `search-contracts` as the documented exception that may consume approved `@oaknational/sdk-codegen` subpath exports; adapter `libs` may depend on foundation `libs` plus `core`; `sdks` depend on `core`/`libs` and approved generated SDK surfaces (for example runtime/search consume `@oaknational/sdk-codegen` exports per ADR-108, not direct `oak-search-sdk` → `curriculum-sdk` imports); `apps` depend on `sdks`/`libs`/`core`.
 - **Core package decomposition principle**: when splitting a core package that has acquired runtime dependencies, schemas and type-level code stay in `core`; the runtime pipeline moves to `libs`. This preserves core's provider-neutral, minimal-dependency constraint.
 
 ### Implementation Guides
