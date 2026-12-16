@@ -16,7 +16,7 @@ tickets: []
 depends_on:
   - plan: reliable-atoms-workspace-shape
     kind: beneficial
-last_updated: 2026-12-11
+last_updated: 2026-12-16
 ---
 
 # Bind the first CF construction and assurance profile
@@ -55,7 +55,7 @@ Use the retained CF reconstruction specification and the geometry-to-heap contra
 
 1. Read the permanent CF reconstruction and current geometry contract; select the smallest complete finite responsibility.
 2. Author law and rejection fixtures plus one concrete production-correspondence walkthrough; resolve remaining first-unit choices.
-3. Return the bound profile to graph-and-queue-foundations-delivery stage 0a and reliable-atoms-workspace-shape; name the exact enforcement subset required for qualification.
+3. Return the bound profile to reliable-atoms-workspace-shape; name the exact enforcement subset required for qualification.
 
 Each implementation PR is a bounded story with the repository’s default two-review-round
 budget; this is a changeset control, not a study of teams or an output metric.

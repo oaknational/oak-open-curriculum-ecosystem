@@ -16,7 +16,7 @@ impact_areas:
   - practice-and-estate
 tickets: []
 depends_on: []
-last_updated: 2026-10-10
+last_updated: 2026-12-16
 ---
 
 # Capability Foundations workspace shape
@@ -75,12 +75,13 @@ instrument (proposed, closed shape — a reviewed diff to change):
 { "workspaceClass": "capability-foundations" }
 ```
 
-Membership is declared, never inferred from a path or a name
-(validation-strategy §Validation jurisdiction). The field carries no estate
-prefix: the toolkit is generic and the class is a toolkit fact. A workspace
-without the field is outside this class-specific instrument; the architectural
-inventory still classifies all governed code and rejects an unclassified
-foundations capability. A workspace that declares the class and does not fit fails.
+Membership is declared, never inferred from a path or a name (validation-strategy §Validation
+jurisdiction). Where a class workspace sits is ADR-041's to bind; the slice "The tier" below
+amends it to place them under `packages/foundations`, and the class's validator holds that
+placement and the declaration to each other: a workspace there that does not declare the
+class is refused, and so is the declaration anywhere else. The field carries no estate
+prefix: the toolkit is generic and the class is a toolkit fact. A workspace that declares the
+class and does not fit fails.
 
 No workspace outside the class is evidence about the class. An existing
 `packages/core/*` member that does not fit the starting parameters is, by
@@ -90,16 +91,15 @@ never measured to loosen a value.
 
 ### Axis 1 — directory cardinality (a repository validator, blocking)
 
-`agent-tools/src/validators/reliable-atoms-workspace-shape/validate-reliable-atoms-workspace-shape.ts`,
+`agent-tools/src/validators/foundations-workspace-shape/validate-foundations-workspace-shape.ts`,
 following the framework's shape (an entrypoint, a helpers module, co-located
 unit tests over pure supplied inventory values with no I/O in tests or helpers;
 `Result` from the estate's result package; non-zero exit naming every
 breach). Registered in the three places the framework requires: a
-`validate-reliable-atoms-workspace-shape` script in `agent-tools/package.json`,
-a leg appended to the root `repo-validators:check`, and a CI step — the
-check-CI parity validator fails the build if the third is missing.
+`validate-foundations-workspace-shape` script in `agent-tools/package.json`, a leg appended to
+the root `repo-validators:check`, which CI runs as one step, and an entry in `knip.config.ts`.
 
-For every workspace declaring the class, for every directory in it
+For `packages/foundations` itself and every workspace of the class, for every directory in it
 (the workspace root included), counting **tracked files only** (the git
 index; build output and local artefacts are invisible by construction, so no
 ignore list exists):
@@ -108,26 +108,28 @@ ignore list exists):
 | ------------------------------------------------------------------------------ | ------------- | --------------------------------- |
 | TypeScript files per directory (`.ts`, `.tsx`, `.mts`, `.cts`; `.d.ts` counts) | ≤ 5           | owner, 2026-09-14                 |
 | Files of any kind per directory                                                | ≤ 7           | owner, 2026-09-14                 |
-| Directory depth below the workspace root                                       | ≤ 2           | proposed, same kind of constraint |
+| Folders per directory | ≤ 7 | proposed, same kind of constraint |
+| Directory depth below the workspace root | ≤ 3: a division or a capability, an element, its parts | proposed, same kind of constraint |
 
 The validator carries no allowlist, no ignore globs and no per-directory
-exemption. Its only scoping is the class declaration and the git index. A
-breach is cured by reshaping the workspace or, when the cure would be an
-artificial split (ADR-166 §Anti-gaming), by an edge-case row below — never by
-a configuration escape.
+exemption. Its only scoping is the class, with the placement ADR-041 binds for it, and the git
+index. A breach is cured by reshaping the workspace. Where the cure would be an artificial split
+(ADR-166 §Anti-gaming), a row of the ledger below records it and proposes a value to the
+owner; no row exempts a directory, and nothing is cured by a configuration escape.
 
-The unregistered ESLint rule `max-files-per-dir` and its test in the
-oak-eslint package are deleted in their own slice; the replacement is a
+The unregistered ESLint rule `max-files-per-dir` and its test are deleted from the oak-eslint
+package (`49edb33a2`); the replacement is a
 different instrument, so the July 2026 condition of replacement-equivalence
 proof does not apply (owner ruling 2026-09-14).
 
 ### Axis 2 — length, complexity and clarity (the class's lint tier)
 
-A `capabilityFoundations` config in the oak-eslint package, composed over `strict`
-so the class can only be stricter, selected by each class workspace's
-`eslint.config.ts`. It binds every TypeScript file in the workspace, test
-files included: the estate's shared test relaxations do not apply inside the
-class. Every rule name below exists in the installed plugins (verified at
+The config `createFoundationsWorkspaceConfig` in the oak-eslint package, composed over
+`strict` so the class can only be stricter. Each class workspace's `eslint.config.ts` is one
+text that calls it, and the validator refuses any other. It binds every TypeScript file in the
+workspace, test files included: the estate's shared test relaxations do not apply inside the
+class. `@typescript-eslint/no-magic-numbers` binds source files: a test's cases are numbers
+written where they are used. Every rule name below exists in the installed plugins (verified at
 authoring against the installed ESLint core, typescript-eslint, sonarjs and
 unicorn packages); every value is an initial value derived from the atom's
 nature — one responsibility, read whole — not from any existing code.
@@ -140,7 +142,7 @@ Existing budgets, stricter for the class (estate strict tier → class):
 | `max-depth`                             | 3      | 2     |
 | `max-statements`                        | 20     | 10    |
 | `max-lines-per-function`                | 50     | 25    |
-| `max-lines`                             | 250    | 120   |
+| `max-lines`                             | 250    | 100   |
 | `sonarjs/cognitive-complexity`          | 15     | 6     |
 | `sonarjs/no-nested-functions` threshold | 4      | 2     |
 
@@ -148,24 +150,23 @@ Constraints the estate does not yet carry, added for the class (all at
 `error`):
 
 - Size and nesting: `@typescript-eslint/max-params` 3; `max-nested-callbacks`
-  2; `max-classes-per-file` 1; `no-nested-ternary`;
+  2; `no-nested-ternary`;
   `sonarjs/expression-complexity` 3; `sonarjs/nested-control-flow` 2;
   `sonarjs/no-nested-conditional`; `sonarjs/no-nested-template-literals`;
   `sonarjs/max-union-size` at the rule's default; `sonarjs/regex-complexity`
   at the rule's default.
 - Explicit types and contracts: `@typescript-eslint/explicit-function-return-type`
   (every function, not only module boundaries);
-  `@typescript-eslint/explicit-member-accessibility`;
+  `@typescript-eslint/explicit-member-accessibility` `no-public`;
   `@typescript-eslint/method-signature-style` `property`;
   `@typescript-eslint/switch-exhaustiveness-check`;
   `@typescript-eslint/strict-boolean-expressions`;
   `@typescript-eslint/no-unnecessary-condition`;
-  `@typescript-eslint/prefer-readonly`;
-  `@typescript-eslint/prefer-readonly-parameter-types`.
+  `@typescript-eslint/prefer-readonly`.
 - Clarity of names and values: `@typescript-eslint/naming-convention`
-  (camelCase values, PascalCase types, UPPER_CASE module constants);
-  `unicorn/prevent-abbreviations`; `unicorn/filename-case` kebab-case;
-  `id-length` minimum 3; `@typescript-eslint/no-magic-numbers` (ignoring
+  (camelCase values, PascalCase types, UPPER_CASE module constants; PascalCase also for a
+  constant and for a parameter); `unicorn/filename-case` kebab-case;
+  `id-length` minimum 2; `@typescript-eslint/no-magic-numbers` (ignoring
   −1, 0 and 1, enums, readonly class properties and type indexes);
   `@typescript-eslint/no-shadow`; `no-param-reassign`.
 - Duplication and flow: `sonarjs/no-identical-functions`;
@@ -177,6 +178,8 @@ Constraints the estate does not yet carry, added for the class (all at
   `unicorn/explicit-length-check`; `unicorn/no-array-callback-reference`;
   `unicorn/no-unreadable-array-destructuring`; `unicorn/no-unreadable-iife`;
   `unicorn/switch-case-braces`; `unicorn/no-static-only-class`.
+
+Inline configuration is off, and `ts-expect-error` is refused with a description or without.
 
 ### Axis 3 — the compiler profile
 
@@ -217,8 +220,8 @@ profile an exception.
   by lowering the threshold. The estate's report-only mutation posture is
   unchanged outside the class.
 - Public surface: bar element 8's grab-bag fence takes an initial value for
-  the class of at most 10 exported symbols per public entry point; the
-  conformance instrument recomputes it.
+  the class of at most 10 exported names per interface file, held by the lint rule
+  `foundations-interface-names`.
 
 ### Reader of the ledger below
 
@@ -231,14 +234,14 @@ first atom workspace does.
 
 ## Acceptance criteria (each with a proof — required)
 
-1. A workspace declaring the class with one directory over either cap, or
+1. A workspace declaring the class with one directory over any cap, or
    deeper than the depth cap, fails `repo-validators:check` non-zero naming
-   the directory and the measure; a workspace without the declaration is
-   untouched. Proof: `repo-safe` — the validator's unit tests over
+   the directory and the measure; a workspace under `packages/foundations` without the
+   declaration fails, and one elsewhere is untouched. Proof: `repo-safe` — the validator's unit tests over
    supplied inventory values, red first; the real git/filesystem adapter is a
    separate validation surface.
-2. The validator is reachable from CI. Proof: `repo-safe` — the check-CI
-   parity validator green with the new leg present.
+2. The validator is reachable from CI. Proof: `repo-safe` — the leg is in the root
+   `repo-validators:check`, which CI runs as one step.
 3. The oak-eslint package exports no `max-files-per-dir` rule and carries no
    file by that name. Proof: `repo-safe` — the package's build, lint, tests
    and the knip gate green after the deletion.
@@ -254,16 +257,14 @@ first atom workspace does.
 
 Slices at pickup, each a single-story PR within the default round budget:
 
-- Delete the unregistered ESLint rule and its test (owner ruling; grep
-  proves no consumer).
 - The validator, red first: class-declaration reader, tracked-file
-  inventory, the three measures, the three registrations.
-- The class's lint tier, compiler profile and assurance configs, exported
-  from the packages that own the estate's shared configuration.
-- The first capability workspace declares the class — BinaryTreeIndices and
-  its bound prerequisite contracts, a slice of
-  `graph-and-queue-foundations-delivery`; its build is the first
-  test of every value above and the first possible ledger row.
+  inventory, the measures, the three registrations.
+- The tier: ADR-041 amended to place the class's workspaces under `packages/foundations`,
+  beneath `core`.
+- The class's lint tier, compiler profile and assurance configs, exported from the packages
+  that own the estate's shared configuration.
+- The first class workspace, `packages/foundations/parts`, with its first element; its build
+  is the first test of every value above and the first possible ledger row.
 
 ## Edge-case ledger
 
@@ -274,10 +275,8 @@ split).
 
 ## Out of scope
 
-- Where capability workspaces sit in the tree — ADR-233 and the controlling
-  architecture bind the target, with the exact coherent home selected in the
-  capability slice. Existing ADR-041/ADR-154 constraints are reconciled there;
-  the class binds shape, not placement, and does not perpetuate generic core.
+- Where class workspaces sit in the tree: ADR-041 binds it, amended in the slice "The tier".
+  The class binds shape, not placement.
 - Reshaping existing `packages/core/*` members — the CF reconstruction account
   supplies all ten responsibility dispositions. Each is its own bounded slice;
   no whole-workspace rename or present shape establishes qualification, and none

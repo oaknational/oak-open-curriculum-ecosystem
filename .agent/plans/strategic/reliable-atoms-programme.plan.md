@@ -14,7 +14,7 @@ depends_on:
   - plan: survey-machinery-deconstruction
     kind: beneficial
 tickets: []
-last_updated: 2026-10-10
+last_updated: 2026-12-16
 ---
 
 # Capability Foundations programme
@@ -97,6 +97,9 @@ Four consequences, each recorded in its durable home:
   enough to read whole. §The bet's location-independence holds: the
   class says nothing about WHERE atom workspaces sit in the tree, only
   what shape they have.
+
+  **Dated note (2026-12-16).** ADR-041 binds where they sit. The plan
+  `reliable-atoms-workspace-shape` carries the slice that amends it to `packages/foundations`.
 
 The class is designed to fit its parameters from its first workspace.
 No workspace outside the class is a reference population for it: an
@@ -333,3 +336,7 @@ composed BinaryHeap is the first useful endpoint. Admission, storage and order
 close their own contracts before repairs rely on them. Data/API deliveries select
 their actual dependency closure rather than treating the entire catalogue as a
 prerequisite. Milestones live in Linear; this node points, never mirrors.
+
+**Dated note (2026-12-16).** This first target is built as one element, the tree arithmetic,
+under `packages/foundations` (plan `reliable-atoms-workspace-shape`). It is given numbers and
+admits nothing: what a caller hands in is validated in the public faces of the heap it serves.
