@@ -1,7 +1,7 @@
 /**
- * The rule that keeps the foundations' build free of a cycle: a tool the
- * foundations are developed with, where it is a workspace of the estate, rests
- * on no foundation, itself or through any workspace it lists.
+ * The tools the foundations are developed with, and the rule that keeps the
+ * foundations' build free of a cycle: a tool that is a workspace of the estate
+ * rests on no foundation, itself or through any workspace it lists.
  *
  * @remarks
  * A tool that is a workspace is found by its name among the manifests given, so
@@ -14,8 +14,16 @@
 import { type ScanFile } from '../../core/tracked-file-scan.js';
 
 import { type Finding } from './foundations-findings.js';
-import { isFoundationsName, readManifest } from './foundations-layers.js';
-import { type FoundationsTools } from './foundations-manifest-rules.js';
+import { isFoundationsName } from './foundations-layers.js';
+import { readManifest } from './foundations-manifest-reading.js';
+
+/** The names the packages of the foundations may list for development. */
+export interface FoundationsTools {
+  /** For every layer and for `test-support`. */
+  readonly every: readonly string[];
+  /** For `test-support` as well. */
+  readonly testSupport: readonly string[];
+}
 
 /** A workspace of the repository, as the walk reads it. */
 interface Workspace {

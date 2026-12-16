@@ -64,6 +64,12 @@ describe('checkToolsRestOnNoFoundation', () => {
     ).toEqual([rests(TOOL_PATH, `a-tool > a-workspace > ${FOUNDATION}`)]);
   });
 
+  it('refuses a tool that lists a package inside the foundations', () => {
+    expect(said(workspace('a-tool', [`${FOUNDATION}-parts`]))).toEqual([
+      rests(TOOL_PATH, `a-tool > ${FOUNDATION}-parts`),
+    ]);
+  });
+
   it('refuses a tool of test-support alone as it does any other', () => {
     expect(said(workspace('a-helper-tool', [FOUNDATION]))).toEqual([
       rests('packages/core/a-helper-tool/package.json', `a-helper-tool > ${FOUNDATION}`),

@@ -15,6 +15,7 @@ describe('parseLayers', () => {
     { text: '["parts", "steps", "top"]', names: ['parts', 'steps', 'top'] },
     { text: '["alone"]', names: ['alone'] },
     { text: '["constructor", "top"]', names: ['constructor', 'top'] },
+    { text: '["a-2", "top"]', names: ['a-2', 'top'] },
   ])('reads $text in its order', ({ text, names }) => {
     expect(parseLayers(text)).toEqual(ok({ names }));
   });
@@ -26,6 +27,8 @@ describe('parseLayers', () => {
     { refused: 'an entry that is not a string', text: '["parts", 7]', says: '7 is not a string' },
     { refused: 'a name with a capital', text: '["Parts"]', says: '"Parts" is not the name' },
     { refused: 'a name with a slash', text: '["a/b"]', says: '"a/b" is not the name' },
+    { refused: 'a name that opens with a digit', text: '["1a"]', says: '"1a" is not the name' },
+    { refused: 'a name that opens with a hyphen', text: '["-a"]', says: '"-a" is not the name' },
     { refused: 'an empty name', text: '[""]', says: '"" is not the name' },
     { refused: 'a name twice', text: '["a", "b", "a"]', says: '"a" is there twice' },
     { refused: 'test-support', text: '["test-support"]', says: '"test-support" is the name of a' },

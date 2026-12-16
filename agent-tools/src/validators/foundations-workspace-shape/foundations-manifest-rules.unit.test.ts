@@ -22,12 +22,28 @@ const FIELDS = [
 ] as const;
 type Field = (typeof FIELDS)[number];
 
+/** The fields that list a package for more than development. */
+const FIELDS_NOT_FOR_DEVELOPMENT = [
+  'dependencies',
+  'peerDependencies',
+  'optionalDependencies',
+] as const;
+
 const PARTS = 'packages/foundations/parts/package.json';
 const STEPS = 'packages/foundations/steps/package.json';
 const BETWEEN = 'packages/foundations/between/package.json';
 const TOP = 'packages/foundations/top/package.json';
 const TEST_SUPPORT = 'packages/foundations/test-support/package.json';
+const PROOFS = 'packages/foundations/proofs/package.json';
+const UNLISTED = 'packages/foundations/a-folder-the-list-does-not-name/package.json';
 const CORE_X = 'packages/core/x/package.json';
+
+/** The package of test-support, as a manifest lists it. */
+const HELPERS = '@oaknational/foundations-test-support';
+
+/** What is said of a manifest that cannot be read, before the reason. */
+const UNREADABLE =
+  'is not a JSON object whose dependency fields are objects of strings, so nothing in it could be checked.';
 
 /** The names as one dependency field holds them. */
 function field(name: Field, ...listed: readonly string[]) {
@@ -35,8 +51,13 @@ function field(name: Field, ...listed: readonly string[]) {
 }
 
 /** A manifest at a path, of the fields given. */
-function manifest(path: string, ...fields: readonly ReturnType<typeof field>[]) {
+function manifest(path: string, ...fields: readonly object[]) {
   return { path, content: JSON.stringify(Object.assign({ name: 'a-package' }, ...fields)) };
+}
+
+/** A dependency field that holds one name beside a specifier. */
+function listing(name: string, specifier: unknown, inField: Field = 'dependencies') {
+  return { [inField]: { [name]: specifier } };
 }
 
 /** What the policy says of some manifests: the rule, the path and what is wrong. */
@@ -62,12 +83,17 @@ function nothingLeaves(path: string, what: string) {
   return { rule: 'foundations-nothing-leaves', path, what };
 }
 
-function notEarlierLayer(path: string, name: string) {
+function outsideTheLayers(path: string, name: string) {
   return nothingLeaves(path, `lists ${name}, and a layer depends on nothing but earlier layers.`);
 }
 
 function notATool(path: string, name: string) {
   return nothingLeaves(path, `lists ${name}, which is not among the tools of the foundations.`);
+}
+
+function renamed(path: string, name: string, specifier: string) {
+  const what = `lists ${name} as ${specifier}, so the package it names could not be checked.`;
+  return { rule: 'foundations-read-whole', path, what };
 }
 
 describe('checkManifests, of the manifest of a layer', () => {
@@ -93,6 +119,18 @@ describe('checkManifests, of the manifest of a layer', () => {
     expect(
       said(LAYERS, manifest(PARTS, field('dependencies', '@oaknational/foundations-parts'))),
     ).toEqual([notEarlier(PARTS, '@oaknational/foundations-parts', 'parts')]);
+  });
+
+  it('refuses the package of the top layer, which has no suffix', () => {
+    expect(
+      said(LAYERS, manifest(PARTS, field('dependencies', '@oaknational/foundations'))),
+    ).toEqual([notEarlier(PARTS, '@oaknational/foundations', 'parts')]);
+  });
+
+  it('passes an earlier layer for development', () => {
+    expect(
+      said(LAYERS, manifest(STEPS, field('devDependencies', '@oaknational/foundations-parts'))),
+    ).toEqual([]);
   });
 
   it('refuses a layer the list places after it, whatever the layer is called', () => {
@@ -122,7 +160,7 @@ describe('checkManifests, of the manifest of a layer', () => {
     { name: 'optionalDependencies', listed: ['an-npm-package'] },
   ] as const)('refuses anything outside the foundations in $name', ({ name, listed }) => {
     expect(said(LAYERS, manifest(PARTS, field(name, ...listed)))).toEqual(
-      listed.map((entry) => notEarlierLayer(PARTS, entry)),
+      listed.map((entry) => outsideTheLayers(PARTS, entry)),
     );
   });
 
@@ -132,10 +170,16 @@ describe('checkManifests, of the manifest of a layer', () => {
     ]);
   });
 
-  it('refuses a tool anywhere but for development', () => {
-    expect(said(LAYERS, manifest(PARTS, field('dependencies', 'a-tool')))).toEqual([
-      notEarlierLayer(PARTS, 'a-tool'),
+  it.each(FIELDS_NOT_FOR_DEVELOPMENT)('refuses a tool in %s', (name) => {
+    expect(said(LAYERS, manifest(PARTS, field(name, 'a-tool')))).toEqual([
+      outsideTheLayers(PARTS, 'a-tool'),
     ]);
+  });
+
+  it('refuses a tool listed for development and in dependencies too', () => {
+    const both = [field('dependencies', 'a-tool'), field('devDependencies', 'a-tool')];
+
+    expect(said(LAYERS, manifest(PARTS, ...both))).toEqual([outsideTheLayers(PARTS, 'a-tool')]);
   });
 
   it('refuses for development a tool of test-support alone', () => {
@@ -144,12 +188,13 @@ describe('checkManifests, of the manifest of a layer', () => {
     ]);
   });
 
-  it('passes test-support for development, and refuses it anywhere else', () => {
-    const helper = '@oaknational/foundations-test-support';
+  it('passes test-support for development', () => {
+    expect(said(LAYERS, manifest(STEPS, field('devDependencies', HELPERS)))).toEqual([]);
+  });
 
-    expect(said(LAYERS, manifest(STEPS, field('devDependencies', helper)))).toEqual([]);
-    expect(said(LAYERS, manifest(STEPS, field('dependencies', helper)))).toEqual([
-      notEarlierLayer(STEPS, helper),
+  it.each(FIELDS_NOT_FOR_DEVELOPMENT)('refuses test-support in %s', (name) => {
+    expect(said(LAYERS, manifest(STEPS, field(name, HELPERS)))).toEqual([
+      outsideTheLayers(STEPS, HELPERS),
     ]);
   });
 });
@@ -163,6 +208,14 @@ describe('checkManifests, of the manifest of test-support', () => {
     ]);
   });
 
+  it('refuses the package of the top layer', () => {
+    const layer = '@oaknational/foundations';
+
+    expect(said(LAYERS, manifest(TEST_SUPPORT, field('devDependencies', layer)))).toEqual([
+      nothingLeaves(TEST_SUPPORT, `lists ${layer}: test-support depends on no layer.`),
+    ]);
+  });
+
   it('passes for development a tool of every package and one of its own, and no other name', () => {
     const listed = field('devDependencies', 'a-tool', 'a-helper-tool', 'lodash');
 
@@ -171,11 +224,15 @@ describe('checkManifests, of the manifest of test-support', () => {
     ]);
   });
 
-  it('refuses a tool of its own anywhere but for development', () => {
-    expect(said(LAYERS, manifest(TEST_SUPPORT, field('dependencies', 'a-helper-tool')))).toEqual([
-      notATool(TEST_SUPPORT, 'a-helper-tool'),
-    ]);
-  });
+  it.each(FIELDS_NOT_FOR_DEVELOPMENT)(
+    'refuses its own tool, and the tool of all, in %s',
+    (name) => {
+      expect(said(LAYERS, manifest(TEST_SUPPORT, field(name, 'a-helper-tool', 'a-tool')))).toEqual([
+        notATool(TEST_SUPPORT, 'a-helper-tool'),
+        notATool(TEST_SUPPORT, 'a-tool'),
+      ]);
+    },
+  );
 });
 
 describe('checkManifests, of a manifest of the estate', () => {
@@ -193,7 +250,7 @@ describe('checkManifests, of a manifest of the estate', () => {
 });
 
 describe('checkManifests, of any manifest', () => {
-  it.each([STEPS, CORE_X])('refuses proofs in %s', (path) => {
+  it.each([STEPS, CORE_X, TEST_SUPPORT, PROOFS, UNLISTED])('refuses proofs in %s', (path) => {
     const listed = field('devDependencies', '@oaknational/foundations-proofs');
 
     expect(said(LAYERS, manifest(path, listed))).toEqual([
@@ -201,16 +258,11 @@ describe('checkManifests, of any manifest', () => {
     ]);
   });
 
-  it.each(['proofs', 'a-folder-the-list-does-not-name'])(
-    'judges no other name that the manifest of %s lists',
-    (folder) => {
-      const listed = field('dependencies', '@oaknational/foundations-parts', 'lodash');
+  it.each([PROOFS, UNLISTED])('judges no other name that %s lists', (path) => {
+    const listed = field('dependencies', '@oaknational/foundations-parts', 'lodash');
 
-      expect(said(LAYERS, manifest(`packages/foundations/${folder}/package.json`, listed))).toEqual(
-        [],
-      );
-    },
-  );
+    expect(said(LAYERS, manifest(path, listed))).toEqual([]);
+  });
 
   it('refuses a manifest that is not at the root of a package, and judges nothing else of it', () => {
     const later = field(
@@ -233,21 +285,120 @@ describe('checkManifests, of any manifest', () => {
     ]);
   });
 
+  it('refuses a manifest both misplaced and unreadable as misplaced', () => {
+    const path = 'packages/foundations/package.json';
+
+    expect(said(LAYERS, { path, content: '{' })).toEqual([
+      {
+        rule: 'foundations-packages-are-the-list',
+        path,
+        what: 'is a manifest that is not at the root of a package of the foundations.',
+      },
+    ]);
+  });
+});
+
+describe('checkManifests, of a manifest it cannot read', () => {
   it.each([
-    { unreadable: 'text that is not JSON', content: '{' },
-    { unreadable: 'an array', content: '[]' },
-    { unreadable: 'a dependency field that is a string', content: '{"dependencies": "lodash"}' },
-    { unreadable: 'a dependency field that is null', content: '{"dependencies": null}' },
-  ])('refuses $unreadable, and still judges the manifest beside it', ({ content }) => {
+    ...FIELDS.flatMap((name) => [
+      {
+        unreadable: `${name} that is a string`,
+        content: JSON.stringify({ [name]: 'lodash' }),
+        reason: `Its field ${name} is not an object.`,
+      },
+      {
+        unreadable: `${name} that gives a name no string`,
+        content: JSON.stringify(listing('lodash', 4, name)),
+        reason: `Its field ${name} gives lodash a specifier that is not a string.`,
+      },
+    ]),
+    {
+      unreadable: 'a dependency field that is null',
+      content: '{"dependencies": null}',
+      reason: 'Its field dependencies is not an object.',
+    },
+    { unreadable: 'an array', content: '[]', reason: 'Its text is JSON, and is not an object.' },
+  ])('refuses $unreadable, says why, and judges the manifest beside it', ({ content, reason }) => {
     const breach = manifest(CORE_X, field('dependencies', '@oaknational/foundations-parts'));
 
     expect(said(LAYERS, { path: PARTS, content }, breach)).toEqual([
-      {
-        rule: 'foundations-read-whole',
-        path: PARTS,
-        what: 'is not a JSON object whose dependency fields are objects, so nothing in it could be checked.',
-      },
+      { rule: 'foundations-read-whole', path: PARTS, what: `${UNREADABLE} ${reason}` },
       inside(CORE_X, '@oaknational/foundations-parts'),
+    ]);
+  });
+
+  it('refuses text that is not JSON with the reason the parser gives, its path said once', () => {
+    const [finding, ...others] = said(LAYERS, { path: PARTS, content: '{' });
+
+    expect(others).toEqual([]);
+    expect(finding).toMatchObject({ rule: 'foundations-read-whole', path: PARTS });
+    expect(finding.what).toContain(`${UNREADABLE} Its text is not valid JSON: `);
+    expect(finding.what).not.toContain(PARTS);
+  });
+});
+
+describe('checkManifests, of a package listed under another name', () => {
+  it.each([
+    'npm:lodash@4',
+    'link:../parts',
+    'file:../parts',
+    'portal:../parts',
+    'workspace:@oaknational/foundations-parts@*',
+    'workspace:a-package@^1.0.0',
+    'workspace:a-package',
+    'workspace:1.0.0 || a-package',
+    'workspace:../parts',
+    'workspace:',
+  ])('refuses %s in the estate', (specifier) => {
+    expect(said(LAYERS, manifest(CORE_X, listing('x', specifier)))).toEqual([
+      renamed(CORE_X, 'x', specifier),
+    ]);
+  });
+
+  it.each([
+    '1.2.3',
+    '^1.2.3',
+    '>=1.0.0 <2.0.0',
+    'workspace:*',
+    'workspace:^',
+    'workspace:~',
+    'workspace:1.2.3-beta.1',
+    'workspace:^1.2.3',
+    'workspace:>=1.0.0 <2.0.0',
+    'workspace:1.x || 3 - 4',
+  ])('passes %s', (specifier) => {
+    expect(said(LAYERS, manifest(CORE_X, listing('x', specifier)))).toEqual([]);
+  });
+
+  it.each([PARTS, TEST_SUPPORT, PROOFS, UNLISTED, 'package.json'])('refuses it in %s', (path) => {
+    const alias = listing('a-tool', 'npm:lodash@4', 'devDependencies');
+
+    expect(said(LAYERS, manifest(path, alias))).toEqual([renamed(path, 'a-tool', 'npm:lodash@4')]);
+  });
+
+  it('judges the name by the other rules as well', () => {
+    const name = '@oaknational/foundations-parts';
+
+    expect(said(LAYERS, manifest(STEPS, listing(name, 'npm:lodash@4')))).toEqual([
+      renamed(STEPS, name, 'npm:lodash@4'),
+    ]);
+    expect(said(LAYERS, manifest(CORE_X, listing(name, 'npm:lodash@4')))).toEqual([
+      inside(CORE_X, name),
+      renamed(CORE_X, name, 'npm:lodash@4'),
+    ]);
+  });
+
+  it('makes one finding of a name and specifier, however many fields hold them', () => {
+    const inThree = manifest(
+      CORE_X,
+      listing('x', 'npm:lodash@4'),
+      listing('x', 'npm:lodash@4', 'devDependencies'),
+      listing('x', 'link:../y', 'peerDependencies'),
+    );
+
+    expect(said(LAYERS, inThree)).toEqual([
+      renamed(CORE_X, 'x', 'npm:lodash@4'),
+      renamed(CORE_X, 'x', 'link:../y'),
     ]);
   });
 });

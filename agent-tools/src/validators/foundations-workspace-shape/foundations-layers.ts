@@ -1,7 +1,6 @@
 /**
- * What the policies over the foundations read: the list of layers from its
- * text, the name of each layer's package, whose manifest a path is, and the
- * names a manifest lists.
+ * The layers of the foundations as their list gives them: the list read from
+ * its text, the name of each layer's package, and whose manifest a path is.
  *
  * @remarks
  * The list names the layers from the bottom up, and is the one statement of
@@ -12,10 +11,9 @@
  * @packageDocumentation
  */
 
-import { err, map, ok, type Result } from '@oaknational/result';
+import { err, ok, type Result } from '@oaknational/result';
 
-import { isJsonObject, parseJsonTextResult, type JsonObject } from '../../core/json.js';
-import { type ScanFile } from '../../core/tracked-file-scan.js';
+import { parseJsonTextResult } from '../../core/json.js';
 
 /** The folder that holds every package of the foundations, from the repository's root. */
 export const FOUNDATIONS_FOLDER = 'packages/foundations';
@@ -41,16 +39,6 @@ export const PROOFS_PACKAGE = `${INNER_PACKAGE_PREFIX}${PROOFS_FOLDER}`;
 /** The name of a layer, which is also the name of its folder. */
 const LAYER_NAME = /^[a-z][a-z0-9-]*$/u;
 
-const DEVELOPMENT_FIELD = 'devDependencies';
-
-/** The fields by which a manifest lists another package. */
-const DEPENDENCY_FIELDS = [
-  'dependencies',
-  DEVELOPMENT_FIELD,
-  'peerDependencies',
-  'optionalDependencies',
-] as const;
-
 /** The layers of the foundations, in their order. */
 export interface FoundationsLayers {
   /** From the bottom up; the last is the top layer. */
@@ -62,21 +50,6 @@ export type ManifestKind =
   | { readonly kind: 'layer'; readonly layer: string }
   | { readonly kind: 'test-support' | 'proofs' | 'misplaced' | 'estate' }
   | { readonly kind: 'unlisted-folder'; readonly folder: string };
-
-/** A name a manifest lists. */
-export interface ListedName {
-  readonly name: string;
-  /** Whether `devDependencies` is the one field that lists it. */
-  readonly onlyForDevelopment: boolean;
-}
-
-/** What the rules read of a manifest. */
-interface ManifestReading {
-  /** The package's own name; a manifest may give none. */
-  readonly name: string | undefined;
-  /** Every name it lists in any dependency field, each once. */
-  readonly listed: readonly ListedName[];
-}
 
 /**
  * Read a list of layers: a JSON array of one or more distinct names, each the
@@ -182,40 +155,4 @@ export function kindOfManifest(layers: FoundationsLayers, path: string): Manifes
     return { kind: folder };
   }
   return { kind: 'unlisted-folder', folder };
-}
-
-/**
- * Read what the policies ask of a manifest: its name, and the names it lists.
- *
- * @param manifest - The manifest's path and text.
- * @returns The reading, or an error when the text is not a JSON object, or has
- * a dependency field that is not one.
- */
-export function readManifest({ path, content }: ScanFile): Result<ManifestReading, Error> {
-  const parsed = parseJsonTextResult(content, path);
-  if (!parsed.ok) {
-    return parsed;
-  }
-  const manifest = parsed.value;
-  if (!isJsonObject(manifest)) {
-    return err(new Error(`${path} is not a JSON object`));
-  }
-  const name = typeof manifest.name === 'string' ? manifest.name : undefined;
-  return map(readListedNames(path, manifest), (listed) => ({ name, listed }));
-}
-
-/** Every name a manifest's dependency fields hold, each once, in the order first met. */
-function readListedNames(path: string, manifest: JsonObject): Result<readonly ListedName[], Error> {
-  const onlyForDevelopment = new Map<string, boolean>();
-  for (const field of DEPENDENCY_FIELDS) {
-    const names = manifest[field] === undefined ? {} : manifest[field];
-    if (!isJsonObject(names)) {
-      return err(new Error(`${path} has a field ${field} that is not an object`));
-    }
-    for (const name in names) {
-      const soFar = onlyForDevelopment.get(name) ?? true;
-      onlyForDevelopment.set(name, soFar && field === DEVELOPMENT_FIELD);
-    }
-  }
-  return ok(Array.from(onlyForDevelopment, ([name, only]) => ({ name, onlyForDevelopment: only })));
 }

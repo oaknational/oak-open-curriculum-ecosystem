@@ -7,7 +7,8 @@
  * A manifest is the one way a package reaches another, so these rules read
  * manifests and no import. Pure: the list of layers, the tools and the
  * manifests are handed in. Each name a manifest lists is answered once, by the
- * first rule it breaks, however many fields list it.
+ * first rule it breaks, however many fields list it; and since it is judged by
+ * its name, a specifier that puts another package behind the name is refused too.
  *
  * @packageDocumentation
  */
@@ -20,30 +21,16 @@ import {
   kindOfManifest,
   packageNameOfLayer,
   PROOFS_PACKAGE,
-  readManifest,
   TEST_SUPPORT_PACKAGE,
   TOP_LAYER_PACKAGE,
   type FoundationsLayers,
-  type ListedName,
   type ManifestKind,
 } from './foundations-layers.js';
-
-/** The names the packages of the foundations may list for development. */
-export interface FoundationsTools {
-  /** For every layer and for `test-support`. */
-  readonly every: readonly string[];
-  /** For `test-support` as well. */
-  readonly testSupport: readonly string[];
-}
+import { readManifest, type ListedName } from './foundations-manifest-reading.js';
+import { type FoundationsTools } from './foundations-tools.js';
 
 /** What is wrong and how it is mended, before the path at fault is known. */
 type Breach = Omit<Finding, 'path'>;
-
-const UNREADABLE: Breach = {
-  rule: 'foundations-read-whole',
-  what: 'is not a JSON object whose dependency fields are objects, so nothing in it could be checked.',
-  cure: 'Mend the file so that it can be read.',
-};
 
 const MISPLACED: Breach = {
   rule: 'foundations-packages-are-the-list',
@@ -90,11 +77,13 @@ function breachesOf(
   }
   const reading = readManifest(manifest);
   if (!reading.ok) {
-    return [UNREADABLE];
+    return [unreadable(reading.error)];
   }
-  return reading.value.listed
-    .map((listed) => breachOfListing(layers, tools, kind, listed))
-    .filter((breach) => breach !== undefined);
+  return reading.value.listed.flatMap((listed) => {
+    const breach = breachOfListing(layers, tools, kind, listed);
+    const renamings = listed.renamedBy.map((specifier) => renamed(listed.name, specifier));
+    return breach === undefined ? renamings : [breach, ...renamings];
+  });
 }
 
 /** What is wrong with one name a manifest lists, by the kind of the manifest. */
@@ -114,9 +103,15 @@ function breachOfListing(
       return breachOfTestSupport(tools, listed);
     case 'estate':
       return breachOfEstate(listed);
-    // The manifests of `proofs` and of a folder the list does not name are held to the rule above alone.
-    default:
+    // These are held to the rule above alone.
+    case 'proofs':
+    case 'unlisted-folder':
+    case 'misplaced':
       return undefined;
+    default: {
+      const exhaustive: never = kind;
+      return exhaustive;
+    }
   }
 }
 
@@ -192,5 +187,24 @@ function notATool(name: string): Breach {
     cure:
       'A package of the foundations is developed with one closed list of tools. Remove the ' +
       'dependency; a tool joins the list by its own pull request, with its reason.',
+  };
+}
+
+/** The error's message says which part of the sentence before it is so. */
+function unreadable(error: Error): Breach {
+  return {
+    rule: 'foundations-read-whole',
+    what:
+      'is not a JSON object whose dependency fields are objects of strings, so nothing in it ' +
+      `could be checked. ${error.message}.`,
+    cure: 'Mend the file so that it can be read.',
+  };
+}
+
+function renamed(name: string, specifier: string): Breach {
+  return {
+    rule: 'foundations-read-whole',
+    what: `lists ${name} as ${specifier}, so the package it names could not be checked.`,
+    cure: 'List the package by its own name, with a version or with workspace:*.',
   };
 }
