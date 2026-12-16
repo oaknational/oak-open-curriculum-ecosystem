@@ -11,7 +11,7 @@ import type { Linter } from 'eslint';
 
 import { testRules } from '../test-rules.js';
 import { clarityRules } from './foundations-clarity-rules.js';
-import { strict } from './strict.js';
+import { strict, STRICT_RESTRICTED_PROPERTIES } from './strict.js';
 
 const TEST_FILES = ['**/*.test.ts'];
 
@@ -39,12 +39,19 @@ const NO_COMPILER_COMMENTS = {
   ],
 } as const satisfies Linter.RulesRecord;
 
-/** What a test may not touch, from the shared test rules; none of their relaxations. */
+/**
+ * What a test may not touch, from the shared test rules; none of their
+ * relaxations. A later entry of a rule replaces an earlier one, so the members
+ * {@link strict} refuses are stated again.
+ */
 const TEST_REFUSALS = {
   'no-restricted-syntax': testRules['no-restricted-syntax'],
-  'no-restricted-properties': testRules['no-restricted-properties'],
+  'no-restricted-properties': [
+    ...testRules['no-restricted-properties'],
+    ...STRICT_RESTRICTED_PROPERTIES,
+  ],
   'no-restricted-imports': testRules['no-restricted-imports'],
-} as const;
+} satisfies Linter.RulesRecord;
 
 /**
  * Every rule a workspace of the Capability Foundations is linted by, composed

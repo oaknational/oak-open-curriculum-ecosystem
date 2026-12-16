@@ -139,10 +139,20 @@ describe('a number with no name', () => {
   });
 });
 
-describe('a test file keeps the refusals of the shared test rules', () => {
+describe('a test file keeps the refusals of the shared test rules and of strict', () => {
   it('a module mock is refused', () => {
     expect(rulesBroken("vi.mock('./other.js');", TEST_FILE)).toContain('no-restricted-properties');
   });
+
+  it.each(['Object.keys(row)', "Reflect.get(row, 'length')"])(
+    '%s is refused, as it is in source',
+    (read) => {
+      const code = `run(${read});`;
+
+      expect(rulesBroken(code, SOURCE_FILE)).toContain('no-restricted-properties');
+      expect(rulesBroken(code, TEST_FILE)).toContain('no-restricted-properties');
+    },
+  );
 
   it('a read of the environment is refused', () => {
     expect(rulesBroken('run(process.env);', TEST_FILE)).toContain('no-restricted-syntax');

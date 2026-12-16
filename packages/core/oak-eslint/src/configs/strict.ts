@@ -42,6 +42,85 @@ import { vendorBoundaryRules } from '../rules/boundary.js';
  */
 const TS_EXPECT_ERROR_MINIMUM_DESCRIPTION_LENGTH = 10;
 
+/**
+ * The members whose types are too loose to read through. A configuration that
+ * refuses more of them states this list with its own, since a later entry of a
+ * rule replaces an earlier one.
+ */
+export const STRICT_RESTRICTED_PROPERTIES = [
+  {
+    object: 'Object',
+    property: 'keys',
+    message:
+      'Use typeSafeKeys<T>() for typed keys. Object.keys() returns string[] which loses type information.',
+  },
+  {
+    object: 'Object',
+    property: 'values',
+    message: 'Use typeSafeValues<T>() for typed values.',
+  },
+  {
+    object: 'Object',
+    property: 'entries',
+    message: 'Use typeSafeEntries<T>() for typed entries.',
+  },
+  {
+    object: 'Reflect',
+    property: 'get',
+    message: 'Use typeSafeGet() instead of Reflect.get for type safety.',
+  },
+  {
+    object: 'Reflect',
+    property: 'set',
+    message: 'Use typeSafeSet() instead of Reflect.set for type safety.',
+  },
+  {
+    object: 'Reflect',
+    property: 'has',
+    message: 'Use typeSafeHas() instead of Reflect.has for type safety.',
+  },
+  {
+    object: 'Reflect',
+    property: 'ownKeys',
+    message: 'Use typeSafeKeys() instead of Reflect.ownKeys for type safety.',
+  },
+  {
+    object: 'Reflect',
+    property: 'defineProperty',
+    message: 'Avoid Reflect.defineProperty; prefer Object.defineProperty with type checks.',
+  },
+  {
+    object: 'Reflect',
+    property: 'deleteProperty',
+    message: 'Avoid Reflect.deleteProperty; prefer type-safe deletion patterns.',
+  },
+  {
+    object: 'Reflect',
+    property: 'getOwnPropertyDescriptor',
+    message: 'Avoid Reflect.getOwnPropertyDescriptor; prefer type-safe alternatives.',
+  },
+  {
+    object: 'Reflect',
+    property: 'getPrototypeOf',
+    message: 'Avoid Reflect.getPrototypeOf; prefer type-safe alternatives.',
+  },
+  {
+    object: 'Reflect',
+    property: 'isExtensible',
+    message: 'Avoid Reflect.isExtensible; prefer type-safe alternatives.',
+  },
+  {
+    object: 'Reflect',
+    property: 'preventExtensions',
+    message: 'Avoid Reflect.preventExtensions; prefer type-safe alternatives.',
+  },
+  {
+    object: 'Reflect',
+    property: 'setPrototypeOf',
+    message: 'Avoid Reflect.setPrototypeOf; prefer type-safe alternatives.',
+  },
+] as const;
+
 const strictExtensions: TSESLint.FlatConfig.ConfigArray = defineConfig(
   {
     plugins: {
@@ -66,80 +145,7 @@ const strictExtensions: TSESLint.FlatConfig.ConfigArray = defineConfig(
   },
   {
     rules: {
-      'no-restricted-properties': [
-        'error',
-        {
-          object: 'Object',
-          property: 'keys',
-          message:
-            'Use typeSafeKeys<T>() for typed keys. Object.keys() returns string[] which loses type information.',
-        },
-        {
-          object: 'Object',
-          property: 'values',
-          message: 'Use typeSafeValues<T>() for typed values.',
-        },
-        {
-          object: 'Object',
-          property: 'entries',
-          message: 'Use typeSafeEntries<T>() for typed entries.',
-        },
-        {
-          object: 'Reflect',
-          property: 'get',
-          message: 'Use typeSafeGet() instead of Reflect.get for type safety.',
-        },
-        {
-          object: 'Reflect',
-          property: 'set',
-          message: 'Use typeSafeSet() instead of Reflect.set for type safety.',
-        },
-        {
-          object: 'Reflect',
-          property: 'has',
-          message: 'Use typeSafeHas() instead of Reflect.has for type safety.',
-        },
-        {
-          object: 'Reflect',
-          property: 'ownKeys',
-          message: 'Use typeSafeKeys() instead of Reflect.ownKeys for type safety.',
-        },
-        {
-          object: 'Reflect',
-          property: 'defineProperty',
-          message: 'Avoid Reflect.defineProperty; prefer Object.defineProperty with type checks.',
-        },
-        {
-          object: 'Reflect',
-          property: 'deleteProperty',
-          message: 'Avoid Reflect.deleteProperty; prefer type-safe deletion patterns.',
-        },
-        {
-          object: 'Reflect',
-          property: 'getOwnPropertyDescriptor',
-          message: 'Avoid Reflect.getOwnPropertyDescriptor; prefer type-safe alternatives.',
-        },
-        {
-          object: 'Reflect',
-          property: 'getPrototypeOf',
-          message: 'Avoid Reflect.getPrototypeOf; prefer type-safe alternatives.',
-        },
-        {
-          object: 'Reflect',
-          property: 'isExtensible',
-          message: 'Avoid Reflect.isExtensible; prefer type-safe alternatives.',
-        },
-        {
-          object: 'Reflect',
-          property: 'preventExtensions',
-          message: 'Avoid Reflect.preventExtensions; prefer type-safe alternatives.',
-        },
-        {
-          object: 'Reflect',
-          property: 'setPrototypeOf',
-          message: 'Avoid Reflect.setPrototypeOf; prefer type-safe alternatives.',
-        },
-      ],
+      'no-restricted-properties': ['error', ...STRICT_RESTRICTED_PROPERTIES],
       '@typescript-eslint/no-non-null-assertion': 'error',
       '@typescript-eslint/no-restricted-types': [
         'error',
