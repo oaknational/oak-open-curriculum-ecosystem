@@ -6,6 +6,10 @@
  * @remarks
  * Pure: the text of the workspace file is handed in.
  *
+ * The workspace file is the one place an override takes effect. Tried on pnpm
+ * 12.17.0: it ignores `pnpm.overrides` in the root `package.json`, with a
+ * warning, and `resolutions` and `overrides` there without one.
+ *
  * @packageDocumentation
  */
 
