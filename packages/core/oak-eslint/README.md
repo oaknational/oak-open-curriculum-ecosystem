@@ -95,6 +95,10 @@ file's own package, a Node built-in in a source file, and a read of the clock, t
 in [`foundations-import-forms.ts`](src/configs/foundations-import-forms.ts) and
 [`foundations-reads.ts`](src/configs/foundations-reads.ts).
 
+A rule that reads types is tested by [`typedLint`](src/test-support/typed-lint.ts), which lints a text in a program built
+in memory. The compiler answers from the texts of the case and a short prelude of the language's own names; a name the
+prelude lacks is added there.
+
 ### Restricted Type Patterns
 
 The `strict` config restricts 10 type-destroying patterns via

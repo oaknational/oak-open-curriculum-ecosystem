@@ -134,6 +134,13 @@ A value changes in one way. Where an element's form cannot meet it, a row of the
 
 Every package here is linted by one configuration, `createFoundationsWorkspaceConfig` of [the shared lint plugin](../core/oak-eslint/README.md). It is the repository's strict configuration, the values above, and rules of clarity: how a name is written, one way to say each thing, and how far control flow nests. It binds tests and the files that configure a tool as it binds source. A number in a source file has a name, but for -1, 0 and 1; a test writes its numbers where it uses them.
 
+Four of the rules read types, and hold a file to what its types say:
+
+- A `switch` over a closed set of names covers every one of them, or has a `default`.
+- A condition is a boolean. A value that may be absent is compared with `undefined` or `null`, so that 0 and the empty string are never taken for absence.
+- A condition that can only go one way is refused. A read by index may find nothing, and the types say so, so the test for `undefined` after one stays.
+- A private field that is never written again is `readonly`.
+
 A report gives the rule and the line. Write the line as the rule asks.
 
 No comment loosens a rule, and no package does. A comment that tries is itself refused, and so is one that quiets the compiler, with a reason or without. Where a form cannot be written as a rule asks, step back and report it: either the form is wrong, or the rule is wrong for every package here, and then it is changed once, in the configuration.
