@@ -27,13 +27,15 @@ Each layer is one package, in the folder of its name. The package is named `@oak
 
 Two packages are no layer. `@oaknational/foundations-test-support`, in `test-support`, holds what only tests import. `@oaknational/foundations-proofs`, in `proofs`, holds what proves the others. Each arrives with the first thing it holds.
 
+The names are the foundations' own: a package anywhere else in the repository that takes one is refused.
+
 A package has one manifest, at its root. The validator refuses a `package.json` anywhere else under this folder (`foundations-packages-are-the-list`), because no rule of the layers would judge it. Remove it: what its folder holds is an element of the package around it, or belongs in a package of its own that the list names.
 
 A new layer is a new name at its place in the list and a new package. It renames nothing.
 
 ## When the gate refuses an import
 
-A package reaches another only through its manifest, so the validator reads manifests. A layer may list the packages of layers earlier in the list. It may not list its own, or one later.
+The validator reads manifests and no import: it sees what a package is given by name. An import that goes by a path shows in no manifest. dependency-cruiser refuses one that enters the foundations from outside, and one from a layer into another is for the review of a pull request. A layer may list the packages of layers earlier in the list. It may not list its own, or one later.
 
 A refusal is a signal to step back and look at the design. Ask three questions of the import refused:
 
@@ -69,11 +71,12 @@ The foundations rest on nothing but the language. This is what each manifest may
 
 `proofs` lists the layers it proves. The validator holds its manifest to the last row alone.
 
+- **A tool is listed outside `devDependencies`.** Move it there: it is for development alone, as `test-support` is.
 - **A layer needs something from outside.** Remove the dependency, or build what is needed as an element.
 - **`test-support` needs something from a layer.** It depends on no layer. The test that uses the helper hands it the values it needs.
 - **Something needs `proofs`.** A proof is run by its own task and imported by nothing.
 
-**The tools are one closed list**, the constant `TOOLS` of [`validate-foundations-workspace-shape.ts`](../../agent-tools/src/validators/foundations-workspace-shape/validate-foundations-workspace-shape.ts): what lints, compiles, builds, tests and mutates a package. A tool joins it with its reason, in the pull request that first needs it.
+**The tools are one closed list**, the constant `TOOLS` of [`foundations-scope.ts`](../../agent-tools/src/validators/foundations-workspace-shape/foundations-scope.ts): what lints, compiles, builds, tests and mutates a package. A tool joins it with its reason, in the pull request that first needs it.
 
 **No tool rests on a foundation.** Some of the tools are packages of this repository. If one of them came to depend on a foundation, itself or through a package it lists, the foundation could not be built before its tool, nor the tool before the foundation. So the validator follows what those packages list, and refuses a tool that reaches a package of the foundations. The message gives the chain of names that leads there. Remove the dependency from the tool.
 
@@ -83,7 +86,7 @@ The validator reads what git tracks, as it is written, and nothing that a build 
 
 - **`layers.json` or this README, when it is not tracked**, and a `layers.json` that is not a JSON array of the layers' names, each once. While the list cannot be read, no other rule is judged.
 - **A `package.json`, anywhere in the repository, that is not a JSON object** whose dependency fields are objects of strings.
-- **A dependency listed by anything but a version or a range**, alone or after `workspace:`. The rules know a package by its name, and an alias, a path, an address or a tag can put another package behind that name. List the package by its own name, with a version or with `workspace:*`.
-- **An override in `pnpm-workspace.yaml` that names a package of the foundations**, or a folder of theirs. It would change what a name installs in every manifest at once. Remove it.
+- **A dependency listed by anything but a version or a range**, alone or after `workspace:`, in any manifest of the repository. The rules know a package by its name, and an alias, a path, an address or a tag can put another package behind that name. List the package by its own name, with a version or with `workspace:*`.
+- **An override in `pnpm-workspace.yaml` that names a package of the foundations**, or a folder of theirs, and one that puts another package behind the name of a tool on the closed list. It would change what a name installs in every manifest at once. Remove it, or give the tool a version or a range. An override of anything else is not judged.
 - **A symbolic link or a submodule**, at `packages/foundations` or under it. Track the file itself.
-- **A link to a section this README does not have**, in the source of the validator or of the shared lint plugin, [`packages/core/oak-eslint`](../core/oak-eslint/README.md). Every refusal says where its mend is explained, so a section and the links to it change together.
+- **A link to a section this README does not have**, in the source of the validator, of the shared lint plugin, [`packages/core/oak-eslint`](../core/oak-eslint/README.md), or of `.dependency-cruiser.mjs`. Every refusal says where its mend is explained, so a section and the links to it change together.

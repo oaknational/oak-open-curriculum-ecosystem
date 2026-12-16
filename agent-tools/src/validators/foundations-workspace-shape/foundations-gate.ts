@@ -79,7 +79,7 @@ export function checkFoundations(
     ...checkTrackedAsFiles(texts.entries),
     ...checkManifests(layers.value, tools, texts.manifests),
     ...checkToolsRestOnNoFoundation(tools, texts.manifests),
-    ...checkOverrides(texts.workspace),
+    ...checkOverrides(texts.workspace, tools),
   ];
 }
 

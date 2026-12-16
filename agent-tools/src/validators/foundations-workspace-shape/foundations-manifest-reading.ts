@@ -121,8 +121,11 @@ function listedNames(entries: readonly Entry[]): readonly ListedName[] {
  * Whether a specifier is a version or a range and nothing else, of a registry's
  * package or of a workspace. Only such a one leaves the package known by the
  * name it stands beside.
+ *
+ * @param specifier - What stands beside a name, in a manifest or an override.
+ * @returns False for an alias, a path, an address or a tag.
  */
-function isVersionOrRange(specifier: string): boolean {
+export function isVersionOrRange(specifier: string): boolean {
   const range = specifier.replace(WORKSPACE_PROTOCOL, '');
   const versions = range
     .split(/\s|\|\|/u)

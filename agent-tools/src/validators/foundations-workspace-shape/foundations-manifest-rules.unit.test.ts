@@ -87,6 +87,10 @@ function outsideTheLayers(path: string, name: string) {
   return nothingLeaves(path, `lists ${name}, and a layer depends on nothing but earlier layers.`);
 }
 
+function outsideDevelopment(path: string, name: string) {
+  return nothingLeaves(path, `lists ${name} outside devDependencies.`);
+}
+
 function notATool(path: string, name: string) {
   return nothingLeaves(path, `lists ${name}, which is not among the tools of the foundations.`);
 }
@@ -172,14 +176,14 @@ describe('checkManifests, of the manifest of a layer', () => {
 
   it.each(FIELDS_NOT_FOR_DEVELOPMENT)('refuses a tool in %s', (name) => {
     expect(said(LAYERS, manifest(PARTS, field(name, 'a-tool')))).toEqual([
-      outsideTheLayers(PARTS, 'a-tool'),
+      outsideDevelopment(PARTS, 'a-tool'),
     ]);
   });
 
   it('refuses a tool listed for development and in dependencies too', () => {
     const both = [field('dependencies', 'a-tool'), field('devDependencies', 'a-tool')];
 
-    expect(said(LAYERS, manifest(PARTS, ...both))).toEqual([outsideTheLayers(PARTS, 'a-tool')]);
+    expect(said(LAYERS, manifest(PARTS, ...both))).toEqual([outsideDevelopment(PARTS, 'a-tool')]);
   });
 
   it('refuses for development a tool of test-support alone', () => {
@@ -194,7 +198,7 @@ describe('checkManifests, of the manifest of a layer', () => {
 
   it.each(FIELDS_NOT_FOR_DEVELOPMENT)('refuses test-support in %s', (name) => {
     expect(said(LAYERS, manifest(STEPS, field(name, HELPERS)))).toEqual([
-      outsideTheLayers(STEPS, HELPERS),
+      outsideDevelopment(STEPS, HELPERS),
     ]);
   });
 });
@@ -228,11 +232,29 @@ describe('checkManifests, of the manifest of test-support', () => {
     'refuses its own tool, and the tool of all, in %s',
     (name) => {
       expect(said(LAYERS, manifest(TEST_SUPPORT, field(name, 'a-helper-tool', 'a-tool')))).toEqual([
-        notATool(TEST_SUPPORT, 'a-helper-tool'),
-        notATool(TEST_SUPPORT, 'a-tool'),
+        outsideDevelopment(TEST_SUPPORT, 'a-helper-tool'),
+        outsideDevelopment(TEST_SUPPORT, 'a-tool'),
       ]);
     },
   );
+
+  it('refuses for its source what is no tool, and what is a tool of its own in a layer', () => {
+    expect(
+      said(
+        LAYERS,
+        manifest(TEST_SUPPORT, field('dependencies', 'lodash')),
+        manifest(PARTS, field('dependencies', 'a-helper-tool')),
+      ),
+    ).toEqual([notATool(TEST_SUPPORT, 'lodash'), outsideTheLayers(PARTS, 'a-helper-tool')]);
+  });
+
+  it('says where a name for development alone belongs', () => {
+    expect(
+      checkManifests(LAYERS, TOOLS, [manifest(PARTS, field('dependencies', 'a-tool'))]),
+    ).toEqual([
+      expect.objectContaining({ cure: 'It is for development alone. Move it to devDependencies.' }),
+    ]);
+  });
 });
 
 describe('checkManifests, of a manifest of the estate', () => {
@@ -246,6 +268,35 @@ describe('checkManifests, of a manifest of the estate', () => {
     const listed = field('dependencies', '@oaknational/foundations', '@oaknational/foundationsx');
 
     expect(said(LAYERS, manifest(CORE_X, listed))).toEqual([]);
+  });
+});
+
+describe('checkManifests, of the name of a manifest of the estate', () => {
+  it.each([
+    '@oaknational/foundations',
+    '@oaknational/foundations-parts',
+    '@oaknational/foundations-x',
+  ])('refuses %s, which is a name of the foundations', (name) => {
+    expect(checkManifests(LAYERS, TOOLS, [manifest(CORE_X, { name })])).toEqual([
+      {
+        rule: 'foundations-packages-are-the-list',
+        path: CORE_X,
+        what: `is named ${name}, a name of the foundations, and stands outside packages/foundations.`,
+        cure: 'Give the package another name. A package of the foundations is a folder of packages/foundations.',
+      },
+    ]);
+  });
+
+  it('passes a name that only begins as theirs do, no name, and theirs in their own folder', () => {
+    expect(
+      said(
+        LAYERS,
+        manifest(CORE_X, { name: '@oaknational/foundationsx' }),
+        manifest(CORE_X, { name: undefined }),
+        manifest(PARTS, { name: '@oaknational/foundations-parts' }),
+        manifest(UNLISTED, { name: '@oaknational/foundations-x' }),
+      ),
+    ).toEqual([]);
   });
 });
 

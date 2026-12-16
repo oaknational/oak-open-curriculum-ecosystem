@@ -6,6 +6,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { checkFoundations, formatFinding, type FoundationsTexts } from './foundations-gate.js';
+import { TOOLS as THE_TOOLS } from './foundations-scope.js';
 
 const TOOLS = { every: ['a-tool'], testSupport: ['a-helper-tool'] };
 
@@ -81,6 +82,12 @@ const LAWFUL: FoundationsTexts = {
   ],
 };
 
+/** A package developed with the names given, judged by the tools the validator gives. */
+function developedWith(path: string, devDependencies: object) {
+  const manifests = [manifest(path, { devDependencies })];
+  return checkFoundations({ ...LAWFUL, manifests }, THE_TOOLS);
+}
+
 /** The lawful texts, and a manifest of the lower layer that lists the layer above it. */
 const WITH_A_BREACH: FoundationsTexts = {
   ...LAWFUL,
@@ -134,6 +141,29 @@ describe('checkFoundations', () => {
     },
   ])('refuses a breach of the policy over $policy', ({ texts, finding }) => {
     expect(checkFoundations(texts, TOOLS)).toStrictEqual([expect.objectContaining(finding)]);
+  });
+
+  it('holds the overrides to the tools it is given', () => {
+    const workspace = "overrides:\n  a-tool: 'npm:another@1'\n";
+    expect(checkFoundations({ ...LAWFUL, workspace }, TOOLS)).toHaveLength(1);
+    expect(checkFoundations({ ...LAWFUL, workspace }, { every: [], testSupport: [] })).toEqual(
+      expect.not.arrayContaining([expect.objectContaining({ path: 'pnpm-workspace.yaml' })]),
+    );
+  });
+
+  it('passes a package developed with the tools the validator gives, test-support with its own', () => {
+    const inEvery = {
+      '@oaknational/eslint-plugin-standards': 'workspace:^',
+      eslint: '^10.0.0',
+      typescript: '^6.0.0',
+      vitest: '^5.0.0',
+      '@stryker-mutator/core': '^9.0.0',
+    };
+    const helpers = { ...inEvery, '@oaknational/type-helpers': 'workspace:^' };
+    const supportPath = 'packages/foundations/test-support/package.json';
+    expect(developedWith(LOWER, inEvery)).toStrictEqual([]);
+    expect(developedWith(supportPath, helpers)).toStrictEqual([]);
+    expect(developedWith(LOWER, helpers)).toHaveLength(1);
   });
 
   it('answers a list that is not tracked with that alone, whatever else is wrong', () => {
