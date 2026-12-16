@@ -164,10 +164,12 @@ describe('a tuple', () => {
     'export function f(pair: readonly [number, Answer]): number { return pair[0]; }',
     'type Stretch = readonly [from: number, to: number]; export function f(stretch: Stretch): number { return stretch[1]; }',
     'export function f(pair: [number, number?]): unknown { return pair[1]; }',
+    'const THIRD = 2; export function f(triple: readonly [number, number, Answer]): Answer { return triple[THIRD]; }',
   ])('is read at a place it has: %s', passes);
 
   it.each([
     'export function f(pair: readonly [number, number]): unknown { return pair[2]; }',
+    'const THIRD = 2; export function f(pair: readonly [number, number]): unknown { return pair[THIRD]; }',
     'export function f(pair: readonly [number, ...number[]]): unknown { return pair[1]; }',
     'export function f(pair: readonly [number, number], at: 0 | 1): number { return pair[at]; }',
     "export function f(pair: readonly [number, number]): unknown { return pair['0']; }",

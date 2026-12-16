@@ -31,8 +31,8 @@ export interface TypeConditions {
   isNumber(node: TSESTree.Expression): boolean;
   /** Whether a value is an array, open to change or not. */
   isArray(node: TSESTree.Expression): boolean;
-  /** How many places a tuple has before any rest, and none for a value that is no tuple. */
-  lengthOfTuple(node: TSESTree.Expression): number;
+  /** Whether a read is of a tuple, at a place it has by a number the types know. */
+  isPlaceOfATuple(node: TSESTree.MemberExpression): boolean;
   /** Whether a property is declared in the foundations, wherever its value's type is. */
   isDeclaredHere(property: TSESTree.Identifier): boolean;
   /** Whether a parameter is declared `unknown`, whatever it has been narrowed to. */
@@ -72,9 +72,10 @@ export function typeConditions(services: ParserServicesWithTypeInformation): Typ
         ts.TypeFlags.NumberLike) !==
       0,
     isArray: (node) => checker.isArrayType(services.getTypeAtLocation(node)),
-    lengthOfTuple: (node) => {
-      const type = services.getTypeAtLocation(node);
-      return isTuple(type) ? type.target.fixedLength : 0;
+    isPlaceOfATuple: ({ object, property }) => {
+      const row = services.getTypeAtLocation(object);
+      const place = services.getTypeAtLocation(property);
+      return isTuple(row) && place.isNumberLiteral() && place.value < row.target.fixedLength;
     },
     isDeclaredHere: (property) => {
       const declarations = services.getSymbolAtLocation(property)?.declarations ?? [];

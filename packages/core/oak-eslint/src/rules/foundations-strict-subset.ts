@@ -13,7 +13,6 @@ import {
   isOfNothingOpen,
   isOperation,
   isPlaceOfARow,
-  isPlaceOfATuple,
   isRest,
   judgeCall,
   judgeModule,
@@ -89,7 +88,7 @@ function isRead(node: TSESTree.MemberExpression, judge: Judge): boolean {
     (parent.type === 'CallExpression' && parent.callee === node) ||
     (parent.type === 'AssignmentExpression' && parent.left === node) ||
     isPlaceOfARow(node, judge) ||
-    isPlaceOfATuple(node, judge) ||
+    judge.isPlaceOfATuple(node) ||
     isNamedRead(node, judge)
   );
 }

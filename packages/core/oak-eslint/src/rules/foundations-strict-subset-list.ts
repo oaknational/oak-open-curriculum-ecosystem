@@ -130,16 +130,6 @@ export function isPlaceOfARow(node: TSESTree.Node, judge: Judge): boolean {
   );
 }
 
-/** A read of a tuple at a place it has, written as a number. */
-export function isPlaceOfATuple(node: TSESTree.MemberExpression, judge: Judge): boolean {
-  const { object, property } = node;
-  return (
-    property.type === 'Literal' &&
-    typeof property.value === 'number' &&
-    property.value < judge.lengthOfTuple(object)
-  );
-}
-
 /** An assignment in a constructor of a parameter to a field, as its own statement. */
 export function isFieldSet(node: TSESTree.Node, judge: Judge): boolean {
   return (
