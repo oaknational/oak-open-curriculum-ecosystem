@@ -184,14 +184,15 @@ export const coreBoundaryRules: Partial<Linter.RulesRecord> = {
   'import-x/no-internal-modules': 'off', // Allow internal module imports
   'import-x/no-relative-packages': 'error', // Disallow cross-package relative imports
 
-  // Enforce manifest-complete imports everywhere.
+  // Enforce manifest-complete imports everywhere, of types as of values: a package
+  // is listed as a dependency or as a peer. One listed for development alone is refused.
   'import-x/no-extraneous-dependencies': [
     'error',
     {
       devDependencies: false,
       optionalDependencies: false,
-      peerDependencies: false,
-      includeTypes: false,
+      peerDependencies: true,
+      includeTypes: true,
     },
   ],
   // Disallow workspace alias for inter-workspace imports – use @oaknational/* packages instead

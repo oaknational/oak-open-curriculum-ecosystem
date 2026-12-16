@@ -87,6 +87,8 @@ The foundations rest on nothing but the language. This is what each manifest may
 
 **The tools are one closed list**, the constant `TOOLS` of [`validate-foundations-workspace-shape.ts`](../../agent-tools/src/validators/foundations-workspace-shape/validate-foundations-workspace-shape.ts): what lints, compiles, builds, tests and mutates a package. A tool joins it with its reason, in the pull request that first needs it.
 
+**A file imports what its manifest lists.** The lint refuses an import, of a type or of a value, from a package the manifest does not list as the table asks (`import-x/no-extraneous-dependencies`): a layer's source imports its dependencies, and its tests and tool configuration import what is listed for development too. A package that is listed nowhere is not installed for the importer, so the compiler refuses it.
+
 **A source file reads nothing of its host.** In a layer and in `test-support` it imports no Node built-in. It does not read the clock or the locale (`Date`, `Intl`), or chance (`Math.random`): an answer made from one of them is not made from the arguments alone, and no test can hold it still. Take the value as a parameter, and let the caller read it.
 
 **No tool rests on a foundation.** Some of the tools are packages of this repository. If one of them came to depend on a foundation, itself or through a package it lists, the foundation could not be built before its tool, nor the tool before the foundation. So the validator follows what those packages list, and refuses a tool that reaches a package of the foundations. The message gives the chain of names that leads there. Remove the dependency from the tool.

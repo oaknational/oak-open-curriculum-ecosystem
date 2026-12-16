@@ -25,6 +25,22 @@ const ROOT_FILES = ['*'];
 
 const INTERFACE_NAMES = 10;
 
+/**
+ * Holds an import, of a type or of a value, to what the package's own manifest
+ * lists as a dependency, and for development where that is admitted.
+ */
+function listedPackages(devDependencies: boolean): Linter.RuleEntry {
+  return [
+    'error',
+    {
+      devDependencies,
+      optionalDependencies: false,
+      peerDependencies: false,
+      includeTypes: true,
+    },
+  ];
+}
+
 /** No comment quiets the compiler, with a description or without one. */
 const NO_COMPILER_COMMENTS = {
   '@typescript-eslint/ban-ts-comment': [
@@ -76,6 +92,7 @@ export function foundationsRuleBlocks(
         ...sizeRules,
         ...clarityRules,
         ...NO_COMPILER_COMMENTS,
+        'import-x/no-extraneous-dependencies': listedPackages(true),
         '@oaknational/foundations-no-async': kind === 'proofs' ? 'off' : 'error',
         '@oaknational/foundations-no-accessor': kind === 'layer' ? 'error' : 'off',
       },

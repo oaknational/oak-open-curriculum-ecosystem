@@ -39,14 +39,14 @@ Every rule `src/plugin.ts` registers, what it reports, and where it is switched 
 Boundary rules use `eslint-plugin-import-x` and `@typescript-eslint` to enforce
 layer separation:
 
-| Rule Set                    | Scope              | Enforces                                                                                                  |
-| --------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------- |
-| `coreBoundaryRules`         | `packages/core/`   | No imports from libs, SDKs, or apps via relative paths or `@oaknational/*` package specifiers             |
-| `createDesignBoundaryRules` | `packages/design/` | Design-token dependency direction: core may stay independent; Oak token set may depend on token core only |
-| `createLibBoundaryRules`    | `packages/libs/`   | Tier-aware lib boundaries plus no imports from SDKs/apps; no `process`/`__dirname`/`__filename`           |
-| `createSdkBoundaryRules`    | `packages/sdks/`   | One-way dependency rules for generation/runtime/search SDK workspaces                                     |
-| `appBoundaryRules`          | `apps/`            | Baseline cross-app boundary helper for relative-package and package-specifier imports                     |
-| `appArchitectureRules`      | `apps/` internals  | Cross-app boundaries plus tools/integrations separation and private-module bans                           |
+| Rule Set                    | Scope              | Enforces                                                                                                                                                               |
+| --------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `coreBoundaryRules`         | `packages/core/`   | No imports from libs, SDKs, or apps via relative paths or `@oaknational/*` package specifiers; every import, of a type or of a value, from a listed dependency or peer |
+| `createDesignBoundaryRules` | `packages/design/` | Design-token dependency direction: core may stay independent; Oak token set may depend on token core only                                                              |
+| `createLibBoundaryRules`    | `packages/libs/`   | Tier-aware lib boundaries plus no imports from SDKs/apps; no `process`/`__dirname`/`__filename`                                                                        |
+| `createSdkBoundaryRules`    | `packages/sdks/`   | One-way dependency rules for generation/runtime/search SDK workspaces                                                                                                  |
+| `appBoundaryRules`          | `apps/`            | Baseline cross-app boundary helper for relative-package and package-specifier imports                                                                                  |
+| `appArchitectureRules`      | `apps/` internals  | Cross-app boundaries plus tools/integrations separation and private-module bans                                                                                        |
 
 #### `createSdkBoundaryRules(role)`
 
@@ -97,6 +97,11 @@ What a file there may import depends on its package's layer, so the configuratio
 file's own package, a Node built-in in a source file, and a read of the clock, the locale or chance there. The forms are
 in [`foundations-import-forms.ts`](src/configs/foundations-import-forms.ts) and
 [`foundations-reads.ts`](src/configs/foundations-reads.ts).
+
+It holds an import, of a type or of a value, to what the package's manifest lists: in the source of a layer, as a
+dependency; in a test, in a file that configures a tool, and in `test-support` and `proofs`, for development too. The
+rule that does it says nothing of a package it cannot find on the disk. There the compiler refuses the import, and
+`import-x/no-unresolved` beside it.
 
 A rule that reads types is tested by [`typedLint`](src/test-support/typed-lint.ts), which lints a text in a program built
 in memory. The compiler answers from the texts of the case and a short prelude of the language's own names; a name the

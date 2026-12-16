@@ -389,6 +389,7 @@
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/eslint.config.ts",
+        "$TURBO_ROOT$/packages/foundations/layers.json",
         "$TURBO_ROOT$/tsconfig.base.json",
         "eslint.config.ts",
         "tsconfig.lint.json",
@@ -402,6 +403,7 @@
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/eslint.config.ts",
+        "$TURBO_ROOT$/packages/foundations/layers.json",
         "$TURBO_ROOT$/tsconfig.base.json",
         "eslint.config.ts",
         "tsconfig.lint.json",
@@ -500,6 +502,10 @@
         "$TURBO_DEFAULT$",
         "e2e-tests/**/*.ts",
         "vitest.e2e.config.ts",
+        "$TURBO_ROOT$/packages/core/openapi-zod-client-adapter/src/**",
+        "$TURBO_ROOT$/packages/core/openapi-zod-client-adapter/eslint.config.ts",
+        "$TURBO_ROOT$/packages/core/openapi-zod-client-adapter/package.json",
+        "$TURBO_ROOT$/packages/core/openapi-zod-client-adapter/tsconfig*.json",
         "$TURBO_ROOT$/.codex/hooks/practice-session-identity.mjs",
         "$TURBO_ROOT$/AGENTS.md",
         "$TURBO_ROOT$/.agent/hooks/policy.json",
