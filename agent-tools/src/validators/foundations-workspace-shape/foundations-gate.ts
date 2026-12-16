@@ -101,7 +101,7 @@ export function checkFoundations(
     ...checkTrackedAsFiles(entries),
     ...checkManifests(layers.value, tools, manifests),
     ...checkToolsRestOnNoFoundation(tools, manifests),
-    ...checkOverrides(texts.workspace),
+    ...checkOverrides(texts.workspace, tools),
     ...checkPackages(layers.value, entries, manifests),
     ...checkRegistered(layers.value, entries, texts.workspace),
     ...checkOneConfiguration(layers.value, entries, manifests, configurations),
