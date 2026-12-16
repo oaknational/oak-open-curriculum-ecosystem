@@ -86,3 +86,36 @@ The validator reads what git tracks, as it is written, and nothing that a build 
 - **A dependency listed by anything but a version or a range**, alone or after `workspace:`. The rules know a package by its name, and an alias, a path, an address or a tag can put another package behind that name. List the package by its own name, with a version or with `workspace:*`.
 - **A symbolic link or a submodule**, at `packages/foundations` or under it. Track the file itself.
 - **A link to a section this README does not have**, in the source of the validator or of the shared lint plugin, [`packages/core/oak-eslint`](../core/oak-eslint/README.md). Every refusal says where its mend is explained, so a section and the links to it change together.
+
+## A function or a file over its value
+
+Every file of the foundations is small enough to read whole. These are the nine values, and a test keeps them as its source does:
+
+| What is measured                                          | At most |
+| --------------------------------------------------------- | ------- |
+| The paths through a function (`complexity`)               | 4       |
+| How deep its blocks nest (`max-depth`)                    | 2       |
+| Its statements (`max-statements`)                         | 10      |
+| Its lines, blank lines and comments among them            | 25      |
+| Its parameters                                            | 3       |
+| How hard it is to follow (`sonarjs/cognitive-complexity`) | 6       |
+| How deep functions nest (`sonarjs/no-nested-functions`)   | 2       |
+| The logical and conditional operators of one expression   | 3       |
+| The lines of a file, blank lines and comments among them  | 100     |
+
+A value passed says that the thing holds more than one idea. Find where the ideas part, and divide it there:
+
+- **A function** becomes two, each named for what it answers.
+- **A file** becomes two files of its folder. Where one of them is an idea that stands alone, it becomes a folder of its own, with its interface and its tests.
+
+Cutting a function at its twenty-fifth line, or packing its parameters into an object, passes the check and leaves the two ideas in one place.
+
+A value changes in one way. Where an element's form cannot meet it, a row of the ledger in [the plan of these workspaces](../../.agent/plans/delivery/reliable-atoms-workspace-shape.plan.md#edge-case-ledger) gives the form and the measured reason, and the owner decides.
+
+## What the lint refuses
+
+Every package here is linted by one configuration, `createFoundationsWorkspaceConfig` of [the shared lint plugin](../core/oak-eslint/README.md). It is the repository's strict configuration, the values above, and rules of clarity: how a name is written, one way to say each thing, and how far control flow nests. It binds tests and the files that configure a tool as it binds source. A number in a source file has a name, but for -1, 0 and 1; a test writes its numbers where it uses them.
+
+A report gives the rule and the line. Write the line as the rule asks.
+
+No comment loosens a rule, and no package does. A comment that tries is itself refused, and so is one that quiets the compiler, with a reason or without. Where a form cannot be written as a rule asks, step back and report it: either the form is wrong, or the rule is wrong for every package here, and then it is changed once, in the configuration.

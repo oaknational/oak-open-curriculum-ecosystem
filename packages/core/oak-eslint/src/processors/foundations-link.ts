@@ -2,7 +2,7 @@ import type { TSESLint } from '@typescript-eslint/utils';
 
 import { sizeRules } from '../configs/foundations-size-rules.js';
 
-const README_SECTION = 'packages/foundations/README.md#';
+const README = 'packages/foundations/README.md';
 
 function linkFor(ruleId: string | null): string {
   return ruleId !== null && Object.hasOwn(sizeRules, ruleId)
@@ -19,7 +19,7 @@ export function withFoundationsLink(
   messages: readonly TSESLint.Linter.LintMessage[],
 ): TSESLint.Linter.LintMessage[] {
   return messages.map((message) =>
-    message.message.includes(README_SECTION)
+    message.message.includes(`${README}#`)
       ? message
       : { ...message, message: `${message.message} ${linkFor(message.ruleId)}` },
   );
