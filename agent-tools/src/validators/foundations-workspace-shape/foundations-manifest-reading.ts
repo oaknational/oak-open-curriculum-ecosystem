@@ -5,8 +5,9 @@
  *
  * @remarks
  * The policies judge a dependency by its name, so a specifier that puts another
- * package behind a name, or a folder, would pass them all. Each such specifier
- * is kept with the name it stands beside.
+ * package behind a name, or a folder, or an address, would pass them all. A
+ * version or a range does none of these, so every other specifier is kept with
+ * the name it stands beside.
  *
  * @packageDocumentation
  */
@@ -26,16 +27,16 @@ const DEPENDENCY_FIELDS = [
   'optionalDependencies',
 ] as const;
 
-/** What opens a specifier that gives the package another name or a path, whatever follows. */
-const RENAMING_PROTOCOLS = ['npm:', 'link:', 'file:', 'portal:'];
+/** What opens a specifier that resolves to the workspace of the name it stands beside. */
+const WORKSPACE_PROTOCOL = /^workspace:/u;
 
-/** What opens a specifier that resolves to a workspace of the repository. */
-const WORKSPACE_PROTOCOL = 'workspace:';
+/** The ranges a workspace may be listed by that hold no version. */
+const RANGES_OF_NO_VERSION: ReadonlySet<string> = new Set(['^', '~']);
 
-/** What may stand before a version in a range, or alone in one. */
+/** What may stand before a version in a range, or between two. */
 const RANGE_OPERATOR = /^(?:[<>]=?|[=~^-])/u;
 
-/** A version, whole or in part, with or without a pre-release or build. */
+/** A version, whole or in part, or the `*` or `x` that stands for any, with or without a pre-release or build. */
 const VERSION = /^v?(?:\d+|[x*])(?:\.(?:\d+|[x*])){0,2}(?:[-+][\w.+-]+)?$/iu;
 
 /** A name a manifest lists. */
@@ -43,8 +44,8 @@ export interface ListedName {
   readonly name: string;
   /** Whether `devDependencies` is the one field that lists it. */
   readonly onlyForDevelopment: boolean;
-  /** The specifiers beside it that give the package another name or a path, each once. */
-  readonly renamedBy: readonly string[];
+  /** The specifiers beside it that are no version or range, each once: what each installs is not known by the name. */
+  readonly unchecked: readonly string[];
 }
 
 /** What the policies read of a manifest. */
@@ -111,27 +112,25 @@ function listedNames(entries: readonly Entry[]): readonly ListedName[] {
     return {
       name,
       onlyForDevelopment: ofName.every(({ field }) => field === DEVELOPMENT_FIELD),
-      renamedBy: Array.from(specifiers).filter(givesAnotherNameOrAPath),
+      unchecked: Array.from(specifiers).filter((specifier) => !isVersionOrRange(specifier)),
     };
   });
 }
 
-/** Whether a specifier puts a package of another name, or a path, behind the name it stands beside. */
-function givesAnotherNameOrAPath(specifier: string): boolean {
-  if (specifier.startsWith(WORKSPACE_PROTOCOL)) {
-    return !isVersionOrRange(specifier.slice(WORKSPACE_PROTOCOL.length));
-  }
-  return RENAMING_PROTOCOLS.some((protocol) => specifier.startsWith(protocol));
+/**
+ * Whether a specifier is a version or a range and nothing else, of a registry's
+ * package or of a workspace. Only such a one leaves the package known by the
+ * name it stands beside.
+ */
+function isVersionOrRange(specifier: string): boolean {
+  const range = specifier.replace(WORKSPACE_PROTOCOL, '');
+  const versions = range
+    .split(/\s|\|\|/u)
+    .map((part) => part.replace(RANGE_OPERATOR, ''))
+    .filter((version) => version !== '');
+  return RANGES_OF_NO_VERSION.has(range) || (versions.length > 0 && versions.every(isVersion));
 }
 
-/** Whether a text is a version or a range and nothing else; `*`, `^` and `~` alone are ranges. */
-function isVersionOrRange(text: string): boolean {
-  const parts = text.split(/\s|\|\|/u).filter((part) => part !== '');
-  return parts.length > 0 && parts.every(isOperatorOrVersion);
-}
-
-/** Whether one part of a range is an operator, a version, or a version after an operator. */
-function isOperatorOrVersion(part: string): boolean {
-  const version = part.replace(RANGE_OPERATOR, '');
-  return version === '' || VERSION.test(version);
+function isVersion(text: string): boolean {
+  return VERSION.test(text);
 }

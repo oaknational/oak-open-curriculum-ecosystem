@@ -91,7 +91,7 @@ function notATool(path: string, name: string) {
   return nothingLeaves(path, `lists ${name}, which is not among the tools of the foundations.`);
 }
 
-function renamed(path: string, name: string, specifier: string) {
+function listedAs(path: string, name: string, specifier: string) {
   const what = `lists ${name} as ${specifier}, so the package it names could not be checked.`;
   return { rule: 'foundations-read-whole', path, what };
 }
@@ -337,28 +337,43 @@ describe('checkManifests, of a manifest it cannot read', () => {
   });
 });
 
-describe('checkManifests, of a package listed under another name', () => {
+describe('checkManifests, of a specifier', () => {
   it.each([
     'npm:lodash@4',
     'link:../parts',
     'file:../parts',
     'portal:../parts',
+    '../parts',
+    './parts',
+    '/parts',
+    '~/parts',
+    'git+https://example.com/a-package.git',
+    'an-owner/a-package',
+    'https://example.com/a-package.tgz',
+    '',
+    'latest',
+    '-',
     'workspace:@oaknational/foundations-parts@*',
     'workspace:a-package@^1.0.0',
     'workspace:a-package',
     'workspace:1.0.0 || a-package',
     'workspace:../parts',
     'workspace:',
-  ])('refuses %s in the estate', (specifier) => {
+  ])('refuses "%s" in the estate', (specifier) => {
     expect(said(LAYERS, manifest(CORE_X, listing('x', specifier)))).toEqual([
-      renamed(CORE_X, 'x', specifier),
+      listedAs(CORE_X, 'x', specifier),
     ]);
   });
 
   it.each([
     '1.2.3',
     '^1.2.3',
+    '~1.2.3',
+    '*',
+    '^',
+    '~',
     '>=1.0.0 <2.0.0',
+    '>= 1.0.0',
     'workspace:*',
     'workspace:^',
     'workspace:~',
@@ -373,18 +388,18 @@ describe('checkManifests, of a package listed under another name', () => {
   it.each([PARTS, TEST_SUPPORT, PROOFS, UNLISTED, 'package.json'])('refuses it in %s', (path) => {
     const alias = listing('a-tool', 'npm:lodash@4', 'devDependencies');
 
-    expect(said(LAYERS, manifest(path, alias))).toEqual([renamed(path, 'a-tool', 'npm:lodash@4')]);
+    expect(said(LAYERS, manifest(path, alias))).toEqual([listedAs(path, 'a-tool', 'npm:lodash@4')]);
   });
 
   it('judges the name by the other rules as well', () => {
     const name = '@oaknational/foundations-parts';
 
     expect(said(LAYERS, manifest(STEPS, listing(name, 'npm:lodash@4')))).toEqual([
-      renamed(STEPS, name, 'npm:lodash@4'),
+      listedAs(STEPS, name, 'npm:lodash@4'),
     ]);
     expect(said(LAYERS, manifest(CORE_X, listing(name, 'npm:lodash@4')))).toEqual([
       inside(CORE_X, name),
-      renamed(CORE_X, name, 'npm:lodash@4'),
+      listedAs(CORE_X, name, 'npm:lodash@4'),
     ]);
   });
 
@@ -397,8 +412,8 @@ describe('checkManifests, of a package listed under another name', () => {
     );
 
     expect(said(LAYERS, inThree)).toEqual([
-      renamed(CORE_X, 'x', 'npm:lodash@4'),
-      renamed(CORE_X, 'x', 'link:../y'),
+      listedAs(CORE_X, 'x', 'npm:lodash@4'),
+      listedAs(CORE_X, 'x', 'link:../y'),
     ]);
   });
 });

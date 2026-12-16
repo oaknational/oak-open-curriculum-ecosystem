@@ -8,7 +8,7 @@
  * manifests and no import. Pure: the list of layers, the tools and the
  * manifests are handed in. Each name a manifest lists is answered once, by the
  * first rule it breaks, however many fields list it; and since it is judged by
- * its name, a specifier that puts another package behind the name is refused too.
+ * its name, a specifier that is no version or range is refused too.
  *
  * @packageDocumentation
  */
@@ -81,8 +81,8 @@ function breachesOf(
   }
   return reading.value.listed.flatMap((listed) => {
     const breach = breachOfListing(layers, tools, kind, listed);
-    const renamings = listed.renamedBy.map((specifier) => renamed(listed.name, specifier));
-    return breach === undefined ? renamings : [breach, ...renamings];
+    const unchecked = listed.unchecked.map((specifier) => listedAs(listed.name, specifier));
+    return breach === undefined ? unchecked : [breach, ...unchecked];
   });
 }
 
@@ -201,7 +201,7 @@ function unreadable(error: Error): Breach {
   };
 }
 
-function renamed(name: string, specifier: string): Breach {
+function listedAs(name: string, specifier: string): Breach {
   return {
     rule: 'foundations-read-whole',
     what: `lists ${name} as ${specifier}, so the package it names could not be checked.`,
