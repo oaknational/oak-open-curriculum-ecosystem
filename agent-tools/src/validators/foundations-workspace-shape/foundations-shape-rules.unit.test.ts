@@ -259,6 +259,10 @@ describe('checkShape, the folders that tools write', () => {
 });
 
 describe('checkShape, the name of a folder', () => {
+  it('leaves the name of a part alone: no importer writes it', () => {
+    expect(refused(...unit('lower/a'), ...unit('lower/a/A_part'))).toStrictEqual([]);
+  });
+
   it.each(['lower/An-element', 'lower/an_element', 'lower/1-element', 'upper/a.b/an-element'])(
     'refuses the folder named in %s',
     (element) => {
@@ -276,6 +280,18 @@ describe('checkShape, the name of a folder', () => {
 });
 
 describe('checkShape, the root of a package over its limit', () => {
+  it('divides a root of too many folders, as any other folder', () => {
+    const elements = ['a', 'b', 'c', 'd'].flatMap((name) => unit(`lower/${name}`));
+    expect(check(...elements)).toStrictEqual([
+      {
+        rule: LIMIT,
+        path: 'packages/foundations/lower',
+        what: 'holds 4 folders; the limit is 3.',
+        cure: 'Divide along conceptual boundaries. Each boundary is a folder, and each folder has one strictly defined interface.',
+      },
+    ]);
+  });
+
   it.each(['lower', 'proofs'])('says which files the root of %s holds', (folder) => {
     const files = ['1.json', '2.json', '3.json', '4.json'].map((file) => `${folder}/${file}`);
     expect(check(...files)).toStrictEqual([
@@ -290,6 +306,12 @@ describe('checkShape, the root of a package over its limit', () => {
 });
 
 describe('checkShape, where an element sits', () => {
+  it('takes a folder with a test of its own for an element, whatever its folders hold', () => {
+    expect(refused('lower/a/index.unit.test.ts', ...unit('lower/a/p'))).toStrictEqual([
+      `./lower/a ${INTERFACE}: holds no index.ts.`,
+    ]);
+  });
+
   it('refuses a public face at the root of the top layer, and passes one in a capability', () => {
     expect(refused(...unit('upper/capability/a'))).toStrictEqual([]);
     expect(refused(...unit('upper/a'), ...unit('upper/capability/b'))).toStrictEqual([

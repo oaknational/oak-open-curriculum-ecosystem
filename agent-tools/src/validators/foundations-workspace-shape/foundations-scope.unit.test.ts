@@ -33,6 +33,7 @@ const NOT_READ = [
   'a-package.json',
   'eslint.config.ts',
   'packages/core/a/eslint.config.ts',
+  'packages/core/another/eslint.config.ts',
   'packages/foundations/eslint.config.ts',
   'packages/foundations/lower/a/eslint.config.ts',
   'packages/foundations/lower/vitest.config.ts',

@@ -44,6 +44,7 @@ describe('checkRegistered', () => {
     'packages/*',
     'packages/foundations/lower/*',
     'packages/foundations/lower-x',
+    '!packages/core/*',
   ])('refuses a package that the one entry %s does not cover', (entry) => {
     expect(check(entry)).toStrictEqual(UNREGISTERED);
   });

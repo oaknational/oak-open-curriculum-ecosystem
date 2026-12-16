@@ -134,5 +134,8 @@ describe('checkOneConfiguration', () => {
   it('says nothing of a folder the list does not name, nor of a configuration elsewhere', () => {
     expect(check({ folder: 'other', text: undefined, manifest: '{}' })).toStrictEqual([]);
     expect(check({ elsewhere: ['packages/core/a/eslint.config.mjs'] })).toStrictEqual([]);
+    expect(check({ elsewhere: ['packages/foundations/other/node_modules/a.ts'] })).toStrictEqual(
+      [],
+    );
   });
 });

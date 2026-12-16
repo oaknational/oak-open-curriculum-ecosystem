@@ -50,11 +50,12 @@ export function checkRegistered(
 function isCovered(folder: string, patterns: readonly string[]): boolean {
   const takenOut = patterns.filter((pattern) => pattern.startsWith('!'));
   return (
-    patterns.some((pattern) => !pattern.startsWith('!') && covers(pattern, folder)) &&
+    patterns.some((pattern) => covers(pattern, folder)) &&
     !takenOut.some((pattern) => covers(pattern.slice(1), folder))
   );
 }
 
+/** Whether an entry matches a folder's manifest. One that opens with `!` matches none. */
 function covers(pattern: string, folder: string): boolean {
   const manifests = path.posix.join(pattern, 'package.json');
   return path.posix.matchesGlob(`${folder}/package.json`, manifests);
