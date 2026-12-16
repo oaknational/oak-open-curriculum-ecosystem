@@ -5,8 +5,8 @@
  * @packageDocumentation
  */
 
-/** The rules these policies hold, by the name each refusal carries. */
-type FoundationsRule =
+/** The rules of the foundations, by the name each refusal carries. */
+export type FoundationsRule =
   | 'foundations-layers-import-downward'
   | 'foundations-entered-by-the-top-layer'
   | 'foundations-nothing-leaves'

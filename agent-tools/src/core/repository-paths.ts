@@ -8,7 +8,7 @@
  * the disk proves only its own machine. The tracked set answers whether a path
  * travels with a checkout; the ignore probe answers whether a path is instance
  * tier: ignored by this clone's rules and untracked. Both read git's index, so a
- * staged file counts as tracked on the machine that staged it. Every git read goes through one private runner
+ * staged file counts as tracked on the machine that staged it. Every git read goes through one runner
  * and returns a `Result` (ADR-088), never a throw: pure cores read what git gave
  * back, and each caller translates a failure by its own contract.
  *
@@ -44,7 +44,7 @@ export interface SpawnedGit {
   readonly stderr?: string | null;
 }
 
-/** Run git with `args` and `input` on its stdin: the one runner every read here goes through. */
+/** Run git with `args` and `input` on its stdin: the one runner every read of git's record goes through. */
 type GitRun = (args: readonly string[], input: string) => GitRunOutput;
 
 /**
@@ -222,7 +222,7 @@ function gitFailed(output: GitRunOutput): GitReadFailure {
  * cannot start is a `git-failed` read with no status, the spawn's own error
  * its standard error ({@link toGitRunOutput}).
  */
-function gitRunAt(repoRoot: string): GitRun {
+export function gitRunAt(repoRoot: string): GitRun {
   const options = { cwd: repoRoot, encoding: 'utf8', maxBuffer: MAX_GIT_OUTPUT_BYTES } as const;
   return (args, input) => toGitRunOutput(spawnSync('git', args, { ...options, input }));
 }
