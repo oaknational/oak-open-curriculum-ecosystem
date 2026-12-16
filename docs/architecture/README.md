@@ -110,7 +110,7 @@ Six stable, ADR-backed properties make this repository what it is. Each links to
   across human-agent systems, inquiry, and the Practice.
 - Algorithm and data-structure foundations (the first element is built: the
   arithmetic of a binary tree kept in a row, in
-  `packages/foundations/parts`;
+  [`packages/foundations/parts`](../../packages/foundations/parts/README.md);
   no capability is complete yet): [ADR-230](./architectural-decisions/230-own-built-algorithm-and-data-structure-foundations.md)
   records the owner-established direction to author Capability Foundations:
   small completed Primitives and meaningful compositions, informed by openly
