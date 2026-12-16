@@ -44,7 +44,7 @@ describe('checkPackages, a folder of the foundations', () => {
           rule: RULE,
           path: `packages/foundations/${folder}/package.json`,
           what: `is named ${other}; its folder gives ${name}.`,
-          cure: 'A package is named for its layer.',
+          cure: `Name it ${name}: a package takes its name from its folder.`,
         },
       ]);
     },

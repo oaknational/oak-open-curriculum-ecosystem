@@ -19,11 +19,13 @@ import { checkExports } from './foundations-exports-rule.js';
 import { type Finding, type FoundationsRule } from './foundations-findings.js';
 import { FOUNDATIONS_FOLDER, parseLayers, type FoundationsLayers } from './foundations-layers.js';
 import { checkManifests } from './foundations-manifest-rules.js';
+import { type FolderLimits } from './foundations-folder-limits.js';
 import { checkOneConfiguration } from './foundations-one-configuration.js';
 import { checkOverrides } from './foundations-overrides.js';
 import { checkPackages } from './foundations-package-rules.js';
+import { checkRegistered } from './foundations-registration-rule.js';
 import { checkLinks, checkTrackedAsFiles } from './foundations-read-whole.js';
-import { checkShape, type FolderLimits } from './foundations-shape-rules.js';
+import { checkShape } from './foundations-shape-rules.js';
 import { checkToolsRestOnNoFoundation, type FoundationsTools } from './foundations-tools.js';
 
 /** The list of the layers, from the repository's root. */
@@ -63,7 +65,7 @@ export interface FoundationsTexts {
   readonly configurations: readonly ScanFile[];
   /** The sources whose links to the README are read. */
   readonly sources: readonly ScanFile[];
-  /** The text of the workspace file, whose overrides are read. */
+  /** The text of the workspace file, whose overrides and entries are read. */
   readonly workspace: string;
   /** Every tracked entry. */
   readonly entries: readonly TrackedEntry[];
@@ -101,6 +103,7 @@ export function checkFoundations(
     ...checkToolsRestOnNoFoundation(tools, manifests),
     ...checkOverrides(texts.workspace),
     ...checkPackages(layers.value, entries, manifests),
+    ...checkRegistered(layers.value, entries, texts.workspace),
     ...checkOneConfiguration(layers.value, entries, manifests, configurations),
     ...checkShape(layers.value, limits, entries),
     ...checkExports(layers.value, entries, manifests),

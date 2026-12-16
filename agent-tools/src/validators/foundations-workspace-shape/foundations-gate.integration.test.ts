@@ -135,6 +135,7 @@ const A_PACKAGE: FoundationsTexts = {
     }),
   ],
   configurations: [CONFIGURATION],
+  workspace: 'packages: [packages/foundations/*]',
   entries: tracked(
     'layers.json',
     'README.md',
@@ -183,7 +184,7 @@ describe('checkFoundations', () => {
     },
     {
       policy: 'what an element holds',
-      texts: withMore('lower/b/index.js'),
+      texts: withMore('lower/b/index.mts'),
       finding: { rule: 'foundations-interface-file', path: 'packages/foundations/lower/b' },
     },
     {
@@ -198,6 +199,11 @@ describe('checkFoundations', () => {
       policy: 'which folders are packages',
       texts: withMore('other/a.md'),
       finding: { rule: 'foundations-packages-are-the-list', path: 'packages/foundations/other' },
+    },
+    {
+      policy: 'which packages are registered',
+      texts: { ...A_PACKAGE, workspace: 'packages: [agent-tools]' },
+      finding: { rule: 'foundations-packages-are-the-list', path: 'packages/foundations/lower' },
     },
     {
       policy: 'how a package is linted',

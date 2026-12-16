@@ -1,6 +1,7 @@
 /**
  * The rule that a package of the foundations is entered by its elements and
- * nothing else: its `exports` names each of them, by the path of its folder.
+ * nothing else: its `exports` names each of them, by the path of its folder, and
+ * no other field opens a way in.
  *
  * @remarks
  * Pure: the list of layers, the tracked entries and the manifests are handed in.
@@ -24,7 +25,8 @@ import { manifestObject } from './foundations-manifest-reading.js';
  * @param entries - Every tracked entry.
  * @param manifests - Every tracked `package.json`.
  * @returns One finding for each element a package does not export, for each
- * export of anything else, and for each element exported in another form. A
+ * export of anything else, for each element exported in another form, and for
+ * each other field that opens a way in. A
  * manifest that is missing or no object is refused by other rules, and has no
  * finding here.
  */
@@ -45,7 +47,10 @@ export function checkExports(
         .map((element) => element.folder.path.slice(folder.path.length + 1));
       return manifest === undefined
         ? []
-        : breachesOf(manifest, elements).map((what) => refused(path, what));
+        : [
+            ...breachesOf(manifest, elements).map((what) => refused(path, what)),
+            ...otherWaysIn(manifest).map((field) => secondWayIn(path, field)),
+          ];
     });
 }
 
@@ -74,6 +79,27 @@ function breachOfElement(exports: JsonObject, element: string): readonly string[
     import: `./dist/${element}/index.js`,
   });
   return JSON.stringify(exports[name]) === form ? [] : [`exports ${name} as other than ${form}.`];
+}
+
+/** A resolver enters by `main` where it finds no exports, and publishing puts publishConfig's fields in their place. */
+function otherWaysIn({ main, publishConfig }: JsonObject): readonly string[] {
+  const published = isJsonObject(publishConfig) ? publishConfig : {};
+  return [
+    { field: 'main', value: main },
+    { field: 'publishConfig.exports', value: published.exports },
+    { field: 'publishConfig.main', value: published.main },
+  ]
+    .filter(({ value }) => value !== undefined)
+    .map(({ field }) => field);
+}
+
+function secondWayIn(path: string, field: string): Finding {
+  return {
+    rule: 'foundations-interface-file',
+    path,
+    what: `states ${field}, a way in beside its exports.`,
+    cure: 'Remove it: a package is entered by its exports and by nothing else.',
+  };
 }
 
 function refused(path: string, what: string): Finding {

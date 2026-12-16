@@ -39,7 +39,7 @@ import {
 import { FOUNDATIONS_FOLDER } from './foundations-layers.js';
 import { CONFIGURATION_FILE } from './foundations-one-configuration.js';
 import { WORKSPACE_PATH } from './foundations-overrides.js';
-import { type FolderLimits } from './foundations-shape-rules.js';
+import { type FolderLimits } from './foundations-folder-limits.js';
 import { type FoundationsTools } from './foundations-tools.js';
 
 const TOOL = 'validate-foundations-workspace-shape';

@@ -27,7 +27,7 @@ Each layer is one package, in the folder of its name. The package is named `@oak
 
 Two packages are no layer. `@oaknational/foundations-test-support`, in `test-support`, holds what only tests import. `@oaknational/foundations-proofs`, in `proofs`, holds what proves the others. Each arrives with the first thing it holds.
 
-Every folder of `packages/foundations` is a package: a layer's, `test-support` or `proofs`. Its manifest gives its name, which is its folder's as above, and its class, `"workspaceClass": "capability-foundations"`. [ADR-041](../../docs/architecture/architectural-decisions/041-workspace-structure-option-a.md) places the class's workspaces under `packages/foundations`; the validator holds that placement and the declaration to each other, so a package here that does not state the class is refused, and so is a manifest anywhere else that states it.
+Every folder of `packages/foundations` is a package: a layer's, `test-support` or `proofs`. It is registered under `packages` in [`pnpm-workspace.yaml`](../../pnpm-workspace.yaml), because nothing builds, lints or tests a folder that file leaves out, and no other check would say so. Its manifest gives its name, which is its folder's as above, and its class, `"workspaceClass": "capability-foundations"`. [ADR-041](../../docs/architecture/architectural-decisions/041-workspace-structure-option-a.md) places the class's workspaces under `packages/foundations`; the validator holds that placement and the declaration to each other, so a package here that does not state the class is refused, and so is a manifest anywhere else that states it.
 
 A package has one manifest, at its root. The validator refuses a `package.json` anywhere else under this folder (`foundations-packages-are-the-list`), because no rule of the layers would judge it. Remove it: what its folder holds is an element of the package around it, or belongs in a package of its own that the list names.
 
@@ -83,7 +83,9 @@ The foundations rest on nothing but the language. This is what each manifest may
 
 A folder holds at most five TypeScript files, seven files of any kind, and seven folders. The limits bind every folder here, `packages/foundations` and the root of each package among them, and they count what git tracks. A test is a TypeScript file, and so is a declaration file.
 
-A folder at its limit that needs one thing more holds more than one idea. Divide along conceptual boundaries. Each boundary is a folder, and each folder has one strictly defined interface. So find where the ideas part, name each for what it is, and give each its folder. Files moved into a folder to bring a count down leave the ideas where they were.
+The root of a package is full from its birth. It holds `package.json`, `README.md`, `eslint.config.ts`, `tsconfig.json`, `tsconfig.build.json`, `vitest.config.ts` and `stryker.config.json`, and no other file. What else a tool needs goes in `package.json`, as the options of `tsup` do, and everything else belongs in a folder.
+
+Any other folder at its limit that needs one thing more holds more than one idea. Divide along conceptual boundaries. Each boundary is a folder, and each folder has one strictly defined interface. So find where the ideas part, name each for what it is, and give each its folder. Files moved into a folder to bring a count down leave the ideas where they were.
 
 **An element is divided into parts.** Here an element that arranged values and also moved one of them along a path has become two parts, and its own interface:
 
@@ -101,7 +103,7 @@ an-element/
 
 Nothing that imports the element changes, because its `index.ts` goes on offering the same names. A part holds files and no folder: a part that needs parts of its own has an interface worth declaring, so it is an element.
 
-**A layer is divided into folders of elements.** A layer holds seven elements at its root. The eighth brings the first division: every element moves into a folder named for the idea it shares with the others there.
+**A layer is divided into folders of elements.** Such a folder is a division, and holds elements and no file of its own. A layer holds seven elements at its root. The eighth brings the first division: every element moves into a folder named for the idea it shares with the others there.
 
 ```text
 a-layer/
@@ -133,17 +135,21 @@ A package is entered through its `exports`, which names each of its elements by 
 }
 ```
 
-There is no `.` entry: an importer names the element it composes. An element joins `exports` when it arrives, and leaves it when it goes.
+There is no `.` entry: an importer names the element it composes. No `main` and no `publishConfig` opens another way in. An element joins `exports` when it arrives, and leaves it when it goes.
 
-A package's root holds folders and the files that configure its tools. Its only TypeScript files are named for a tool, `<tool>.config.ts`; a source file there belongs in an element.
+A package's root holds folders and the files that configure its tools. Its only TypeScript files are `eslint.config.ts` and `vitest.config.ts`; a source file there belongs in an element.
 
-`proofs` holds what proves the others and offers nothing, so this section does not bind it.
+Everything is written in TypeScript. A JavaScript file is refused, because no type check would read it.
+
+`proofs` holds what proves the others and offers nothing, so this section does not bind it, and a fixture there may be JavaScript.
 
 ## Where an element sits
 
-In the top layer, a public face sits in the folder of the capability it is the face of, and never at the package's root. Its specifier is then `@oaknational/foundations/<capability>/<face>` from its birth, and no later face changes it.
+In the top layer, a public face sits in the folder of the capability it is the face of, and never at the package's root. Its specifier is then `@oaknational/foundations/<capability>/<face>` from its birth, and no later face changes it. The folder of a capability holds faces and no file of its own.
 
 In every other package that holds elements, they all sit at the root, or they all sit in divisions. A package with some of each has two ways to look for an element. When a layer is first divided, every element moves ("A folder at its limit", above).
+
+The name of an element, and of the folder that holds it, is part of the specifier an importer writes. So it is lower-case letters, digits and hyphens, and opens with a letter, as a layer's is.
 
 ## One configuration for every package
 
@@ -155,7 +161,7 @@ import { createFoundationsWorkspaceConfig } from '@oaknational/eslint-plugin-sta
 export default createFoundationsWorkspaceConfig({ dir: import.meta.dirname });
 ```
 
-Its `lint` script is `eslint --max-warnings 0 .`. A package holds no other ESLint configuration, in any folder, because ESLint takes a file's configuration from the folder nearest to it. And nothing is tracked in the folders the configuration ignores at a package's root, `dist`, `coverage`, `reports`, `.turbo`, `.stryker-tmp` and `node_modules`, because no rule would read it.
+Its `lint` script is `eslint --max-warnings 0 .`. A package holds no other ESLint configuration, in any folder, because ESLint takes a file's configuration from the folder nearest to it. And nothing is tracked in the folders the configuration ignores at a package's root, `dist`, `coverage`, `reports`, `.turbo`, `.stryker-tmp` and `node_modules`, nor in a `node_modules` anywhere, because no rule would read it.
 
 When the lint refuses something, mend the code. A rule that is wrong for every package here is changed once, in the shared configuration.
 
