@@ -6,7 +6,7 @@
   "vitest": { "configFile": "vitest.config.ts" },
   "checkers": ["typescript"],
   "tsconfigFile": "tsconfig.json",
-  "mutate": ["*/**/*.ts", "!**/*.test.ts", "!dist/**", "!coverage/**"],
+  "mutate": ["*/**/!(*.test|*.d).ts"],
   "coverageAnalysis": "perTest",
   "reporters": ["clear-text", "progress"],
   "thresholds": { "high": 100, "low": 100, "break": 100 }

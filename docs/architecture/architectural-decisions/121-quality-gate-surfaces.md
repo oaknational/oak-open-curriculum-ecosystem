@@ -45,34 +45,35 @@ or configuration issue, never a missing check.
 
 ### Coverage matrix
 
-| Check             | pre-commit | pre-push | CI workflow | pnpm check                    |
-| ----------------- | ---------- | -------- | ----------- | ----------------------------- |
-| secrets:scan      | --         | Yes      | Yes         | Yes                           |
-| clean             | --         | --       | --          | Yes                           |
-| sdk-codegen       | via build  | Yes      | Yes         | Yes                           |
-| build             | Yes        | Yes      | Yes         | Yes                           |
-| format-check      | Yes        | Yes      | Yes         | Yes (format-check:root)       |
-| markdownlint      | Staged     | Yes      | Yes         | Yes (markdownlint-check:root) |
-| subagents:check   | --         | Yes      | Yes         | Yes                           |
-| portability:check | --         | Yes      | Yes         | Yes                           |
-| skills:check      | --         | Yes      | Yes         | Yes                           |
-| encoding:check    | --         | Yes      | Yes         | Yes                           |
-| knip (knip:gate)  | Yes        | Yes      | Yes         | Yes                           |
-| depcruise         | Yes        | Yes      | Yes         | Yes                           |
-| repo-validators   | Yes        | Yes      | Yes         | Yes                           |
-| type-check        | Yes        | Yes      | Yes         | Yes                           |
-| lint              | Yes        | Yes      | Yes         | Yes (lint)                    |
-| lint:shell        | Yes        | Yes      | Yes         | Yes                           |
-| test              | Yes        | Yes      | Yes         | Yes                           |
-| test:widget       | --         | --       | Yes         | Yes                           |
-| test:widget:ui    | --         | --       | Yes         | Yes                           |
-| test:widget:a11y  | --         | --       | Yes         | Yes                           |
-| test:e2e          | --         | Yes      | Yes         | Yes                           |
-| test:ui           | --         | Yes      | Yes         | Yes                           |
-| test:a11y         | --         | --       | Yes         | Yes                           |
-| SonarCloud        | --         | --       | PR analysis | --                            |
-| dependency-review | --         | --       | PR advisory | --                            |
-| schema-drift      | --         | advisory | advisory    | --                            |
+| Check              | pre-commit | pre-push | CI workflow | pnpm check                    |
+| ------------------ | ---------- | -------- | ----------- | ----------------------------- |
+| secrets:scan       | --         | Yes      | Yes         | Yes                           |
+| clean              | --         | --       | --          | Yes                           |
+| sdk-codegen        | via build  | Yes      | Yes         | Yes                           |
+| build              | Yes        | Yes      | Yes         | Yes                           |
+| format-check       | Yes        | Yes      | Yes         | Yes (format-check:root)       |
+| markdownlint       | Staged     | Yes      | Yes         | Yes (markdownlint-check:root) |
+| subagents:check    | --         | Yes      | Yes         | Yes                           |
+| portability:check  | --         | Yes      | Yes         | Yes                           |
+| skills:check       | --         | Yes      | Yes         | Yes                           |
+| encoding:check     | --         | Yes      | Yes         | Yes                           |
+| knip (knip:gate)   | Yes        | Yes      | Yes         | Yes                           |
+| depcruise          | Yes        | Yes      | Yes         | Yes                           |
+| repo-validators    | Yes        | Yes      | Yes         | Yes                           |
+| type-check         | Yes        | Yes      | Yes         | Yes                           |
+| lint               | Yes        | Yes      | Yes         | Yes (lint)                    |
+| lint:shell         | Yes        | Yes      | Yes         | Yes                           |
+| test               | Yes        | Yes      | Yes         | Yes                           |
+| mutate:foundations | --         | --       | Yes         | Yes                           |
+| test:widget        | --         | --       | Yes         | Yes                           |
+| test:widget:ui     | --         | --       | Yes         | Yes                           |
+| test:widget:a11y   | --         | --       | Yes         | Yes                           |
+| test:e2e           | --         | Yes      | Yes         | Yes                           |
+| test:ui            | --         | Yes      | Yes         | Yes                           |
+| test:a11y          | --         | --       | Yes         | Yes                           |
+| SonarCloud         | --         | --       | PR analysis | --                            |
+| dependency-review  | --         | --       | PR advisory | --                            |
+| schema-drift       | --         | advisory | advisory    | --                            |
 
 ### Rationale for exclusions
 
@@ -105,6 +106,10 @@ or configuration issue, never a missing check.
   them lets those classes slip to pre-push (the failure mode observed when
   tsx-spawned validator entry files reached `main` unregistered in
   `knip.config.ts`, caught only by `pnpm check`).
+- **The hooks exclude `mutate:foundations`.** It runs the mutation tests of
+  `packages/foundations` alone, where a mutant the tests miss fails the gate. It is
+  never cached and takes some seconds whatever a change touches, so `pnpm check`
+  and CI run it, and the hooks, which every commit and push wait for, do not.
 - **Pre-push and CI exclude test:widget, test:widget:ui, test:widget:a11y,
   and test:a11y**: widget tests and browser accessibility tests are not yet
   promoted to these surfaces. `pnpm check` covers them locally. Promotion
@@ -279,7 +284,7 @@ type-check lint test test:e2e test:ui`), then `depcruise`,
   `markdownlint-check:root`, `lint:runtime-only`, `lint:shell` after the pinned
   shellcheck install (§Pinned system binaries), `subagents:check`, `portability:check`,
   `repo-validators:check`, `skills:check`, `encoding:check`), `build` (`sdk-codegen` + `build`, warms the Turbo
-  remote cache), `unit-tests` (`type-check`, `lint`, `test`), `knip-depcruise`
+  remote cache), `unit-tests` (`type-check`, `lint`, `test`, `mutate:foundations`), `knip-depcruise`
   (`knip:gate`, `depcruise`),
   and `browser-tests` (the Playwright suites, with the browser download cached and
   keyed on the Playwright version). `browser-tests` skips on a docs-only pull request:
@@ -330,3 +335,4 @@ type-check lint test test:e2e test:ui`), then `depcruise`,
 | 2026-09-28 | `lint:shell` became the pinned shellcheck gate (`repo-check shellcheck-tracked`) over every tracked shell script outside the vendored skills `skills-lock.json` pins, and CI's `static-checks` installs the pin by sha256 before it runs (the gate landed with its installer and CI step; this entry records it). Added §Pinned system binaries: the pattern the gitleaks and shellcheck gates share, and ADR-161 amended in lockstep (§Provisioning is not a check) to record why their downloads sit outside its boundary. Named `lint:runtime-only` in the CI bullet, where static-checks already ran it. The gate SET is unchanged.                                                                                                                                                                                                                                                                                                                                                                 |
 | 2026-09-29 | The root `postinstall` bootstrap runs `.agent/setup/install-shellcheck.sh` when `pnpm install` installs a checkout outside CI and Vercel, so a new checkout or worktree has the pinned shellcheck whichever setup path its reader followed. The installer does nothing when `.tools/bin` holds the pinned binary, known by its sha256, runs nothing there before checking it, and leaves no binary there from a run that does not end in the pin; the bootstrap takes pnpm's dependency bin directories off its `PATH`; a failed download warns and the install goes on, since the gate still refuses without the pin. CI keeps its explicit static-checks step, and the other CI jobs download nothing. The gate SET is unchanged.                                                                                                                                                                                                                                                                     |
 | 2026-11-12 | `browser-tests` skips on a docs-only pull request (every changed path a Markdown file under `.agent` or the root `docs` folder), by the owner's ruling of 2026-11-12. A new `change-scope` job computes the verdict from the merge commit's diff against the base tip and joins the fan-in; `run-quality-gates` accepts the skipped `browser-tests` result only when that verdict is true. Pushes to `main`, and any pull request with one path outside the definition, run every gate.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| 2026-12-16 | Added `mutate:foundations` to `pnpm check` and to the CI `unit-tests` job: the mutation tests of `packages/foundations`, with its threshold at 100. The mutation tests of every other workspace stay on demand and gate nothing.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |

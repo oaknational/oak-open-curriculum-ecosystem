@@ -326,8 +326,8 @@ jobs:
           echo "::error::Schema drift status not published after 3 attempts." >&2
           exit 1
 
-  # Type-check, ESLint, and unit tests. Turbo restores the build outputs from
-  # the remote cache warmed by `build`.
+  # Type-check, ESLint, unit tests, and the foundations' mutation tests. Turbo
+  # restores the build outputs from the remote cache warmed by `build`.
   unit-tests:
     name: unit-tests
     permissions:
@@ -362,6 +362,9 @@ jobs:
           (docs/engineering/build-system.md, Caching)."
       - name: Type-check, lint, unit tests
         run: pnpm exec turbo run type-check lint test --continue --log-order=grouped --summarize
+      # The foundations alone are held to this: a mutant their tests miss fails it.
+      - name: Mutation tests of the foundations
+        run: pnpm mutate:foundations
       - name: Report Turbo summary
         if: always()
         run: pnpm --filter @oaknational/agent-tools ci-turbo-report >> "$GITHUB_STEP_SUMMARY"
