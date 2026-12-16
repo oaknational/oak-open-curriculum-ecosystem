@@ -211,6 +211,7 @@ places the class's workspaces under `packages/foundations` (its amendment of
 that placement and the declaration to each other.
 `packages/foundations/layers.json` names and orders the class's layers. The
 class's directory budget is in force, held by that validator, and so is its
-package API: each package exports its elements and nothing else.
+package API: each package that holds elements exports them and nothing else, and
+`proofs`, which holds none, is outside that budget.
 [`packages/foundations/README.md`](../../../packages/foundations/README.md)
 says how each refusal is mended.

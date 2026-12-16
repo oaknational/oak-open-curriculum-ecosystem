@@ -36,8 +36,8 @@ export const TEST_SUPPORT_PACKAGE = `${INNER_PACKAGE_PREFIX}${TEST_SUPPORT_FOLDE
 /** The package that holds what proves the others. */
 export const PROOFS_PACKAGE = `${INNER_PACKAGE_PREFIX}${PROOFS_FOLDER}`;
 
-/** The name of a layer, which is also the name of its folder. */
-const LAYER_NAME = /^[a-z][a-z0-9-]*$/u;
+/** The name of a layer, which is also the name of its folder, and of a folder in an importer's specifier. */
+export const FOLDER_NAME = /^[a-z][a-z0-9-]*$/u;
 
 /** The layers of the foundations, in their order. */
 export interface FoundationsLayers {
@@ -93,7 +93,7 @@ function parseLayerName(entry: unknown, before: readonly string[]): Result<strin
   if (typeof entry !== 'string') {
     return err(new Error(`the entry ${written} is not a string`));
   }
-  if (!LAYER_NAME.test(entry)) {
+  if (!FOLDER_NAME.test(entry)) {
     return err(
       new Error(
         `${written} is not the name of a layer, which is lower-case letters, digits and hyphens, ` +

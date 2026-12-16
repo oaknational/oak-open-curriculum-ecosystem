@@ -15,7 +15,14 @@ import { type TrackedEntry } from '../../core/tracked-entries.js';
 import { type ScanFile } from '../../core/tracked-file-scan.js';
 
 import { type Finding } from './foundations-findings.js';
-import { packageFolders, readFolders, type Folder } from './foundations-folders.js';
+import {
+  INSTALLED,
+  packageFolders,
+  readFolders,
+  WRITTEN_BY_TOOLS,
+  type Folder,
+  type Folders,
+} from './foundations-folders.js';
 import { type FoundationsLayers } from './foundations-layers.js';
 import { manifestObject } from './foundations-manifest-reading.js';
 
@@ -33,16 +40,6 @@ const LINT_SCRIPT = 'eslint --max-warnings 0 .';
 
 /** Any file ESLint takes for a configuration, of this form or the one before it. */
 const ESLINT_CONFIGURATION = /^(?:eslint\.config\.|\.eslintrc)/u;
-
-/** The folders at a package's root that the configuration ignores: what a build makes. */
-const IGNORED_FOLDERS: ReadonlySet<string> = new Set([
-  'dist',
-  'coverage',
-  'reports',
-  '.turbo',
-  '.stryker-tmp',
-  'node_modules',
-]);
 
 const CURE =
   'Every package of the foundations is linted by one configuration with nothing ignored but ' +
@@ -68,13 +65,14 @@ export function checkOneConfiguration(
   const textOf = new Map(
     [...manifests, ...configurations].map(({ path, content }) => [path, content]),
   );
-  return packageFolders(layers, readFolders(entries))
+  const folders = readFolders(entries);
+  return packageFolders(layers, folders)
     .filter(({ kind }) => kind.kind !== 'unlisted-folder')
     .flatMap(({ folder }) => [
       ...checkConfiguration(folder, textOf),
       ...furtherConfigurations(folder, entries),
       ...checkLintScript(folder, textOf),
-      ...trackedWhereIgnored(folder),
+      ...trackedWhereIgnored(folder, folders),
     ]);
 }
 
@@ -120,12 +118,17 @@ function checkLintScript(
   return isTheOne ? [] : [refused(path, `has a lint script that is not "${LINT_SCRIPT}".`)];
 }
 
-function trackedWhereIgnored({ path, folders }: Folder): readonly Finding[] {
-  return folders
-    .filter((name) => IGNORED_FOLDERS.has(name))
-    .map((name) =>
-      refused(`${path}/${name}`, 'is a folder the lint ignores, and holds a tracked file.'),
-    );
+/** The lint ignores what tools write at a package's root, and what is installed at any depth. */
+function trackedWhereIgnored(root: Folder, folders: Folders): readonly Finding[] {
+  const atTheRoot = root.folders
+    .filter((name) => WRITTEN_BY_TOOLS.has(name))
+    .map((name) => `${root.path}/${name}`);
+  const installed = [...folders.keys()].filter(
+    (path) => path.startsWith(`${root.path}/`) && path.endsWith(`/${INSTALLED}`),
+  );
+  return [...new Set([...atTheRoot, ...installed])].map((path) =>
+    refused(path, 'is a folder the lint ignores, and holds a tracked file.'),
+  );
 }
 
 function refused(path: string, what: string): Finding {

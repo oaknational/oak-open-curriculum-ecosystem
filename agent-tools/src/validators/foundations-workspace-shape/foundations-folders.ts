@@ -30,10 +30,31 @@ export interface Folder {
 export type Folders = ReadonlyMap<string, Folder>;
 
 /**
- * What a folder of a package is, by where it stands and whether it holds a
- * file. The last two are places no folder may be.
+ * What a folder of a package is, by where it stands and what it holds. The last two are places no folder may be.
  */
 type Place = 'element' | 'part' | 'division' | 'folder-in-a-part' | 'division-in-a-division';
+
+/**
+ * The folders at a package's root that tools write. What is tracked in one is
+ * refused for being there, and is judged as nothing else.
+ */
+export const WRITTEN_BY_TOOLS: ReadonlySet<string> = new Set([
+  'dist',
+  'coverage',
+  'reports',
+  '.turbo',
+  '.stryker-tmp',
+  'node_modules',
+]);
+
+/** The one of those that a tool may write, and the lint passes over, at any depth. */
+export const INSTALLED = 'node_modules';
+
+/** The interface file of an element or a part. */
+export const INTERFACE_FILE = 'index.ts';
+
+/** A test file of an element or a part. */
+export const TEST_FILE = /\.test\.ts$/u;
 
 /** A folder of a package, and what it is there. */
 export interface PlacedFolder {
@@ -71,7 +92,7 @@ export function readFolders(entries: readonly TrackedEntry[]): Folders {
       at(folder).folders.add(name);
       folder = `${folder}/${name}`;
     }
-    at(folder).files.add(path.slice(path.lastIndexOf('/') + 1));
+    at(folder).files.add(nameOf(path));
   }
   return new Map(
     Array.from(folders, ([path, held]) => [
@@ -111,27 +132,32 @@ export function holdsElements({ kind }: ManifestKind): boolean {
 
 /**
  * Say what each folder of a package is. Directly in the package, a folder that
- * holds a file is an element, and one that holds only folders is a division. A
- * folder directly in a division is an element, and one in an element is a part.
+ * holds only folders is a division, and so is one that holds elements and has
+ * neither an interface nor a test of its own, whatever file stands beside them.
+ * Any other is an element. A folder directly in a division is an element, and
+ * one in an element is a part.
  *
  * @param folders - The folders drawn from what git tracks.
  * @param packagePath - The path of the package.
  * @returns Every element, part and division, and the first folder of each
- * branch that goes further down than these.
+ * branch that goes further down than these. The folders tools write are none of
+ * them.
  */
 export function placeFolders(folders: Folders, packagePath: string): readonly PlacedFolder[] {
-  return foldersIn(folders, packagePath).flatMap((folder) =>
-    holdsAFile(folder)
-      ? placeElement(folders, folder)
-      : [{ place: 'division' as const, folder }, ...placeInDivision(folders, folder)],
-  );
+  return foldersIn(folders, packagePath)
+    .filter(({ path }) => !WRITTEN_BY_TOOLS.has(nameOf(path)))
+    .flatMap((folder) =>
+      isDivision(folders, folder)
+        ? [{ place: 'division' as const, folder }, ...placeInDivision(folders, folder)]
+        : placeElement(folders, folder),
+    );
 }
 
 function placeInDivision(folders: Folders, division: Folder): readonly PlacedFolder[] {
   return foldersIn(folders, division.path).flatMap((folder) =>
-    holdsAFile(folder)
-      ? placeElement(folders, folder)
-      : [{ place: 'division-in-a-division' as const, folder }],
+    isDivision(folders, folder)
+      ? [{ place: 'division-in-a-division' as const, folder }]
+      : placeElement(folders, folder),
   );
 }
 
@@ -149,10 +175,19 @@ function placeElement(folders: Folders, element: Folder): readonly PlacedFolder[
 function foldersIn(folders: Folders, path: string): readonly Folder[] {
   return (folders.get(path)?.folders ?? []).flatMap((name) => {
     const folder = folders.get(`${path}/${name}`);
-    return folder === undefined ? [] : [folder];
+    return folder === undefined || name === INSTALLED ? [] : [folder];
   });
 }
 
-function holdsAFile({ files }: Folder): boolean {
-  return files.length > 0;
+function isDivision(folders: Folders, { path, files }: Folder): boolean {
+  if (files.length === 0) {
+    return true;
+  }
+  const isAUnit = files.includes(INTERFACE_FILE) || files.some((file) => TEST_FILE.test(file));
+  return !isAUnit && foldersIn(folders, path).some((inner) => inner.files.includes(INTERFACE_FILE));
+}
+
+/** The last name of a path. */
+export function nameOf(path: string): string {
+  return path.slice(path.lastIndexOf('/') + 1);
 }

@@ -85,6 +85,32 @@ describe('checkExports', () => {
     },
   );
 
+  it.each([
+    { stated: 'main', fields: { main: './dist/a/index.js' } },
+    { stated: 'publishConfig.exports', fields: { publishConfig: { exports: {} } } },
+    { stated: 'publishConfig.main', fields: { publishConfig: { main: './dist/a/index.js' } } },
+  ])('refuses $stated, a second way in', ({ stated, fields }) => {
+    expect(check('lower', ['a'], { exports: A, ...fields })).toStrictEqual([
+      {
+        rule: 'foundations-interface-file',
+        path: 'packages/foundations/lower/package.json',
+        what: `states ${stated}, a way in beside its exports.`,
+        cure: 'Remove it: a package is entered by its exports and by nothing else.',
+      },
+    ]);
+  });
+
+  it.each([{ publishConfig: { access: 'public' } }, { publishConfig: 'x' }, { types: './x.d.ts' }])(
+    'passes %j, which opens no way in',
+    (fields) => {
+      expect(check('lower', ['a'], { exports: A, ...fields })).toStrictEqual([]);
+    },
+  );
+
+  it('does not ask for the folders tools write', () => {
+    expect(check('lower', ['a', 'dist/a'], { exports: A })).toStrictEqual([]);
+  });
+
   it.each(['proofs', 'other'])('asks nothing of %s, which holds no element', (folder) => {
     expect(check(folder, ['a'], {})).toStrictEqual([]);
   });

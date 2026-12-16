@@ -106,14 +106,26 @@ describe('checkOneConfiguration', () => {
   });
 
   it.each(['dist', 'coverage', 'reports', '.turbo', '.stryker-tmp', 'node_modules'])(
-    'refuses a tracked file under %s at the root, and passes the name further down',
+    'refuses a tracked file under %s at the root, once',
     (folder) => {
       expect(check({ others: [`${folder}/a/b.ts`, `${folder}/c.ts`] })).toStrictEqual(
         refusal(folder, 'is a folder the lint ignores, and holds a tracked file.'),
       );
-      expect(check({ others: [`a/${folder}/b.ts`, `${folder}-x/b.ts`] })).toStrictEqual([]);
     },
   );
+
+  it.each(['a/dist/b.ts', 'dist-x/b.ts', 'a/reports/b.ts', 'a/node_modules-x/b.ts'])(
+    'passes %s, which the lint reads',
+    (path) => {
+      expect(check({ others: [path] })).toStrictEqual([]);
+    },
+  );
+
+  it('refuses node_modules at any depth, where the lint never looks', () => {
+    expect(check({ others: ['a/b/node_modules/c/d.ts', 'a/b/node_modules/e.ts'] })).toStrictEqual(
+      refusal('a/b/node_modules', 'is a folder the lint ignores, and holds a tracked file.'),
+    );
+  });
 
   it('leaves a manifest that is not an object to the rules of manifests', () => {
     expect(check({ manifest: '[]' })).toStrictEqual([]);
@@ -122,5 +134,8 @@ describe('checkOneConfiguration', () => {
   it('says nothing of a folder the list does not name, nor of a configuration elsewhere', () => {
     expect(check({ folder: 'other', text: undefined, manifest: '{}' })).toStrictEqual([]);
     expect(check({ elsewhere: ['packages/core/a/eslint.config.mjs'] })).toStrictEqual([]);
+    expect(check({ elsewhere: ['packages/foundations/other/node_modules/a.ts'] })).toStrictEqual(
+      [],
+    );
   });
 });

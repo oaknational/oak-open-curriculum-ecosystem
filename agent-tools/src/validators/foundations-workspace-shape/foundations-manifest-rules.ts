@@ -4,8 +4,8 @@
  * layer's package, and the tools a package is developed with are a closed list.
  *
  * @remarks
- * A manifest is the one way a package reaches another, so these rules read
- * manifests and no import. Pure: the list of layers, the tools and the
+ * These rules read manifests and no import: they see what a package is given by
+ * name, and not an import that goes by a path. Pure: the list of layers, the tools and the
  * manifests are handed in. Each name a manifest lists is answered once, by the
  * first rule it breaks, however many fields list it; and since it is judged by
  * its name, a specifier that is no version or range is refused too.
@@ -53,8 +53,9 @@ const LISTS_PROOFS: Breach = {
  * @param layers - The list of layers.
  * @param tools - The closed list of tools.
  * @param manifests - Every `package.json` of the repository, the root's among them.
- * @returns One finding for each manifest that is misplaced or cannot be read,
- * and one for each name a manifest lists and may not.
+ * @returns One finding for each manifest that is misplaced or cannot be read, or
+ * that takes a name of the foundations elsewhere, and one for each name a
+ * manifest lists and may not.
  */
 export function checkManifests(
   layers: FoundationsLayers,
@@ -79,11 +80,19 @@ function breachesOf(
   if (!reading.ok) {
     return [unreadable(reading.error)];
   }
-  return reading.value.listed.flatMap((listed) => {
-    const breach = breachOfListing(layers, tools, kind, listed);
-    const unchecked = listed.unchecked.map((specifier) => listedAs(listed.name, specifier));
-    return breach === undefined ? unchecked : [breach, ...unchecked];
-  });
+  const { name, listed } = reading.value;
+  const ofItsName =
+    kind.kind === 'estate' && name !== undefined && isFoundationsName(name)
+      ? [namedAsAFoundation(name)]
+      : [];
+  return [
+    ...ofItsName,
+    ...listed.flatMap((each) => {
+      const breach = breachOfListing(layers, tools, kind, each);
+      const unchecked = each.unchecked.map((specifier) => listedAs(each.name, specifier));
+      return breach === undefined ? unchecked : [breach, ...unchecked];
+    }),
+  ];
 }
 
 /** What is wrong with one name a manifest lists, by the kind of the manifest. */
@@ -126,6 +135,10 @@ function breachOfLayer(
   if (place !== -1) {
     return place < layers.names.indexOf(layer) ? undefined : notAnEarlierLayer(name, layer);
   }
+  const isForDevelopment = name === TEST_SUPPORT_PACKAGE || tools.every.includes(name);
+  if (isForDevelopment) {
+    return onlyForDevelopment ? undefined : outsideDevelopment(name);
+  }
   if (!onlyForDevelopment) {
     return {
       rule: 'foundations-nothing-leaves',
@@ -135,7 +148,7 @@ function breachOfLayer(
         'is needed as an element.',
     };
   }
-  return name === TEST_SUPPORT_PACKAGE || tools.every.includes(name) ? undefined : notATool(name);
+  return notATool(name);
 }
 
 /** What `test-support` may list: the tools, its own among them, for development alone. */
@@ -151,7 +164,10 @@ function breachOfTestSupport(
     };
   }
   const isTool = tools.every.includes(name) || tools.testSupport.includes(name);
-  return isTool && onlyForDevelopment ? undefined : notATool(name);
+  if (!isTool) {
+    return notATool(name);
+  }
+  return onlyForDevelopment ? undefined : outsideDevelopment(name);
 }
 
 /** What the estate may list of the foundations: the top layer's package. */
@@ -177,6 +193,24 @@ function notAnEarlierLayer(name: string, layer: string): Breach {
       'A layer is built only from layers earlier in the list. Step back: divide the importing ' +
       'element where two things of different generality part, or move what is shared down to the ' +
       'layer its contract gives.',
+  };
+}
+
+function outsideDevelopment(name: string): Breach {
+  return {
+    rule: 'foundations-nothing-leaves',
+    what: `lists ${name} outside devDependencies.`,
+    cure: 'It is for development alone. Move it to devDependencies.',
+  };
+}
+
+function namedAsAFoundation(name: string): Breach {
+  return {
+    rule: 'foundations-packages-are-the-list',
+    what: `is named ${name}, a name of the foundations, and stands outside packages/foundations.`,
+    cure:
+      'Give the package another name. A package of the foundations is a folder of ' +
+      'packages/foundations.',
   };
 }
 

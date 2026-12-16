@@ -103,7 +103,7 @@ function checkName(path: string, { name }: JsonObject, expected: string): readon
       rule: 'foundations-packages-are-the-list',
       path,
       what: `is named ${typeof name === 'string' ? name : 'nothing'}; its folder gives ${expected}.`,
-      cure: 'A package is named for its layer.',
+      cure: `Name it ${expected}: a package takes its name from its folder.`,
     },
   ];
 }

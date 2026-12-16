@@ -7,6 +7,8 @@ import { describe, expect, it } from 'vitest';
 
 import { checkOverrides } from './foundations-overrides.js';
 
+const TOOLS = { every: ['a-tool', '@a-scope/a-tool'], testSupport: ['a-helper-tool'] };
+
 /** A workspace file that overrides one name with one specifier. */
 function overriding(name: string, specifier: string): string {
   return `packages:\n  - agent-tools\noverrides:\n  '${name}': '${specifier}'\n`;
@@ -18,7 +20,7 @@ const UNREADABLE = 'has overrides that could not be read, so none could be check
 describe('checkOverrides', () => {
   it('refuses an override of a package of the foundations, and says which', () => {
     expect(
-      checkOverrides(overriding('@oaknational/foundations-parts', 'npm:lodash@4')),
+      checkOverrides(overriding('@oaknational/foundations-parts', 'npm:lodash@4'), TOOLS),
     ).toStrictEqual([
       {
         rule: 'foundations-read-whole',
@@ -37,7 +39,7 @@ describe('checkOverrides', () => {
     'a-package@2>@oaknational/foundations-parts@^1',
     '@oaknational/foundations-parts>a-package',
   ])('refuses the key %s', (name) => {
-    expect(checkOverrides(overriding(name, '1.0.0'))).toHaveLength(1);
+    expect(checkOverrides(overriding(name, '1.0.0'), TOOLS)).toHaveLength(1);
   });
 
   it.each([
@@ -46,8 +48,14 @@ describe('checkOverrides', () => {
     'link:packages/foundations/parts',
     'file:./packages/foundations/parts',
     'link:packages/foundations',
+    'link:packages/foundations/',
+    'link:./packages/../packages/foundations/parts',
+    'file:packages//foundations/./parts',
+    'portal:packages/core/../foundations/parts',
+    'link:../a-checkout/packages/foundations/parts',
+    './packages/core/../foundations/parts',
   ])('refuses another name that installs %s', (specifier) => {
-    expect(checkOverrides(overriding('a-package', specifier))).toHaveLength(1);
+    expect(checkOverrides(overriding('a-package', specifier), TOOLS)).toHaveLength(1);
   });
 
   it.each([
@@ -56,8 +64,33 @@ describe('checkOverrides', () => {
     ['@oaknational/result', 'workspace:*'],
     ['a-package', 'npm:@oaknational/foundationsx@1'],
     ['a-package', 'link:packages/foundations-x/y'],
+    ['a-package', 'link:packages/foundations/../core/a'],
+    ['a-package', 'npm:another@1'],
+    ['a-package', 'https://example.com/a-package.tgz'],
+    ['another>a-tool', 'npm:another@1'],
+    ['a-toolx', 'npm:another@1'],
+    ['a-tool', '>=1.0.0 <2'],
+    ['@a-scope/a-tool@^1', '^1.2.3'],
+    ['a-tool', '$a-tool'],
   ])('passes the override of %s with %s', (name, specifier) => {
-    expect(checkOverrides(overriding(name, specifier))).toStrictEqual([]);
+    expect(checkOverrides(overriding(name, specifier), TOOLS)).toStrictEqual([]);
+  });
+
+  it.each([
+    ['a-tool', 'npm:another@1'],
+    ['a-tool@^1', 'npm:another@1'],
+    ['@a-scope/a-tool', 'link:tools/a-tool'],
+    ['@a-scope/a-tool@1', 'https://example.com/a-tool.tgz'],
+    ['a-helper-tool', 'file:tools/a-helper-tool'],
+  ])('refuses the override of the tool %s with %s', (name, specifier) => {
+    expect(checkOverrides(overriding(name, specifier), TOOLS)).toStrictEqual([
+      {
+        rule: 'foundations-read-whole',
+        path: 'pnpm-workspace.yaml',
+        what: `overrides ${name} with ${specifier}, so the tool the foundations list by that name may not be the one installed.`,
+        cure: 'Override a tool of the foundations with a version or a range, or remove the override.',
+      },
+    ]);
   });
 
   it('finds each override that names a package of the foundations, among others', () => {
@@ -67,11 +100,11 @@ describe('checkOverrides', () => {
       "  a-package: '1.0.0'",
       "  another: 'npm:@oaknational/foundations-steps@1'",
     ].join('\n');
-    expect(checkOverrides(text)).toHaveLength(2);
+    expect(checkOverrides(text, TOOLS)).toHaveLength(2);
   });
 
   it('passes a workspace file with no overrides', () => {
-    expect(checkOverrides('packages:\n  - agent-tools\n')).toStrictEqual([]);
+    expect(checkOverrides('packages:\n  - agent-tools\n', TOOLS)).toStrictEqual([]);
   });
 
   it.each([
@@ -92,7 +125,7 @@ describe('checkOverrides', () => {
       reason: 'The override of a-package is not a string.',
     },
   ])('refuses a workspace file $file', ({ text, reason }) => {
-    expect(checkOverrides(text)).toStrictEqual([
+    expect(checkOverrides(text, TOOLS)).toStrictEqual([
       {
         rule: 'foundations-read-whole',
         path: 'pnpm-workspace.yaml',
@@ -103,7 +136,7 @@ describe('checkOverrides', () => {
   });
 
   it('refuses a workspace file that is not YAML, with the reason on one line', () => {
-    const findings = checkOverrides('overrides: [');
+    const findings = checkOverrides('overrides: [', TOOLS);
     expect(findings).toHaveLength(1);
     const [finding] = findings;
     expect(finding.what.startsWith(`${UNREADABLE} The file is not YAML: `)).toBe(true);

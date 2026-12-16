@@ -35,7 +35,9 @@ Each layer is one package, in the folder of its name. The package is named `@oak
 
 Two packages are no layer. `@oaknational/foundations-test-support`, in `test-support`, holds what only tests import. `@oaknational/foundations-proofs`, in `proofs`, holds what proves the others. Each arrives with the first thing it holds.
 
-Every folder of `packages/foundations` is a package: a layer's, `test-support` or `proofs`. Its manifest gives its name, which is its folder's as above, and its class, `"workspaceClass": "capability-foundations"`. [ADR-041](../../docs/architecture/architectural-decisions/041-workspace-structure-option-a.md) places the class's workspaces under `packages/foundations`; the validator holds that placement and the declaration to each other, so a package here that does not state the class is refused, and so is a manifest anywhere else that states it.
+Every folder of `packages/foundations` is a package: a layer's, `test-support` or `proofs`. It is registered under `packages` in [`pnpm-workspace.yaml`](../../pnpm-workspace.yaml), because nothing builds, lints or tests a folder that file leaves out, and no other check would say so. Its manifest gives its name, which is its folder's as above, and its class, `"workspaceClass": "capability-foundations"`. [ADR-041](../../docs/architecture/architectural-decisions/041-workspace-structure-option-a.md) places the class's workspaces under `packages/foundations`; the validator holds that placement and the declaration to each other, so a package here that does not state the class is refused, and so is a manifest anywhere else that states it.
+
+The names are the foundations' own: a package anywhere else in the repository that takes one is refused.
 
 A package has one manifest, at its root. The validator refuses a `package.json` anywhere else under this folder (`foundations-packages-are-the-list`), because no rule of the layers would judge it. Remove it: what its folder holds is an element of the package around it, or belongs in a package of its own that the list names.
 
@@ -45,7 +47,7 @@ The lint configuration reads the same list, to know which layer a package is and
 
 ## When the gate refuses an import
 
-A package reaches another only through its manifest, so the validator reads manifests. A layer may list the packages of layers earlier in the list. It may not list its own, or one later.
+The validator reads manifests and no import: it sees what a package is given by name. An import that goes by a path shows in no manifest. dependency-cruiser refuses one that enters the foundations from outside, and the lint refuses one from a layer into another. A layer may list the packages of layers earlier in the list. It may not list its own, or one later.
 
 A refusal is a signal to step back and look at the design. Ask three questions of the import refused:
 
@@ -81,11 +83,12 @@ The foundations rest on nothing but the language. This is what each manifest may
 
 `proofs` lists the layers it proves. The validator holds its manifest to the last row alone.
 
+- **A tool is listed outside `devDependencies`.** Move it there: it is for development alone, as `test-support` is.
 - **A layer needs something from outside.** Remove the dependency, or build what is needed as an element.
 - **`test-support` needs something from a layer.** It depends on no layer. The test that uses the helper hands it the values it needs.
 - **Something needs `proofs`.** A proof is run by its own task and imported by nothing.
 
-**The tools are one closed list**, the constant `TOOLS` of [`validate-foundations-workspace-shape.ts`](../../agent-tools/src/validators/foundations-workspace-shape/validate-foundations-workspace-shape.ts): what lints, compiles, builds, tests and mutates a package. A tool joins it with its reason, in the pull request that first needs it.
+**The tools are one closed list**, the constant `TOOLS` of [`foundations-scope.ts`](../../agent-tools/src/validators/foundations-workspace-shape/foundations-scope.ts): what lints, compiles, builds, tests and mutates a package. A tool joins it with its reason, in the pull request that first needs it.
 
 **A file imports what its manifest lists.** The lint refuses an import, of a type or of a value, from a package the manifest does not list as the table asks (`import-x/no-extraneous-dependencies`): a layer's source imports its dependencies, and its tests and tool configuration import what is listed for development too. A package that is listed nowhere is not installed for the importer, so the compiler refuses it.
 
@@ -97,7 +100,9 @@ The foundations rest on nothing but the language. This is what each manifest may
 
 A folder holds at most five TypeScript files, seven files of any kind, and seven folders. The limits bind every folder here, `packages/foundations` and the root of each package among them, and they count what git tracks. A test is a TypeScript file, and so is a declaration file.
 
-A folder at its limit that needs one thing more holds more than one idea. Divide along conceptual boundaries. Each boundary is a folder, and each folder has one strictly defined interface. So find where the ideas part, name each for what it is, and give each its folder. Files moved into a folder to bring a count down leave the ideas where they were.
+The root of a package is full from its birth. It holds `package.json`, `README.md`, `eslint.config.ts`, `tsconfig.json`, `tsconfig.build.json`, `vitest.config.ts` and `stryker.config.json`, and no other file. What else a tool needs goes in `package.json`, as the options of `tsup` do, and everything else belongs in a folder.
+
+Any other folder at its limit that needs one thing more holds more than one idea. Divide along conceptual boundaries. Each boundary is a folder, and each folder has one strictly defined interface. So find where the ideas part, name each for what it is, and give each its folder. Files moved into a folder to bring a count down leave the ideas where they were.
 
 **An element is divided into parts.** Here an element that arranged values and also moved one of them along a path has become two parts, and its own interface:
 
@@ -115,7 +120,7 @@ an-element/
 
 Nothing that imports the element changes, because its `index.ts` goes on offering the same names. A part holds files and no folder: a part that needs parts of its own has an interface worth declaring, so it is an element.
 
-**A layer is divided into folders of elements.** A layer holds seven elements at its root. The eighth brings the first division: every element moves into a folder named for the idea it shares with the others there.
+**A layer is divided into folders of elements.** Such a folder is a division, and holds elements and no file of its own. A layer holds seven elements at its root. The eighth brings the first division: every element moves into a folder named for the idea it shares with the others there.
 
 ```text
 a-layer/
@@ -153,17 +158,21 @@ A package is entered through its `exports`, which names each of its elements by 
 }
 ```
 
-There is no `.` entry: an importer names the element it composes. An element joins `exports` when it arrives, and leaves it when it goes.
+There is no `.` entry: an importer names the element it composes. No `main` and no `publishConfig` opens another way in. An element joins `exports` when it arrives, and leaves it when it goes.
 
-A package's root holds folders and the files that configure its tools. Its only TypeScript files are named for a tool, `<tool>.config.ts`; a source file there belongs in an element.
+A package's root holds folders and the files that configure its tools. Its only TypeScript files are `eslint.config.ts` and `vitest.config.ts`; a source file there belongs in an element.
 
-`proofs` holds what proves the others and offers nothing, so this section does not bind it.
+Everything is written in TypeScript. A JavaScript file is refused, because no type check would read it.
+
+`proofs` holds what proves the others and offers nothing, so this section does not bind it, and a fixture there may be JavaScript.
 
 ## Where an element sits
 
-In the top layer, a public face sits in the folder of the capability it is the face of, and never at the package's root. Its specifier is then `@oaknational/foundations/<capability>/<face>` from its birth, and no later face changes it.
+In the top layer, a public face sits in the folder of the capability it is the face of, and never at the package's root. Its specifier is then `@oaknational/foundations/<capability>/<face>` from its birth, and no later face changes it. The folder of a capability holds faces and no file of its own.
 
 In every other package that holds elements, they all sit at the root, or they all sit in divisions. A package with some of each has two ways to look for an element. When a layer is first divided, every element moves ("A folder at its limit", above).
+
+The name of an element, and of the folder that holds it, is part of the specifier an importer writes. So it is lower-case letters, digits and hyphens, and opens with a letter, as a layer's is.
 
 ## One configuration for every package
 
@@ -175,7 +184,7 @@ import { createFoundationsWorkspaceConfig } from '@oaknational/eslint-plugin-sta
 export default createFoundationsWorkspaceConfig({ dir: import.meta.dirname });
 ```
 
-Its `lint` script is `eslint --max-warnings 0 .`. A package holds no other ESLint configuration, in any folder, because ESLint takes a file's configuration from the folder nearest to it. And nothing is tracked in the folders the configuration ignores at a package's root, `dist`, `coverage`, `reports`, `.turbo`, `.stryker-tmp` and `node_modules`, because no rule would read it.
+Its `lint` script is `eslint --max-warnings 0 .`. A package holds no other ESLint configuration, in any folder, because ESLint takes a file's configuration from the folder nearest to it. And nothing is tracked in the folders the configuration ignores at a package's root, `dist`, `coverage`, `reports`, `.turbo`, `.stryker-tmp` and `node_modules`, nor in a `node_modules` anywhere, because no rule would read it.
 
 When the lint refuses something, mend the code. A rule that is wrong for every package here is changed once, in the shared configuration.
 
@@ -185,10 +194,10 @@ The validator reads what git tracks, as it is written, and nothing that a build 
 
 - **`layers.json` or this README, when it is not tracked**, and a `layers.json` that is not a JSON array of the layers' names, each once. While the list cannot be read, no other rule is judged.
 - **A `package.json`, anywhere in the repository, that is not a JSON object** whose dependency fields are objects of strings.
-- **A dependency listed by anything but a version or a range**, alone or after `workspace:`. The rules know a package by its name, and an alias, a path, an address or a tag can put another package behind that name. List the package by its own name, with a version or with `workspace:*`.
-- **An override in `pnpm-workspace.yaml` that names a package of the foundations**, or a folder of theirs. It would change what a name installs in every manifest at once. Remove it.
+- **A dependency listed by anything but a version or a range**, alone or after `workspace:`, in any manifest of the repository. The rules know a package by its name, and an alias, a path, an address or a tag can put another package behind that name. List the package by its own name, with a version or with `workspace:*`.
+- **An override in `pnpm-workspace.yaml` that names a package of the foundations**, or a folder of theirs, and one that puts another package behind the name of a tool on the closed list. It would change what a name installs in every manifest at once. Remove it, or give the tool a version or a range. An override of anything else is not judged.
 - **A symbolic link or a submodule**, at `packages/foundations` or under it. Track the file itself.
-- **A link to a section this README does not have**, in the source of the validator or of the shared lint plugin, [`packages/core/oak-eslint`](../core/oak-eslint/README.md). Every refusal says where its mend is explained, so a section and the links to it change together.
+- **A link to a section this README does not have**, in the source of the validator, of the shared lint plugin, [`packages/core/oak-eslint`](../core/oak-eslint/README.md), or of `.dependency-cruiser.mjs`. Every refusal says where its mend is explained, so a section and the links to it change together.
 
 ## A function or a file over its value
 

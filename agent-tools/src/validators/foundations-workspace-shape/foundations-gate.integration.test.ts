@@ -6,11 +6,12 @@
 import { describe, expect, it } from 'vitest';
 
 import { checkFoundations, formatFinding, type FoundationsTexts } from './foundations-gate.js';
+import { LIMITS, TOOLS as THE_TOOLS } from './foundations-scope.js';
 
 /** The tools are the test's own; the limits are those the validator holds the foundations to. */
 const TERMS = {
   tools: { every: ['a-tool'], testSupport: ['a-helper-tool'] },
-  limits: { typescriptFiles: 5, files: 7, folders: 7 },
+  limits: LIMITS,
 };
 
 /** Each rule, with the link its finding is printed with and the heading that link names. */
@@ -135,6 +136,7 @@ const A_PACKAGE: FoundationsTexts = {
     }),
   ],
   configurations: [CONFIGURATION],
+  workspace: 'packages: [packages/foundations/*]',
   entries: tracked(
     'layers.json',
     'README.md',
@@ -155,6 +157,12 @@ const A_PACKAGE: FoundationsTexts = {
 /** That package, with more tracked under the foundations. */
 function withMore(...paths: readonly string[]): FoundationsTexts {
   return { ...A_PACKAGE, entries: [...A_PACKAGE.entries, ...tracked(...paths)] };
+}
+
+/** A package developed with the names given, judged by the tools the validator gives. */
+function developedWith(path: string, devDependencies: object) {
+  const manifests = [manifest(path, { devDependencies })];
+  return checkFoundations({ ...LAWFUL, manifests }, { tools: THE_TOOLS, limits: LIMITS });
 }
 
 /** The lawful texts, and a manifest of the lower layer that lists the layer above it. */
@@ -183,7 +191,7 @@ describe('checkFoundations', () => {
     },
     {
       policy: 'what an element holds',
-      texts: withMore('lower/b/index.js'),
+      texts: withMore('lower/b/index.mts'),
       finding: { rule: 'foundations-interface-file', path: 'packages/foundations/lower/b' },
     },
     {
@@ -198,6 +206,11 @@ describe('checkFoundations', () => {
       policy: 'which folders are packages',
       texts: withMore('other/a.md'),
       finding: { rule: 'foundations-packages-are-the-list', path: 'packages/foundations/other' },
+    },
+    {
+      policy: 'which packages are registered',
+      texts: { ...A_PACKAGE, workspace: 'packages: [agent-tools]' },
+      finding: { rule: 'foundations-packages-are-the-list', path: 'packages/foundations/lower' },
     },
     {
       policy: 'how a package is linted',
@@ -247,6 +260,34 @@ describe('checkFoundations', () => {
     },
   ])('refuses a breach of the policy over $policy', ({ texts, finding }) => {
     expect(checkFoundations(texts, TERMS)).toStrictEqual([expect.objectContaining(finding)]);
+  });
+
+  it('holds the overrides to the tools it is given', () => {
+    const workspace = "overrides:\n  a-tool: 'npm:another@1'\n";
+    expect(checkFoundations({ ...LAWFUL, workspace }, TERMS)).toHaveLength(1);
+    expect(
+      checkFoundations(
+        { ...LAWFUL, workspace },
+        { tools: { every: [], testSupport: [] }, limits: LIMITS },
+      ),
+    ).toEqual(
+      expect.not.arrayContaining([expect.objectContaining({ path: 'pnpm-workspace.yaml' })]),
+    );
+  });
+
+  it('passes a package developed with the tools the validator gives, test-support with its own', () => {
+    const inEvery = {
+      '@oaknational/eslint-plugin-standards': 'workspace:^',
+      eslint: '^10.0.0',
+      typescript: '^6.0.0',
+      vitest: '^5.0.0',
+      '@stryker-mutator/core': '^9.0.0',
+    };
+    const helpers = { ...inEvery, '@oaknational/type-helpers': 'workspace:^' };
+    const supportPath = 'packages/foundations/test-support/package.json';
+    expect(developedWith(LOWER, inEvery)).toStrictEqual([]);
+    expect(developedWith(supportPath, helpers)).toStrictEqual([]);
+    expect(developedWith(LOWER, helpers)).toHaveLength(1);
   });
 
   it('answers a list that is not tracked with that alone, whatever else is wrong', () => {
