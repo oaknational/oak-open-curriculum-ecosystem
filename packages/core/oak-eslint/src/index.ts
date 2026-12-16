@@ -27,6 +27,9 @@ import { next } from './configs/next.js';
 export { createGraphBaseConfig } from './configs/base.js';
 export type { CreateGraphBaseConfigOptions } from './configs/base.js';
 
+export { createFoundationsWorkspaceConfig } from './configs/foundations.js';
+export type { CreateFoundationsWorkspaceConfigOptions } from './configs/foundations.js';
+
 export {
   defineConfigArray,
   createImportResolverSettings,

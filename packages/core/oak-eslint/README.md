@@ -81,6 +81,12 @@ updating all consumers silently breaks their boundary rules.
 | `react`       | React + React Hooks rules                                                                              |
 | `next`        | Extends `react` with Next.js recommended and core-web-vitals                                           |
 
+`createFoundationsWorkspaceConfig({ dir })` is the whole configuration of a workspace of the
+Capability Foundations: `strict` with smaller limits on size and complexity, rules of clarity, and inline configuration
+turned off. The limits and the rules are in
+[`foundations-rules.ts`](src/configs/foundations-rules.ts) and
+[`foundations-clarity-rules.ts`](src/configs/foundations-clarity-rules.ts).
+
 ### Restricted Type Patterns
 
 The `strict` config restricts 10 type-destroying patterns via
