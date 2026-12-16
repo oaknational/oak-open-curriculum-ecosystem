@@ -56,6 +56,7 @@ describe('a class', () => {
     `export class Late extends Error { override readonly name = 'Late'; readonly size = 1; }`,
     `export class Late extends Error { readonly at: number; constructor(message: string, at: number) { super(message); this.at = at; } }`,
     "export class Late extends Base { readonly kind = 'late'; }",
+    "import { Base as Kept } from '@oaknational/foundations-parts/kinds/index.js'; export class Late extends Kept { readonly kind = 'late'; }",
     'interface Sized { readonly size: number } export class Late extends Error implements Sized { readonly size = 1; }',
     'abstract class Own extends Error { abstract readonly kind: string; } export class Late extends Own { readonly kind = "late"; }',
   ])('passes when it is an Error: %s', passes);
@@ -63,6 +64,7 @@ describe('a class', () => {
   it.each([
     'export class Row {}',
     'export class Row extends Plain {}',
+    "import { Plain as Kept } from '@oaknational/foundations-parts/kinds/index.js'; export class Row extends Kept {}",
     'export class Late extends Error { size(): number { return 1; } }',
     'export class Late extends Error { clear(): void {} }',
     'export class Late extends Error { readonly size = half(1); }',

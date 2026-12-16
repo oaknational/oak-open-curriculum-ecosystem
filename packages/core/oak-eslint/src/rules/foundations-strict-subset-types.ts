@@ -5,7 +5,10 @@
 import type { ParserServicesWithTypeInformation, TSESTree } from '@typescript-eslint/utils';
 import ts from 'typescript';
 
-/** A file of a package of the foundations, in source or as its declarations are built. */
+/**
+ * A file of a package of the foundations, in source or as its declarations are built.
+ * An installed package is none: pnpm links it, and its path resolves outside this folder.
+ */
 const IN_THE_FOUNDATIONS = /\/packages\/foundations\//u;
 
 const NAMED_TYPES = new Set([
