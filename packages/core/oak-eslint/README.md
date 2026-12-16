@@ -89,6 +89,12 @@ turned off. The limits and the rules are in
 [`foundations-link.ts`](src/processors/foundations-link.ts), ends each report with the section of the foundations'
 README that says how it is mended.
 
+What a file there may import depends on its package's layer, so the configuration reads the foundations'
+[`layers.json`](../../foundations/layers.json). It refuses an import that reaches out of the file's folder, one of the
+file's own package, a Node built-in in a source file, and a read of the clock, the locale or chance there. The forms are
+in [`foundations-import-forms.ts`](src/configs/foundations-import-forms.ts) and
+[`foundations-reads.ts`](src/configs/foundations-reads.ts).
+
 ### Restricted Type Patterns
 
 The `strict` config restricts 10 type-destroying patterns via

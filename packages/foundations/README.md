@@ -12,6 +12,14 @@ A validator holds the layers. It runs in `pnpm check` and in CI, as `pnpm --filt
 | `foundations-entered-by-the-top-layer` | A package of the rest of the repository that lists any package of the foundations but the top layer's                                                                     | One way in: what is inside can change without changing any consumer                                                 |
 | `foundations-nothing-leaves`           | A dependency on anything outside the foundations, a development tool that is not on the closed list, and a dependency on `test-support` or `proofs` where none is allowed | Independence: the foundations rest on nothing but the language                                                      |
 
+The lint of each package holds what a manifest does not show: what a file imports, and what it reads. It reports in the editor, in `pnpm lint` and in CI, with the same links:
+
+| Rule                                 | What it refuses                                                                                                                                     | What it protects                                                                              |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `foundations-one-interface-a-folder` | An import by a path, but for a file of the same folder and the interface of a folder directly inside it; and in a test, every path but `./index.js` | One way into each folder: nothing reaches beside it, past an interface or into its own parent |
+| `foundations-divisions-stay-apart`   | In a layer or in `test-support`, an import of the file's own package                                                                                | That no element of a layer rests on another, so a division of a layer never hides a layer     |
+| `foundations-nothing-leaves`         | In a source file of a layer or of `test-support`, an import of a Node built-in, and a read of the clock, the locale or chance                       | Independence, as above                                                                        |
+
 ## The layers and their packages
 
 [`layers.json`](layers.json) names the layers from the bottom up, and is the one place their order is stated. A layer is named for what its elements know. One question places an element: what is the most specific thing its contract names?
@@ -30,6 +38,8 @@ Two packages are no layer. `@oaknational/foundations-test-support`, in `test-sup
 A package has one manifest, at its root. The validator refuses a `package.json` anywhere else under this folder (`foundations-packages-are-the-list`), because no rule of the layers would judge it. Remove it: what its folder holds is an element of the package around it, or belongs in a package of its own that the list names.
 
 A new layer is a new name at its place in the list and a new package. It renames nothing.
+
+The lint configuration reads the same list, to know which layer a package is and which layer is the top. A package in a folder the list does not name cannot be linted: the configuration stops with the reason.
 
 ## When the gate refuses an import
 
@@ -75,7 +85,15 @@ The foundations rest on nothing but the language. This is what each manifest may
 
 **The tools are one closed list**, the constant `TOOLS` of [`validate-foundations-workspace-shape.ts`](../../agent-tools/src/validators/foundations-workspace-shape/validate-foundations-workspace-shape.ts): what lints, compiles, builds, tests and mutates a package. A tool joins it with its reason, in the pull request that first needs it.
 
+**A source file reads nothing of its host.** In a layer and in `test-support` it imports no Node built-in. It does not read the clock or the locale (`Date`, `Intl`), or chance (`Math.random`): an answer made from one of them is not made from the arguments alone, and no test can hold it still. Take the value as a parameter, and let the caller read it.
+
 **No tool rests on a foundation.** Some of the tools are packages of this repository. If one of them came to depend on a foundation, itself or through a package it lists, the foundation could not be built before its tool, nor the tool before the foundation. So the validator follows what those packages list, and refuses a tool that reaches a package of the foundations. The message gives the chain of names that leads there. Remove the dependency from the tool.
+
+## A layer divided
+
+Within a layer, nothing is more general than anything else. So no element imports another element of its own layer, and no part of `test-support` imports another part. That holds in a layer whose elements all sit at its root, and it holds between the folders of a layer that has been divided by idea: dividing a layer makes nothing lawful that was refused before.
+
+The lint refuses an import of a file's own package by its name, which is how one element of a layer would reach another. When one element needs another, one of the two belongs to another layer. Ask of each what the most specific thing is that its contract names, and place it by the answer. If both name the same thing, look for a smaller complete unit that both could be built from, and draw it out beneath them.
 
 ## What the checker reads
 

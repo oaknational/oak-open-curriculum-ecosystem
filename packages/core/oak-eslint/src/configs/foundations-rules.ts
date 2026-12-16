@@ -12,10 +12,16 @@ import type { Linter } from 'eslint';
 import { foundationsLinkProcessor } from '../processors/foundations-link.js';
 import { testRules } from '../test-rules.js';
 import { clarityRules } from './foundations-clarity-rules.js';
+import type { FoundationsFolder } from './foundations-folder.js';
+import { importForms } from './foundations-import-forms.js';
+import { hostReadRules } from './foundations-reads.js';
 import { sizeRules } from './foundations-size-rules.js';
 import { strict } from './strict.js';
 
 const TEST_FILES = ['**/*.test.ts'];
+
+/** The files at a package's root, which configure its tools: it holds no source there. */
+const ROOT_FILES = ['*'];
 
 /** No comment quiets the compiler, with a description or without one. */
 const NO_COMPILER_COMMENTS = {
@@ -29,8 +35,13 @@ const NO_COMPILER_COMMENTS = {
 const TEST_REFUSALS = {
   'no-restricted-syntax': testRules['no-restricted-syntax'],
   'no-restricted-properties': testRules['no-restricted-properties'],
-  'no-restricted-imports': testRules['no-restricted-imports'],
 } as const;
+
+export interface FoundationsRuleBlocksInput {
+  readonly folder: FoundationsFolder;
+  /** The names of Node's own modules, without their prefix. */
+  readonly builtinModules: readonly string[];
+}
 
 /**
  * Every rule a workspace of the Capability Foundations is linted by, composed
@@ -40,13 +51,21 @@ const TEST_REFUSALS = {
  *
  * @returns The blocks in order; a later entry of a rule replaces an earlier one.
  */
-export function foundationsRuleBlocks(): TSESLint.FlatConfig.ConfigArray {
+export function foundationsRuleBlocks(
+  input: FoundationsRuleBlocksInput,
+): TSESLint.FlatConfig.ConfigArray {
+  const imports = importForms(input.folder, input.builtinModules);
+  const hostReads = input.folder.kind === 'proofs' ? {} : hostReadRules;
+
   return [
     {
       ignores: ['dist/', 'coverage/', 'reports/', '.turbo/', '.stryker-tmp/', 'node_modules/'],
     },
     ...strict,
-    { files: TEST_FILES, rules: TEST_REFUSALS },
+    {
+      files: TEST_FILES,
+      rules: { ...TEST_REFUSALS, 'no-restricted-imports': ['error', imports.test] },
+    },
     {
       linterOptions: { noInlineConfig: true },
       processor: foundationsLinkProcessor,
@@ -55,6 +74,7 @@ export function foundationsRuleBlocks(): TSESLint.FlatConfig.ConfigArray {
     {
       ignores: TEST_FILES,
       rules: {
+        'no-restricted-imports': ['error', imports.configuration],
         '@typescript-eslint/no-magic-numbers': [
           'error',
           {
@@ -65,6 +85,10 @@ export function foundationsRuleBlocks(): TSESLint.FlatConfig.ConfigArray {
           },
         ],
       },
+    },
+    {
+      ignores: [...TEST_FILES, ...ROOT_FILES],
+      rules: { 'no-restricted-imports': ['error', imports.source], ...hostReads },
     },
   ];
 }
