@@ -7,7 +7,11 @@ import { describe, expect, it } from 'vitest';
 
 import { checkFoundations, formatFinding, type FoundationsTexts } from './foundations-gate.js';
 
-const TOOLS = { every: ['a-tool'], testSupport: ['a-helper-tool'] };
+/** The tools are the test's own; the limits are those the validator holds the foundations to. */
+const TERMS = {
+  tools: { every: ['a-tool'], testSupport: ['a-helper-tool'] },
+  limits: { typescriptFiles: 5, files: 7, folders: 7 },
+};
 
 /** Each rule, with the link its finding is printed with and the heading that link names. */
 const RULES = [
@@ -25,6 +29,26 @@ const RULES = [
     rule: 'foundations-nothing-leaves',
     link: 'packages/foundations/README.md#nothing-leaves',
     heading: '## Nothing leaves',
+  },
+  {
+    rule: 'foundations-folder-at-its-limit',
+    link: 'packages/foundations/README.md#a-folder-at-its-limit',
+    heading: '## A folder at its limit',
+  },
+  {
+    rule: 'foundations-interface-file',
+    link: 'packages/foundations/README.md#one-interface-a-folder',
+    heading: '## One interface a folder',
+  },
+  {
+    rule: 'foundations-where-an-element-sits',
+    link: 'packages/foundations/README.md#where-an-element-sits',
+    heading: '## Where an element sits',
+  },
+  {
+    rule: 'foundations-one-configuration',
+    link: 'packages/foundations/README.md#one-configuration-for-every-package',
+    heading: '## One configuration for every package',
   },
   {
     rule: 'foundations-packages-are-the-list',
@@ -55,6 +79,11 @@ function manifest(path: string, fields: object) {
   return { path, content: JSON.stringify(fields) };
 }
 
+/** Paths under `packages/foundations`, as tracked files. */
+function tracked(...paths: readonly string[]) {
+  return paths.map((path) => ({ path: `packages/foundations/${path}`, mode: '100644' }));
+}
+
 /** Texts that break no rule: a list, a README, and a manifest of each kind that has its place. */
 const LAWFUL: FoundationsTexts = {
   layers: '["lower", "upper"]',
@@ -74,11 +103,59 @@ const LAWFUL: FoundationsTexts = {
     }),
   ],
   sources: [{ path: SOURCE, content: `'${README}#the-top-layer'` }],
+  configurations: [],
+  workspace: "overrides:\n  a-package: '1.0.0'\n",
   entries: [
     { path: LIST, mode: '100644' },
     { path: 'a-link', mode: '120000' },
   ],
 };
+
+/** The elements of a package at every limit, the first of them with a part. */
+const ELEMENTS = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
+const CONFIGURATION = {
+  path: 'packages/foundations/lower/eslint.config.ts',
+  content:
+    "import { createFoundationsWorkspaceConfig } from '@oaknational/eslint-plugin-standards';\n\n" +
+    'export default createFoundationsWorkspaceConfig({ dir: import.meta.dirname });\n',
+};
+const A_PACKAGE: FoundationsTexts = {
+  ...LAWFUL,
+  manifests: [
+    manifest(LOWER, {
+      name: '@oaknational/foundations-lower',
+      workspaceClass: 'capability-foundations',
+      exports: Object.fromEntries(
+        ELEMENTS.map((name) => [
+          `./${name}`,
+          { types: `./dist/${name}/index.d.ts`, import: `./dist/${name}/index.js` },
+        ]),
+      ),
+      scripts: { lint: 'eslint --max-warnings 0 .' },
+    }),
+  ],
+  configurations: [CONFIGURATION],
+  entries: tracked(
+    'layers.json',
+    'README.md',
+    'lower/package.json',
+    'lower/README.md',
+    'lower/eslint.config.ts',
+    'lower/vitest.config.ts',
+    'lower/tsconfig.json',
+    'lower/tsconfig.build.json',
+    'lower/stryker.config.json',
+    ...[...ELEMENTS, 'a/a-part'].flatMap((name) => [
+      `lower/${name}/index.ts`,
+      `lower/${name}/index.unit.test.ts`,
+    ]),
+  ),
+};
+
+/** That package, with more tracked under the foundations. */
+function withMore(...paths: readonly string[]): FoundationsTexts {
+  return { ...A_PACKAGE, entries: [...A_PACKAGE.entries, ...tracked(...paths)] };
+}
 
 /** The lawful texts, and a manifest of the lower layer that lists the layer above it. */
 const WITH_A_BREACH: FoundationsTexts = {
@@ -91,7 +168,44 @@ const WITH_A_BREACH: FoundationsTexts = {
 
 describe('checkFoundations', () => {
   it('finds nothing in texts that break no rule', () => {
-    expect(checkFoundations(LAWFUL, TOOLS)).toStrictEqual([]);
+    expect(checkFoundations(LAWFUL, TERMS)).toStrictEqual([]);
+  });
+
+  it('finds nothing in a package at every limit, its elements exported and one in parts', () => {
+    expect(checkFoundations(A_PACKAGE, TERMS)).toStrictEqual([]);
+  });
+
+  it.each([
+    {
+      policy: 'how much a folder holds',
+      texts: withMore('lower/one-more.json'),
+      finding: { rule: 'foundations-folder-at-its-limit', path: 'packages/foundations/lower' },
+    },
+    {
+      policy: 'what an element holds',
+      texts: withMore('lower/b/index.js'),
+      finding: { rule: 'foundations-interface-file', path: 'packages/foundations/lower/b' },
+    },
+    {
+      policy: 'what a package exports',
+      texts: {
+        ...A_PACKAGE,
+        entries: A_PACKAGE.entries.filter(({ path }) => !path.includes('/lower/g/')),
+      },
+      finding: { rule: 'foundations-interface-file', path: LOWER },
+    },
+    {
+      policy: 'which folders are packages',
+      texts: withMore('other/a.md'),
+      finding: { rule: 'foundations-packages-are-the-list', path: 'packages/foundations/other' },
+    },
+    {
+      policy: 'how a package is linted',
+      texts: { ...A_PACKAGE, configurations: [] },
+      finding: { rule: 'foundations-one-configuration', path: CONFIGURATION.path },
+    },
+  ])('refuses a breach in that package of the policy over $policy', ({ texts, finding }) => {
+    expect(checkFoundations(texts, TERMS)).toStrictEqual([expect.objectContaining(finding)]);
   });
 
   it.each([
@@ -126,18 +240,23 @@ describe('checkFoundations', () => {
       texts: { ...LAWFUL, entries: [{ path: 'packages/foundations/lower', mode: '120000' }] },
       finding: { rule: 'foundations-read-whole', path: 'packages/foundations/lower' },
     },
+    {
+      policy: 'the overrides',
+      texts: { ...LAWFUL, workspace: "overrides:\n  '@oaknational/foundations': '1.0.0'\n" },
+      finding: { rule: 'foundations-read-whole', path: 'pnpm-workspace.yaml' },
+    },
   ])('refuses a breach of the policy over $policy', ({ texts, finding }) => {
-    expect(checkFoundations(texts, TOOLS)).toStrictEqual([expect.objectContaining(finding)]);
+    expect(checkFoundations(texts, TERMS)).toStrictEqual([expect.objectContaining(finding)]);
   });
 
   it('answers a list that is not tracked with that alone, whatever else is wrong', () => {
-    expect(checkFoundations({ ...WITH_A_BREACH, layers: undefined }, TOOLS)).toStrictEqual([
+    expect(checkFoundations({ ...WITH_A_BREACH, layers: undefined }, TERMS)).toStrictEqual([
       { ...NOT_TRACKED, path: LIST },
     ]);
   });
 
   it('answers a list it refuses with that alone, and says why', () => {
-    expect(checkFoundations({ ...WITH_A_BREACH, layers: '[]' }, TOOLS)).toStrictEqual([
+    expect(checkFoundations({ ...WITH_A_BREACH, layers: '[]' }, TERMS)).toStrictEqual([
       {
         rule: 'foundations-read-whole',
         path: LIST,
@@ -148,7 +267,7 @@ describe('checkFoundations', () => {
   });
 
   it('answers a README that is not tracked once, reads no link, and judges the rest', () => {
-    const findings = checkFoundations({ ...WITH_A_BREACH, readme: undefined }, TOOLS);
+    const findings = checkFoundations({ ...WITH_A_BREACH, readme: undefined }, TERMS);
     expect(findings).toHaveLength(2);
     expect(findings).toContainEqual({ ...NOT_TRACKED, path: README });
     expect(findings).toContainEqual(
@@ -164,7 +283,7 @@ describe('formatFinding', () => {
       const printed = formatFinding({ rule, path: 'a/path', what: 'is wrong.', cure: 'Mend it.' });
       expect(printed).toBe(`${rule}: a/path is wrong.\n  Mend it. How: ${link}`);
       const sources = [{ path: SOURCE, content: printed }];
-      expect(checkFoundations({ ...LAWFUL, sources }, TOOLS)).toStrictEqual([]);
+      expect(checkFoundations({ ...LAWFUL, sources }, TERMS)).toStrictEqual([]);
     },
   );
 });

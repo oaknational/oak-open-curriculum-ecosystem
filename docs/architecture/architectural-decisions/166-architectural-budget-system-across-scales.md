@@ -54,14 +54,14 @@ delete, generate, or route an owner-visible follow-up.
 
 The system covers these scales:
 
-| Scale            | Canonical owner                                            | Current enforcement                                                                                      | Overrun meaning                               | Required response                                         |
-| ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------------- | --------------------------------------------------------- |
-| Function         | ESLint shared config                                       | Blocking lint                                                                                            | One function owns too many decisions          | Extract named, tested responsibilities                    |
-| File             | ESLint shared config                                       | Blocking lint                                                                                            | One module owns too much behaviour            | Split by responsibility with clear exports                |
-| Directory        | Repository validator framework (see §Amendment 2026-09-14) | Planned: a blocking validator for the Reliable Atoms workspace class, not yet landed; no check elsewhere | One intra-layer area may hide sub-domains     | Extract cohesive intra-layer directories                  |
-| Workspace        | ADR-154 and workspace audit                                | Visible now, future enforcement                                                                          | One workspace may host multiple layers        | Split by layer, move code down, or thin the leaf          |
-| Package API      | Package manifests and boundary checks                      | Future enforcement candidate                                                                             | Public surface may hide coupling or internals | Narrow `exports`; remove deep imports and proxy barrels   |
-| Dependency graph | ADR-041 and dependency-cruiser                             | Blocking graph checks                                                                                    | Direction, cycle, or orphan invariant failed  | Remove the edge, cycle, orphan, or wrong layer dependency |
+| Scale            | Canonical owner                                            | Current enforcement                                                                                                                                                            | Overrun meaning                               | Required response                                         |
+| ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------- | --------------------------------------------------------- |
+| Function         | ESLint shared config                                       | Blocking lint                                                                                                                                                                  | One function owns too many decisions          | Extract named, tested responsibilities                    |
+| File             | ESLint shared config                                       | Blocking lint                                                                                                                                                                  | One module owns too much behaviour            | Split by responsibility with clear exports                |
+| Directory        | Repository validator framework (see §Amendment 2026-09-14) | Blocking validator for the Capability Foundations workspace class (`validate-foundations-workspace-shape`, §Amendment 2026-12-16); no check elsewhere                          | One intra-layer area may hide sub-domains     | Extract cohesive intra-layer directories                  |
+| Workspace        | ADR-154 and workspace audit                                | Visible now, future enforcement                                                                                                                                                | One workspace may host multiple layers        | Split by layer, move code down, or thin the leaf          |
+| Package API      | Package manifests and boundary checks                      | Blocking validator for the Capability Foundations workspace class: `exports` is exactly the package's elements (§Amendment 2026-12-16); future enforcement candidate elsewhere | Public surface may hide coupling or internals | Narrow `exports`; remove deep imports and proxy barrels   |
+| Dependency graph | ADR-041 and dependency-cruiser                             | Blocking graph checks                                                                                                                                                          | Direction, cycle, or orphan invariant failed  | Remove the edge, cycle, orphan, or wrong layer dependency |
 
 Directory decomposition is only an intra-layer response. It never satisfies
 framework/consumer separation, lifecycle separation, or context-specificity
@@ -156,14 +156,14 @@ are not acceptable terminal states.
 
 ## Implementation Status
 
-| Surface                       | Status                                                                                                                                                                  | Owner                                                               |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Concept and vocabulary        | Accepted in this ADR                                                                                                                                                    | Architecture doctrine                                               |
-| Directory-cardinality rollout | Blocking validator for the Reliable Atoms workspace class, planned in that programme's delivery node; the estate-wide report-only signal remains an unratified proposal | Reliable Atoms programme (class); architecture doctrine (elsewhere) |
-| Workspace layer matrix        | Queued audit                                                                                                                                                            | Architecture and infrastructure                                     |
-| Visibility layer              | Strategic future plan                                                                                                                                                   | Architecture and infrastructure                                     |
-| Enforcement layer             | Strategic future plan                                                                                                                                                   | Architecture and infrastructure                                     |
-| Quality-gate matrix           | Not changed by this ADR                                                                                                                                                 | ADR-121 and build-system docs                                       |
+| Surface                       | Status                                                                                                                                                                 | Owner                                                               |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Concept and vocabulary        | Accepted in this ADR                                                                                                                                                   | Architecture doctrine                                               |
+| Directory-cardinality rollout | Blocking validator for the Capability Foundations workspace class, in force (§Amendment 2026-12-16); the estate-wide report-only signal remains an unratified proposal | Reliable Atoms programme (class); architecture doctrine (elsewhere) |
+| Workspace layer matrix        | Queued audit                                                                                                                                                           | Architecture and infrastructure                                     |
+| Visibility layer              | Strategic future plan                                                                                                                                                  | Architecture and infrastructure                                     |
+| Enforcement layer             | Strategic future plan                                                                                                                                                  | Architecture and infrastructure                                     |
+| Quality-gate matrix           | Not changed by this ADR                                                                                                                                                | ADR-121 and build-system docs                                       |
 
 ## Amendment — 2026-09-14 (owner-ruled): class-scoped budgets and the directory scale's instrument
 
@@ -182,7 +182,7 @@ programme-side consequence):
    condition that retirement wait for replacement-equivalence proof no longer
    applies.
 2. **A budget may bind at a stricter value for a declared workspace
-   class.** Workspaces that hold Reliable Atoms declare the class on their
+   class.** Workspaces that hold Capability Foundations declare the class on their
    manifest (declared membership, never a name or path pattern); inside the
    class the directory budget is blocking, and the function-, file- and
    clarity-scale budgets bind at stricter values than the estate's strict
@@ -200,3 +200,17 @@ programme-side consequence):
    its non-fit is recorded as its own fact. §Anti-Gaming Rules bind inside
    the class in full — a breach is cured by reshaping or by a recorded
    edge case routed to the owner, never by an exemption or a raised value.
+
+## Amendment — 2026-12-16: the class's placement and its validator
+
+The class of the amendment above is named `capability-foundations`, as ADR-230
+names it. Membership stays declared on the manifest (`workspaceClass`). ADR-041
+places the class's workspaces under `packages/foundations` (its amendment of
+2026-12-16), and the repository validator
+`validate-foundations-workspace-shape`, in `pnpm repo-validators:check`, holds
+that placement and the declaration to each other.
+`packages/foundations/layers.json` names and orders the class's layers. The
+class's directory budget is in force, held by that validator, and so is its
+package API: each package exports its elements and nothing else.
+[`packages/foundations/README.md`](../../../packages/foundations/README.md)
+says how each refusal is mended.

@@ -9,12 +9,15 @@
  * the filesystem work and the cruise invocation.
  */
 
-import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
+import { unwrapOrThrow } from '@oaknational/result';
 import { cruise } from 'dependency-cruiser';
 import extractDepcruiseConfig from 'dependency-cruiser/config-utl/extract-depcruise-config';
+
+import { parseLayers } from '../../src/validators/foundations-workspace-shape/foundations-layers.js';
 
 export interface DepcruiseFixture {
   readonly dir: string;
@@ -38,6 +41,16 @@ export function makeDepcruiseFixture(prefix: string): DepcruiseFixture {
       rmSync(dir, { recursive: true, force: true });
     },
   };
+}
+
+/**
+ * The folder of the foundations' top layer, from the repository's own list of
+ * layers: the list the rule under test reads, so no fixture names a layer.
+ */
+export function topLayerFolder(repoRoot: string): string {
+  const list = readFileSync(path.join(repoRoot, 'packages/foundations/layers.json'), 'utf8');
+  const top = unwrapOrThrow(parseLayers(list)).names.at(-1);
+  return `packages/foundations/${String(top)}`;
 }
 
 /** One reported violation, as the assertions consume it. */

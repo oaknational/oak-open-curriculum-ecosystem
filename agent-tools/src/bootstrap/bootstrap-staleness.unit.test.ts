@@ -6,7 +6,7 @@ import {
   workspaceDepDistIsStale,
   type WorkspaceDepDirEntry,
   type WorkspaceDepFsIo,
-} from './bootstrap-helpers.js';
+} from './bootstrap-staleness.js';
 
 /**
  * Describes the bootstrap's rebuild decision. `buildWorkspaceDep` must rebuild a
@@ -18,7 +18,7 @@ import {
  * class).
  *
  * The filesystem seam is faked with an in-memory directory tree so the decision
- * and its recursive `src` walk are described as pure functions over mtimes
+ * and its recursive source walk are described as pure functions over mtimes
  * (ADR-078) rather than raced against real write timing.
  */
 
@@ -114,8 +114,67 @@ describe('workspaceDepDistIsStale', () => {
     expect(workspaceDepDistIsStale(DEP_DIR, LEAF_ARTIFACTS, io)).toBe(false);
   });
 
-  it('is not stale when the src directory is absent entirely', () => {
+  it('is not stale when a package with no src directory holds nothing else either', () => {
     const io = fakeIo({ fileMtimes: { [DIST_JS]: 150, [DIST_DTS]: 150 }, dirEntries: {} });
+
+    expect(workspaceDepDistIsStale(DEP_DIR, LEAF_ARTIFACTS, io)).toBe(false);
+  });
+
+  it.each([
+    { elementMs: 200, isStale: true },
+    { elementMs: 100, isStale: false },
+  ])(
+    'reads the folders at the root of a package that has no src directory: $elementMs',
+    ({ elementMs, isStale }) => {
+      const elementDir = path.join(DEP_DIR, 'an-element');
+      const io = fakeIo({
+        fileMtimes: {
+          [DIST_JS]: 150,
+          [DIST_DTS]: 150,
+          [path.join(elementDir, 'index.ts')]: elementMs,
+        },
+        dirEntries: { [DEP_DIR]: [dir('an-element')], [elementDir]: [file('index.ts')] },
+      });
+
+      expect(workspaceDepDistIsStale(DEP_DIR, LEAF_ARTIFACTS, io)).toBe(isStale);
+    },
+  );
+
+  it.each(['dist', 'node_modules', '.turbo', 'coverage', 'reports', '.stryker-tmp'])(
+    'passes over %s at the root of such a package, and not the same name further down',
+    (name) => {
+      const atTheRoot = path.join(DEP_DIR, name);
+      const elementDir = path.join(DEP_DIR, 'an-element');
+      const furtherDown = path.join(elementDir, name);
+      const fileMtimes = {
+        [DIST_JS]: 150,
+        [DIST_DTS]: 150,
+        [path.join(atTheRoot, 'a.js')]: 200,
+        [path.join(furtherDown, 'a.js')]: 200,
+      };
+      const inside = { [atTheRoot]: [file('a.js')], [furtherDown]: [file('a.js')] };
+
+      const written = fakeIo({ fileMtimes, dirEntries: { ...inside, [DEP_DIR]: [dir(name)] } });
+      expect(workspaceDepDistIsStale(DEP_DIR, LEAF_ARTIFACTS, written)).toBe(false);
+
+      const source = fakeIo({
+        fileMtimes,
+        dirEntries: { ...inside, [DEP_DIR]: [dir('an-element')], [elementDir]: [dir(name)] },
+      });
+      expect(workspaceDepDistIsStale(DEP_DIR, LEAF_ARTIFACTS, source)).toBe(true);
+    },
+  );
+
+  it('does not read the rest of a package that has a src directory', () => {
+    const io = fakeIo({
+      fileMtimes: {
+        [DIST_JS]: 150,
+        [DIST_DTS]: 150,
+        [SRC_INDEX]: 100,
+        [path.join(DEP_DIR, 'README.md')]: 200,
+      },
+      dirEntries: { [DEP_DIR]: [dir('src'), file('README.md')], [SRC_DIR]: [file('index.ts')] },
+    });
 
     expect(workspaceDepDistIsStale(DEP_DIR, LEAF_ARTIFACTS, io)).toBe(false);
   });
@@ -131,19 +190,22 @@ describe('workspaceDepDistIsStale', () => {
     expect(workspaceDepDistIsStale(DEP_DIR, LEAF_ARTIFACTS, io)).toBe(false);
   });
 
-  it('is stale when only a build-config input changed (the warm-pull build-config case)', () => {
-    const io = fakeIo({
-      fileMtimes: {
-        [DIST_JS]: 150,
-        [DIST_DTS]: 150,
-        [SRC_INDEX]: 100,
-        [path.join(DEP_DIR, 'tsup.config.ts')]: 200,
-      },
-      dirEntries: { [SRC_DIR]: [file('index.ts')] },
-    });
+  it.each(['package.json', 'tsup.config.ts', 'tsconfig.build.json'])(
+    'is stale when only %s changed (the warm-pull build-config case)',
+    (input) => {
+      const io = fakeIo({
+        fileMtimes: {
+          [DIST_JS]: 150,
+          [DIST_DTS]: 150,
+          [SRC_INDEX]: 100,
+          [path.join(DEP_DIR, input)]: 200,
+        },
+        dirEntries: { [SRC_DIR]: [file('index.ts')] },
+      });
 
-    expect(workspaceDepDistIsStale(DEP_DIR, LEAF_ARTIFACTS, io)).toBe(true);
-  });
+      expect(workspaceDepDistIsStale(DEP_DIR, LEAF_ARTIFACTS, io)).toBe(true);
+    },
+  );
 
   it('skips when the build-config inputs are older than the built dist', () => {
     const io = fakeIo({

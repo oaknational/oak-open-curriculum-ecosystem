@@ -84,6 +84,18 @@ export function readManifest({ content }: ScanFile): Result<ManifestReading, Err
   return map(readEntries(manifest), (entries) => ({ name, listed: listedNames(entries) }));
 }
 
+/**
+ * A manifest as the object its text gives, for a policy that reads one field.
+ *
+ * @param text - The manifest's text.
+ * @returns The object, or `undefined` for a text that is none. {@link readManifest}
+ * says why, and the policy over what manifests list reports it.
+ */
+export function manifestObject(text: string): JsonObject | undefined {
+  const parsed = parseJsonTextResult(text, 'Its text');
+  return parsed.ok && isJsonObject(parsed.value) ? parsed.value : undefined;
+}
+
 /** Every name in every dependency field, field by field. */
 function readEntries(manifest: JsonObject): Result<readonly Entry[], Error> {
   const entries: Entry[] = [];

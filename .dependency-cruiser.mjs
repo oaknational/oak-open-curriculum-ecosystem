@@ -1,3 +1,21 @@
+import { readFileSync } from 'node:fs';
+
+/**
+ * The folder of the foundations' top layer: the last name of their list. A list
+ * that gives none fails the load, so the rule that needs it is never absent.
+ *
+ * @returns {string} The folder's name.
+ */
+function topLayerFolder() {
+  const list = new URL('./packages/foundations/layers.json', import.meta.url);
+  const layers = JSON.parse(readFileSync(list, 'utf8'));
+  const top = Array.isArray(layers) ? layers.at(-1) : undefined;
+  if (typeof top !== 'string' || top === '') {
+    throw new Error('packages/foundations/layers.json does not end with the name of a layer.');
+  }
+  return top;
+}
+
 /** @type {import('dependency-cruiser').IConfiguration} */
 export default {
   forbidden: [
@@ -122,6 +140,21 @@ export default {
       },
       to: {
         path: '^apps/',
+      },
+    },
+    {
+      name: 'foundations-entered-by-the-top-layer',
+      severity: 'error',
+      comment:
+        "The only external interface of the foundations is the top layer's package. Import a " +
+        'public face by its subpath of @oaknational/foundations. ' +
+        'How: packages/foundations/README.md#the-top-layer',
+      from: {
+        pathNot: '^packages/foundations/',
+      },
+      to: {
+        path: '^packages/foundations/',
+        pathNot: `^packages/foundations/${topLayerFolder()}/dist/`,
       },
     },
     {

@@ -1,7 +1,7 @@
 /**
  * The gate of the foundations: every policy over their list, their README, the
- * repository's manifests and what git tracks, run together, and how a finding
- * is printed.
+ * repository's manifests and overrides, and what git tracks, run together, and
+ * how a finding is printed.
  *
  * @remarks
  * Pure: the texts and the tools are handed in. The policies take the order of
@@ -15,10 +15,15 @@ import { err, mapErr, type Result } from '@oaknational/result';
 import { type TrackedEntry } from '../../core/tracked-entries.js';
 import { type ScanFile } from '../../core/tracked-file-scan.js';
 
+import { checkExports } from './foundations-exports-rule.js';
 import { type Finding, type FoundationsRule } from './foundations-findings.js';
 import { FOUNDATIONS_FOLDER, parseLayers, type FoundationsLayers } from './foundations-layers.js';
 import { checkManifests } from './foundations-manifest-rules.js';
+import { checkOneConfiguration } from './foundations-one-configuration.js';
+import { checkOverrides } from './foundations-overrides.js';
+import { checkPackages } from './foundations-package-rules.js';
 import { checkLinks, checkTrackedAsFiles } from './foundations-read-whole.js';
+import { checkShape, type FolderLimits } from './foundations-shape-rules.js';
 import { checkToolsRestOnNoFoundation, type FoundationsTools } from './foundations-tools.js';
 
 /** The list of the layers, from the repository's root. */
@@ -36,8 +41,13 @@ const LINKS: Readonly<Record<FoundationsRule, string>> = {
     'packages/foundations/README.md#when-the-gate-refuses-an-import',
   'foundations-entered-by-the-top-layer': 'packages/foundations/README.md#the-top-layer',
   'foundations-nothing-leaves': 'packages/foundations/README.md#nothing-leaves',
+  'foundations-folder-at-its-limit': 'packages/foundations/README.md#a-folder-at-its-limit',
+  'foundations-interface-file': 'packages/foundations/README.md#one-interface-a-folder',
+  'foundations-where-an-element-sits': 'packages/foundations/README.md#where-an-element-sits',
   'foundations-packages-are-the-list':
     'packages/foundations/README.md#the-layers-and-their-packages',
+  'foundations-one-configuration':
+    'packages/foundations/README.md#one-configuration-for-every-package',
   'foundations-read-whole': 'packages/foundations/README.md#what-the-checker-reads',
 };
 
@@ -49,33 +59,51 @@ export interface FoundationsTexts {
   readonly readme: string | undefined;
   /** Every tracked `package.json`. */
   readonly manifests: readonly ScanFile[];
+  /** The lint configuration at the root of each package that has one. */
+  readonly configurations: readonly ScanFile[];
   /** The sources whose links to the README are read. */
   readonly sources: readonly ScanFile[];
+  /** The text of the workspace file, whose overrides are read. */
+  readonly workspace: string;
   /** Every tracked entry. */
   readonly entries: readonly TrackedEntry[];
+}
+
+/** What the gate holds the foundations to that their own list does not say. */
+export interface FoundationsTerms {
+  /** The closed list of tools. */
+  readonly tools: FoundationsTools;
+  /** The most a folder holds. */
+  readonly limits: FolderLimits;
 }
 
 /**
  * Judge the foundations by every policy.
  *
  * @param texts - What was read from the repository.
- * @param tools - The closed list of tools.
+ * @param terms - The closed list of tools, and the limits of a folder.
  * @returns Every finding. A list of layers that is missing or refused gives its
  * one finding and no other; a missing README gives its own, and no link is read.
  */
 export function checkFoundations(
   texts: FoundationsTexts,
-  tools: FoundationsTools,
+  { tools, limits }: FoundationsTerms,
 ): readonly Finding[] {
   const layers = readLayers(texts.layers);
   if (!layers.ok) {
     return [layers.error];
   }
+  const { entries, manifests, configurations } = texts;
   return [
     ...checkReadme(texts),
-    ...checkTrackedAsFiles(texts.entries),
-    ...checkManifests(layers.value, tools, texts.manifests),
-    ...checkToolsRestOnNoFoundation(tools, texts.manifests),
+    ...checkTrackedAsFiles(entries),
+    ...checkManifests(layers.value, tools, manifests),
+    ...checkToolsRestOnNoFoundation(tools, manifests),
+    ...checkOverrides(texts.workspace),
+    ...checkPackages(layers.value, entries, manifests),
+    ...checkOneConfiguration(layers.value, entries, manifests, configurations),
+    ...checkShape(layers.value, limits, entries),
+    ...checkExports(layers.value, entries, manifests),
   ];
 }
 

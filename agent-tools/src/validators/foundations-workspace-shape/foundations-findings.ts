@@ -10,7 +10,11 @@ export type FoundationsRule =
   | 'foundations-layers-import-downward'
   | 'foundations-entered-by-the-top-layer'
   | 'foundations-nothing-leaves'
+  | 'foundations-folder-at-its-limit'
+  | 'foundations-interface-file'
+  | 'foundations-where-an-element-sits'
   | 'foundations-packages-are-the-list'
+  | 'foundations-one-configuration'
   | 'foundations-read-whole';
 
 /** One breach of one rule, at one path. */

@@ -1,7 +1,7 @@
 /**
  * Production filesystem binding for the `WorkspaceDepFsIo` seam consumed by
  * `workspaceDepDistIsStale`. Kept as its own module — mirroring
- * `watcher-staleness-io.ts` — so the staleness decision and its recursive `src`
+ * `watcher-staleness-io.ts` — so the staleness decision and its recursive source
  * walk stay pure, unit-tested functions while the real `node:fs` reads live at a
  * single thin boundary (ADR-078). Every member here is a direct `node:fs` wire
  * with no branching logic of its own, so there is nothing to describe with a
@@ -11,7 +11,7 @@
  */
 import { existsSync, readdirSync, statSync } from 'node:fs';
 
-import { type WorkspaceDepDirEntry, type WorkspaceDepFsIo } from './bootstrap-helpers.js';
+import { type WorkspaceDepDirEntry, type WorkspaceDepFsIo } from './bootstrap-staleness.js';
 
 /**
  * The real-filesystem `WorkspaceDepFsIo`. `statMtimeMs` returns `'missing'` for
@@ -24,9 +24,9 @@ import { type WorkspaceDepDirEntry, type WorkspaceDepFsIo } from './bootstrap-he
  * prefers to rebuild over crashing the install, so absence, a list/stat race,
  * and access failure (`EACCES`/`ELOOP`) all mean "rebuild". A single guarded
  * `statSync` — rather than an `existsSync` gate followed by `statSync` — closes
- * the TOCTOU window the recursive `src` walk would otherwise widen (the tree may
+ * the TOCTOU window the recursive source walk would otherwise widen (the tree may
  * be rewritten by a concurrent `git checkout` between the two calls).
- * `readDirEntries` returns every entry under `src/`, including co-located
+ * `readDirEntries` returns every entry under the source, including co-located
  * `*.test.ts` — so touching a test file conservatively triggers a rebuild
  * (over-rebuild is safe; under-rebuild is the MCP-472 bug).
  */
