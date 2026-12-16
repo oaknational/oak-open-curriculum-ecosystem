@@ -6,7 +6,7 @@ overview: >-
   Finish BinaryTreeIndices, admission, storage and order contracts, then two
   public-contract repair mechanisms and a composed BinaryHeap, with bounded
   assurance and architectural-enforcement bindings before qualification.
-status: sketch
+status: archived
 ratified_by: null
 ratified_date: null
 ratified_where: null
@@ -19,10 +19,16 @@ depends_on:
     kind: blocking
   - plan: reliable-atoms-workspace-shape
     kind: beneficial
-last_updated: 2026-12-11
+last_updated: 2026-12-16
 ---
 
 # Capability Foundations first delivery
+
+## Disposition (archived 2026-12-16)
+
+Abandoned as a sketch: the first Capability Foundations delivery is built as elements under
+`packages/foundations`, held by the class's validator and lint (plan
+`reliable-atoms-workspace-shape`); none of this plan's stages is built.
 
 ## Goal
 
@@ -34,13 +40,13 @@ Stage 0 also builds one unit with state and effects (0c), to test whether the st
 assurance regime reaches a service.
 A register entry with a failed gate records incomplete work, not delivery success.
 
-The [adoption profile](../../../docs/architecture/foundations/capability-foundations-adoption.md)
+The [adoption profile](../../../../docs/architecture/foundations/capability-foundations-adoption.md)
 owns the contracts, completion criteria, TypeScript/Node profile and data/API
-adoption boundaries. The [common architecture](../../../docs/architecture/foundations/reliable-atoms-and-composition-architecture-2026-09-08.md)
-owns the assurance bar, and [ADR-230](../../../docs/architecture/architectural-decisions/230-own-built-algorithm-and-data-structure-foundations.md)
+adoption boundaries. The [common architecture](../../../../docs/architecture/foundations/reliable-atoms-and-composition-architecture-2026-09-08.md)
+owns the assurance bar, and [ADR-230](../../../../docs/architecture/architectural-decisions/230-own-built-algorithm-and-data-structure-foundations.md)
 owns implementation origin. This node owns sequence and completion evidence.
-Its identity and sketch status are retained. [ADR-233](../../../docs/architecture/architectural-decisions/233-retained-framework-and-configurable-instances.md)
-and the [CF reconstruction account](../../../docs/architecture/foundations/oce-cf-reconstruction.md)
+Its identity and sketch status are retained. [ADR-233](../../../../docs/architecture/architectural-decisions/233-retained-framework-and-configurable-instances.md)
+and the [CF reconstruction account](../../../../docs/architecture/foundations/oce-cf-reconstruction.md)
 connect this delivery to the retained OCE framework. The 10 October commission
 authorises documentary design, not application implementation or a new ratification
 stamp. The historical programme direction remains in force at its stated scope.
@@ -53,7 +59,7 @@ private lower invariants. Maintainers can distinguish completed work from open
 obligations. Neither candidate value nor publication requires a second consumer.
 
 **Value line, from the ratified source.** The programme node
-[`reliable-atoms-programme`](../strategic/reliable-atoms-programme.plan.md)
+[`reliable-atoms-programme`](../../strategic/reliable-atoms-programme.plan.md)
 (status ratified, the owner's "Ratify all six" of 2026-09-08) carries the owner's
 direction of 2026-08-17 verbatim: "where we can factor out code, data structures,
 algorithms, patterns, into small, single responsibility, well tested, well
@@ -98,7 +104,7 @@ the remaining storage/order admission responsibilities, not a retrospective repa
 of an already-qualified geometry contract.
 
 For now, the units stage 0 builds meet stage 0's assurance bar by the
-[stage 0 assurance regime](../../../docs/architecture/foundations/oce-cf-reconstruction.md#stage-0-assurance-regime), which applies the owner's ruling of 2026-12-10 (quoted
+[stage 0 assurance regime](../../../../docs/architecture/foundations/oce-cf-reconstruction.md#stage-0-assurance-regime), which applies the owner's ruling of 2026-12-10 (quoted
 there). Stage 0's construction
 homes are `packages/core/binary-tree-indices` (0b) and `packages/core/event-log-append`
 (0c), and stage 0 claims no qualification. Stage 0c (owner agreement 2026-12-10) tests
@@ -219,7 +225,7 @@ consumes that receipt, builds the 0b and 0c units and finishes geometry, stoppin
 assurance or enforcement obligation before qualification.
 
 1. **Receive the bound contract** (stage 0a). The
-   [CF assurance binding](oce-cf-assurance-binding.plan.md) node is the sole
+   [CF assurance binding](../oce-cf-assurance-binding.plan.md) node is the sole
    design writer for this retained stage. Consume its accepted finite geometry
    domain, outcome/grade, responsibility location, toolchain, assurance regime (for now
    the stage 0 regime above) and qualification allocation. Verify receipt consistency; do not repeat or invent
@@ -319,12 +325,12 @@ assurance or enforcement obligation before qualification.
 
 ## Out of scope, with homes
 
-The [graph delivery record](../../../docs/architecture/foundations/graph-library-review-and-delivery-2026-09-08.md)
+The [graph delivery record](../../../../docs/architecture/foundations/graph-library-review-and-delivery-2026-09-08.md)
 is the home of W01–W09 as graph-programme design, not prerequisites for this first
 build. W01's independent core laws are selected only when required by the current
 closure; its graph contracts and W02–W09 are the graph programme's own work, homed
 there. The
-[stable priority queue](../../../docs/architecture/foundations/oce-queue-reliable-atom-2026-09-08.md)
+[stable priority queue](../../../../docs/architecture/foundations/oce-queue-reliable-atom-2026-09-08.md)
 is the home of the composed capability adding captured priority and stable-tie
 policy.
 
