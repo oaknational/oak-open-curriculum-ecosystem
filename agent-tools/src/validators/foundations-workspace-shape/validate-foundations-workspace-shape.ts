@@ -6,8 +6,9 @@
  * and leave them, over what git tracks.
  *
  * It reads the list of layers, the foundations' README, every `package.json` of
- * the repository, and the source of the tools whose refusals link to the
- * README. It reads no import: a package reaches another through its manifest.
+ * the repository, the overrides of the workspace file, and the source of the
+ * tools whose refusals link to the README. It reads no import: a package reaches
+ * another through its manifest.
  *
  * It runs in the root `repo-validators:check`, which `pnpm check` runs at the
  * push hook and CI runs in its static checks.
@@ -36,6 +37,7 @@ import {
   type FoundationsTexts,
 } from './foundations-gate.js';
 import { FOUNDATIONS_FOLDER } from './foundations-layers.js';
+import { WORKSPACE_PATH } from './foundations-overrides.js';
 import { type FoundationsTools } from './foundations-tools.js';
 
 const TOOL = 'validate-foundations-workspace-shape';
@@ -68,6 +70,9 @@ const SOURCE_FOLDERS = [
   'packages/core/oak-eslint/src/',
 ];
 
+/** The texts read one by one; the others are read as many of a kind. */
+const SINGLE_TEXTS = new Set([LAYERS_PATH, README_PATH, WORKSPACE_PATH]);
+
 function isManifest(path: string): boolean {
   return path === 'package.json' || path.endsWith('/package.json');
 }
@@ -87,9 +92,7 @@ function readTexts(
 ): Result<FoundationsTexts, string> {
   const wanted = entries
     .map(({ path }) => path)
-    .filter(
-      (path) => path === LAYERS_PATH || path === README_PATH || isManifest(path) || isSource(path),
-    );
+    .filter((path) => SINGLE_TEXTS.has(path) || isManifest(path) || isSource(path));
   const read = readScanFiles(repoRoot, wanted);
   if (!read.ok) {
     return err(describeUnreadable(read.error));
@@ -99,11 +102,16 @@ function readTexts(
   if (dropped !== undefined) {
     return err(`tracked file '${dropped}' is not text, so it could not be checked`);
   }
+  const workspace = textOf.get(WORKSPACE_PATH);
+  if (workspace === undefined) {
+    return err(`'${WORKSPACE_PATH}' is not tracked, so its overrides could not be checked`);
+  }
   return ok({
     layers: textOf.get(LAYERS_PATH),
     readme: textOf.get(README_PATH),
     manifests: read.value.filter(({ path }) => isManifest(path)),
     sources: read.value.filter(({ path }) => isSource(path)),
+    workspace,
     entries,
   });
 }

@@ -84,5 +84,6 @@ The validator reads what git tracks, as it is written, and nothing that a build 
 - **`layers.json` or this README, when it is not tracked**, and a `layers.json` that is not a JSON array of the layers' names, each once. While the list cannot be read, no other rule is judged.
 - **A `package.json`, anywhere in the repository, that is not a JSON object** whose dependency fields are objects of strings.
 - **A dependency listed by anything but a version or a range**, alone or after `workspace:`. The rules know a package by its name, and an alias, a path, an address or a tag can put another package behind that name. List the package by its own name, with a version or with `workspace:*`.
+- **An override in `pnpm-workspace.yaml` that names a package of the foundations**, or a folder of theirs. It would change what a name installs in every manifest at once. Remove it.
 - **A symbolic link or a submodule**, at `packages/foundations` or under it. Track the file itself.
 - **A link to a section this README does not have**, in the source of the validator or of the shared lint plugin, [`packages/core/oak-eslint`](../core/oak-eslint/README.md). Every refusal says where its mend is explained, so a section and the links to it change together.

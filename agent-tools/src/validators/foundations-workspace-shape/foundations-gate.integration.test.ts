@@ -74,6 +74,7 @@ const LAWFUL: FoundationsTexts = {
     }),
   ],
   sources: [{ path: SOURCE, content: `'${README}#the-top-layer'` }],
+  workspace: "overrides:\n  a-package: '1.0.0'\n",
   entries: [
     { path: LIST, mode: '100644' },
     { path: 'a-link', mode: '120000' },
@@ -125,6 +126,11 @@ describe('checkFoundations', () => {
       policy: 'what is tracked',
       texts: { ...LAWFUL, entries: [{ path: 'packages/foundations/lower', mode: '120000' }] },
       finding: { rule: 'foundations-read-whole', path: 'packages/foundations/lower' },
+    },
+    {
+      policy: 'the overrides',
+      texts: { ...LAWFUL, workspace: "overrides:\n  '@oaknational/foundations': '1.0.0'\n" },
+      finding: { rule: 'foundations-read-whole', path: 'pnpm-workspace.yaml' },
     },
   ])('refuses a breach of the policy over $policy', ({ texts, finding }) => {
     expect(checkFoundations(texts, TOOLS)).toStrictEqual([expect.objectContaining(finding)]);

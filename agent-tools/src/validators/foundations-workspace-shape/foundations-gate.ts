@@ -1,7 +1,7 @@
 /**
  * The gate of the foundations: every policy over their list, their README, the
- * repository's manifests and what git tracks, run together, and how a finding
- * is printed.
+ * repository's manifests and overrides, and what git tracks, run together, and
+ * how a finding is printed.
  *
  * @remarks
  * Pure: the texts and the tools are handed in. The policies take the order of
@@ -18,6 +18,7 @@ import { type ScanFile } from '../../core/tracked-file-scan.js';
 import { type Finding, type FoundationsRule } from './foundations-findings.js';
 import { FOUNDATIONS_FOLDER, parseLayers, type FoundationsLayers } from './foundations-layers.js';
 import { checkManifests } from './foundations-manifest-rules.js';
+import { checkOverrides } from './foundations-overrides.js';
 import { checkLinks, checkTrackedAsFiles } from './foundations-read-whole.js';
 import { checkToolsRestOnNoFoundation, type FoundationsTools } from './foundations-tools.js';
 
@@ -51,6 +52,8 @@ export interface FoundationsTexts {
   readonly manifests: readonly ScanFile[];
   /** The sources whose links to the README are read. */
   readonly sources: readonly ScanFile[];
+  /** The text of the workspace file, whose overrides are read. */
+  readonly workspace: string;
   /** Every tracked entry. */
   readonly entries: readonly TrackedEntry[];
 }
@@ -76,6 +79,7 @@ export function checkFoundations(
     ...checkTrackedAsFiles(texts.entries),
     ...checkManifests(layers.value, tools, texts.manifests),
     ...checkToolsRestOnNoFoundation(tools, texts.manifests),
+    ...checkOverrides(texts.workspace),
   ];
 }
 
