@@ -21,8 +21,6 @@
 /** The largest index a row can have: one below the largest length of an array, 2^32 - 1. */
 export const MAX_TREE_INDEX = 4_294_967_294;
 
-const CHILDREN_OF_A_PLACE = 2;
-
 /**
  * The place above a place.
  *
@@ -43,11 +41,15 @@ export function parentOf(index: number): number {
  * there is no such child: compare it with the row's length. It is exact however
  * far past it is, because nothing here narrows it to 32 bits.
  *
+ * The index is added to itself, and reads nothing beside it. A two held in a
+ * module constant is bundled as a module variable, which V8 cannot fold, so
+ * every call would multiply by an unknown number and check it for overflow.
+ *
  * @param index - A whole number from 0 to {@link MAX_TREE_INDEX}.
  * @returns The left child's index, whether or not the row reaches it.
  */
 export function leftChildOf(index: number): number {
-  return CHILDREN_OF_A_PLACE * index + 1;
+  return index + index + 1;
 }
 
 /**
