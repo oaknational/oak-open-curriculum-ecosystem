@@ -16,7 +16,7 @@ import type { FoundationsFolder } from './foundations-folder.js';
 import { importForms } from './foundations-import-forms.js';
 import { hostReadRules } from './foundations-reads.js';
 import { sizeRules } from './foundations-size-rules.js';
-import { strict } from './strict.js';
+import { strict, STRICT_RESTRICTED_PROPERTIES } from './strict.js';
 
 const TEST_FILES = ['**/*.test.ts'];
 
@@ -49,11 +49,18 @@ const NO_COMPILER_COMMENTS = {
   ],
 } as const satisfies Linter.RulesRecord;
 
-/** What a test may not touch, from the shared test rules; none of their relaxations. */
+/**
+ * What a test may not touch, from the shared test rules; none of their
+ * relaxations. A later entry of a rule replaces an earlier one, so the members
+ * {@link strict} refuses are stated again.
+ */
 const TEST_REFUSALS = {
   'no-restricted-syntax': testRules['no-restricted-syntax'],
-  'no-restricted-properties': testRules['no-restricted-properties'],
-} as const;
+  'no-restricted-properties': [
+    ...testRules['no-restricted-properties'],
+    ...STRICT_RESTRICTED_PROPERTIES,
+  ],
+} satisfies Linter.RulesRecord;
 
 /**
  * Below the top layer, the constructs of one list. Four rules of the shared
