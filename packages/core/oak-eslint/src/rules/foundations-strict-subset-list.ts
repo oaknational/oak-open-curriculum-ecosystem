@@ -130,6 +130,12 @@ export function isPlaceOfARow(node: TSESTree.Node, judge: Judge): boolean {
   );
 }
 
+/** Whether a statement is one of a constructor's own, and no part of another. */
+function isInConstructor({ parent }: TSESTree.Node): boolean {
+  const holder = parent?.parent?.parent;
+  return holder?.type === 'MethodDefinition' && holder.kind === 'constructor';
+}
+
 /** An assignment in a constructor of a parameter to a field, as its own statement. */
 export function isFieldSet(node: TSESTree.Node, judge: Judge): boolean {
   return (
@@ -137,7 +143,7 @@ export function isFieldSet(node: TSESTree.Node, judge: Judge): boolean {
     node.left.type === 'MemberExpression' &&
     !node.left.computed &&
     node.left.object.type === 'ThisExpression' &&
-    node.parent.parent?.parent?.type === 'FunctionExpression' &&
+    isInConstructor(node.parent) &&
     isGiven(node.right, judge)
   );
 }
@@ -162,7 +168,7 @@ export function isNamedRead(node: TSESTree.MemberExpression, judge: Judge): bool
     !node.computed &&
     (judge.isArray(node.object)
       ? node.property.name === 'length'
-      : judge.isDeclaredHere(node.property))
+      : judge.isDeclaredHere(node.property) && !judge.isCallable(node))
   );
 }
 

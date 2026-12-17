@@ -72,7 +72,6 @@ describe('a class', () => {
   ])('passes when it is an Error: %s', passes);
 
   it.each([
-    'export class Row {}',
     'export class Row extends Plain {}',
     "import { Plain as Kept } from '@oaknational/foundations-parts/kinds/index.js'; export class Row extends Kept {}",
     'export class Late extends Error { size(): number { return 1; } }',

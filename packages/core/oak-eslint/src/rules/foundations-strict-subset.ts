@@ -2,11 +2,19 @@ import { ESLintUtils, type TSESLint, type TSESTree } from '@typescript-eslint/ut
 
 import { createMessage, type RuleWithReappraisingMessages } from '../reappraising-message.js';
 import {
+  isClassFunction,
+  isEarlierMethod,
+  isField,
+  isOwnField,
+  isOwnName,
+  isSealed,
+  isThisInPlace,
+} from './foundations-strict-subset-class.js';
+import {
   ADMITTED,
   isAssignment,
   isAtModuleLevel,
   isConstant,
-  isFieldSet,
   isFrozenConstant,
   isGiven,
   isNamedRead,
@@ -36,24 +44,6 @@ function isTypeOfAValue({ parent, type }: TSESTree.Node): boolean {
     (parent?.type === 'TSSatisfiesExpression' || parent?.type === 'TSAsExpression') &&
     type === parent.typeAnnotation.type
   );
-}
-
-/** A constructor passes its arguments to `super` and sets fields, and does nothing else. */
-function isConstructor(node: TSESTree.MethodDefinition, judge: Judge): boolean {
-  const statements = node.value.body?.body ?? [];
-  return (
-    node.kind === 'constructor' &&
-    statements.every((statement) => {
-      const made = statement.type === 'ExpressionStatement' ? statement.expression : statement;
-      const isSuper = made.type === 'CallExpression' && made.callee.type === 'Super';
-      return isSuper || isFieldSet(made, judge);
-    })
-  );
-}
-
-/** Whether a field is given its value: by its class, or as `cause` is by `Error`. */
-function isSet({ declare, definite, key }: TSESTree.PropertyDefinition): boolean {
-  return !definite && (!declare || (key.type === 'Identifier' && key.name === 'cause'));
 }
 
 function judgeVariables(node: TSESTree.VariableDeclaration, judge: Judge): void {
@@ -87,6 +77,7 @@ function isRead(node: TSESTree.MemberExpression, judge: Judge): boolean {
   return (
     (parent.type === 'CallExpression' && parent.callee === node) ||
     (parent.type === 'AssignmentExpression' && parent.left === node) ||
+    isOwnField(node) ||
     isPlaceOfARow(node, judge) ||
     judge.isPlaceOfATuple(node) ||
     isNamedRead(node, judge)
@@ -128,29 +119,26 @@ function declarations(judge: Judge, admit: Admit): TSESLint.RuleListener {
     ),
     TSDeclareFunction: admit('a function declared elsewhere', (node) => !node.declare),
     ClassDeclaration: admit(
-      'a class inside a function, or one that extends no Error,',
+      'a class inside a function, or one that extends a class and no Error,',
       (node) =>
         isAtModuleLevel(node) &&
-        node.superClass?.type === 'Identifier' &&
-        judge.isErrorClass(node.superClass),
+        (isSealed(node) ||
+          (node.superClass?.type === 'Identifier' && judge.isErrorClass(node.superClass))),
     ),
     PropertyDefinition: admit(
-      'a field whose value is no literal, or that is only said to be there,',
-      (node) =>
-        !node.computed && isSet(node) && (node.value === null || isConstant(node.value, judge)),
+      'a field whose value is no literal, that is only said to be there, or that a sealed class does not keep private,',
+      (node) => isField(node, judge),
     ),
-    MethodDefinition: admit('a method, or a constructor that does more than its part,', (node) =>
-      isConstructor(node, judge),
+    MethodDefinition: admit('this method, or a constructor that does more than its part,', (node) =>
+      isClassFunction(node, judge),
     ),
     FunctionExpression: admit(
       'a function written as a value',
       (node) => node.parent.type === 'MethodDefinition',
     ),
     Super: admit('super, here,', (node) => node.parent.type === 'CallExpression'),
-    ThisExpression: admit(
-      'this, here,',
-      ({ parent }) => parent.parent !== undefined && isFieldSet(parent.parent, judge),
-    ),
+    ThisExpression: admit('this, here,', (node) => isThisInPlace(node, judge)),
+    PrivateIdentifier: admit('this private name', isOwnName),
     VariableDeclarator: admit('a variable only said to be set', (node) => !node.definite),
     ForOfStatement: admit(
       'a loop over what no caller gave, or into what is there already,',
@@ -190,7 +178,11 @@ function values(judge: Judge, admit: Admit): TSESLint.RuleListener {
       }
     },
     CallExpression: (node) => {
-      judgeCall(node, judge);
+      if (!isEarlierMethod(node.callee)) {
+        judgeCall(node, judge);
+      } else if (judge.isPredicate(node.callee)) {
+        judge.refuseTest(node);
+      }
     },
     NewExpression: admit('a new of a class that no caller gave', (node) =>
       isGiven(node.callee, judge),

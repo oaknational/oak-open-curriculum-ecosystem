@@ -41,7 +41,9 @@ export interface TypeConditions {
    * Whether a function declares a parameter `unknown`, and so tests what it is given:
    * in an overload, in its implementation where the program holds that, or as a rest.
    */
-  isPredicate(callee: TSESTree.Identifier): boolean;
+  isPredicate(callee: TSESTree.Expression): boolean;
+  /** Whether a value, or one it can be, is a function: a method read so has lost its object. */
+  isCallable(node: TSESTree.Expression): boolean;
   /** Whether a class is `Error`, or comes from it. */
   isErrorClass(node: TSESTree.Identifier): boolean;
 }
@@ -89,6 +91,12 @@ export function typeConditions(services: ParserServicesWithTypeInformation): Typ
       (services.getTypeAtLocation(callee).getSymbol()?.declarations ?? [])
         .filter((one) => ts.isFunctionLike(one))
         .some((one) => checker.getSignatureFromDeclaration(one)?.parameters.some(isUnknown)),
+    isCallable: (node) => {
+      const type = services.getTypeAtLocation(node);
+      return (type.isUnion() ? type.types : [type]).some(
+        (one) => one.getCallSignatures().length > 0,
+      );
+    },
     isErrorClass: (node) => isError(services.getSymbolAtLocation(node)),
   };
 }

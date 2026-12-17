@@ -14,6 +14,9 @@ const NEIGHBOUR = `
   export interface Answer { readonly ok: boolean; readonly value: number }
   export interface Pile { push(item: number): number }
   export class Plain {}
+  export interface Sized { readonly size: () => number }
+  export class Box { size(): number { return 1; } }
+  export class Crate { size(): number { return 2; } }
   export abstract class Base extends Error { abstract readonly kind: string }
   export function half(size: number): number { return size >>> 1; }
   export function anyOf(...values: unknown[]): boolean { return values.length > 0; }
@@ -27,7 +30,7 @@ const NEIGHBOUR = `
 `;
 
 const IMPORTS =
-  "import { anyOf, apply, ask, Base, give, half, isOrderable, LARGE, LAST, Plain, sizeOf, type Answer, type Pile } from '@oaknational/foundations-parts/kinds/index.js';";
+  "import { anyOf, apply, ask, Base, give, half, isOrderable, LARGE, LAST, Plain, sizeOf, type Answer, type Box, type Crate, type Pile, type Sized } from '@oaknational/foundations-parts/kinds/index.js';";
 
 /** What a report on the text's first line is, where the list does not name a construct. */
 export const NOT_ON_THE_LIST = { line: 2, section: 'no-exception-inside' };
